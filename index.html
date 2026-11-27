@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pasarelas de pago</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El pago en línea de punta a punta, contado para cualquier área: pasarelas, PSP y agregadores, el *checkout* y la API de pagos, los pagos recurrentes, los otros medios de pago, la tokenización, 3-D Secure, la conciliación del comercio, los *marketplaces* y la orquestación entre varios adquirentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="index">
+<header class="topbar"><a class="brand" href="index.html">Pasarelas de <b>pago</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+
+<header class="hero">
+  <span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span>
+  <h1>Sin tarjeta en la mano: cómo se cobra, se protege y se cuadra una compra en línea</h1>
+  <p class="lede">En una tienda en línea no hay chip que firme ni terminal blindado: el número de la tarjeta viaja por una página web, la tienda quiere guardarlo para la próxima compra y el banco tiene que decidir si quien paga es de verdad el dueño. La pasarela resuelve todo eso: arma el formulario de pago, cambia el número por un token, le pregunta al emisor si hace falta pedir una prueba, conecta con uno o varios adquirentes y le entrega al comercio un archivo para cuadrar lo que vendió con lo que le llegó. Este curso recorre esa cadena con una tienda que empieza vendiendo poco y termina siendo un *marketplace*.</p>
+</header>
+
+<section>
+  <h2>Cómo usar este curso</h2>
+  <div class="prose">
+    <p><b>Estado.</b> El curso está en preparación. La <a href="temario.html">tabla de contenido</a> ya tiene los 11 capítulos con sus secciones y sus laboratorios, y está en revisión.</p>
+    <p><b>Para quién es.</b> Cualquier persona que trabaje con comercio electrónico o con comercios que venden en línea: ventas, atención a comercios, finanzas, riesgo, producto o tecnología. No hace falta formación técnica: cada idea empieza con una analogía y la sigla llega después. Quien viene de tecnología encuentra la API de pagos, los avisos (*webhooks*), los tokens y el flujo de 3-D Secure con el detalle necesario para integrar una pasarela. El panorama está en Cómo funciona un banco, cap. 16; la autorización, la compensación y los contracargos, en Procesadores de tarjetas; el terminal del mostrador y las billeteras en la tienda física, en Puntos de venta; los motores de fraude, en Motores antifraude; los pagos inmediatos, en Switch transaccional y pagos inmediatos; y PCI DSS, en Cómo funciona un banco, cap. 22.</p>
+    <p><b>Cómo está hecho.</b> Una tienda en línea pequeña de artesanías recorre todo el curso. Elige una pasarela, pone su formulario de pago, cobra su primera venta, ofrece una suscripción mensual, acepta transferencias y billeteras, guarda tarjetas sin guardarlas, enfrenta un ataque de prueba de tarjetas, cuadra su primer mes y termina abriendo su sitio a otros artesanos como *marketplace*. Cada capítulo sigue uno de esos pasos. Las pasarelas, las redes y las billeteras aparecen solo como ejemplos públicos del mercado. Los laboratorios corren en la página con datos de prueba: armas un *checkout*, llamas una API simulada, recibes avisos, juegas 3-D Secure con y sin fricción, robas una base de tokens y cuadras un mes de ventas.</p>
+  </div>
+</section>
+
+<details class="stage" id="temario" open><summary><h2><span class="pn">Empieza aquí</span> Tabla de contenido</h2></summary>
+  <div class="mods">
+    <a class="mod" href="temario.html"><span class="n">≡</span><b>Tabla de contenido</b><p>Cada capítulo con sus secciones y sus laboratorios.</p></a>
+  </div>
+</details>
+
+<details class="stage" id="parte-1" open><summary><h2><span class="pn">Parte 1</span> Vender en línea</h2><span class="cuenta" data-etapa-cuenta="1"></span></summary>
+  <div class="mods">
+    <div class="mod soon" data-id="el-mapa-del-pago-en-linea"><span class="n">01</span><b>El mapa: una compra sin tarjeta presente</b><p>Los actores de una compra en línea, en una página, y por qué cobrar sin tarjeta en la mano es más riesgoso que en el mostrador.</p></div>
+    <div class="mod soon" data-id="pasarela-psp-y-agregador"><span class="n">02</span><b>Pasarela, PSP, agregador y orquestador: quién es quién</b><p>Los modelos de negocio del pago en línea, qué hace cada uno y cuál le conviene a una tienda pequeña, a una grande y a un *marketplace*.</p></div>
+  </div>
+</details>
+
+<details class="stage" id="parte-2" open><summary><h2><span class="pn">Parte 2</span> El checkout y la integración</h2><span class="cuenta" data-etapa-cuenta="2"></span></summary>
+  <div class="mods">
+    <div class="mod soon" data-id="el-checkout"><span class="n">03</span><b>El *checkout*: la página donde se gana o se pierde la venta</b><p>Página alojada, campos incrustados, SDK móvil o API directa: lo que ve el cliente, lo que toca la tienda y el alcance de PCI que trae cada opción.</p></div>
+    <div class="mod soon" data-id="la-api-de-pagos"><span class="n">04</span><b>La API de pagos: autorizar, capturar, devolver y avisar</b><p>Cómo habla la tienda con la pasarela: los estados de un pago, la idempotencia, los avisos (*webhooks*) y el entorno de pruebas.</p></div>
+    <div class="mod soon" data-id="pagos-recurrentes"><span class="n">05</span><b>Pagos recurrentes y tarjeta guardada</b><p>Suscripciones, cobros iniciados por el comercio, tarjetas que vencen y reintentos: cobrar todos los meses sin pedirle la tarjeta al cliente.</p></div>
+    <div class="mod soon" data-id="otros-medios-de-pago"><span class="n">06</span><b>Otros medios de pago: billeteras, transferencias, QR y compra ahora, paga después</b><p>Lo que el cliente espera ver en el *checkout* además de la tarjeta, cómo funciona cada medio y qué cambia para la tienda en riesgo, costo y plazo de pago.</p></div>
+  </div>
+</details>
+
+<details class="stage" id="parte-3" open><summary><h2><span class="pn">Parte 3</span> Seguridad sin tarjeta presente</h2><span class="cuenta" data-etapa-cuenta="3"></span></summary>
+  <div class="mods">
+    <div class="mod soon" data-id="tokenizacion"><span class="n">07</span><b>Tokenización: el número que no sirve si te lo roban</b><p>El token de la pasarela, el token de la red y el del teléfono: quién los crea, dónde viven, cómo se renuevan y qué le queda al ladrón.</p></div>
+    <div class="mod soon" data-id="3-d-secure"><span class="n">08</span><b>3-D Secure: probar que quien paga es el dueño</b><p>Los tres dominios, el servidor 3DS, el directorio y el servidor de control de acceso del emisor, el flujo sin fricción y con desafío, las exenciones y quién paga el fraude.</p></div>
+  </div>
+</details>
+
+<details class="stage" id="parte-4" open><summary><h2><span class="pn">Parte 4</span> El dinero del comercio</h2><span class="cuenta" data-etapa-cuenta="4"></span></summary>
+  <div class="mods">
+    <div class="mod soon" data-id="conciliacion"><span class="n">09</span><b>Conciliación: lo que vendí, lo que me autorizaron y lo que me llegó</b><p>Cuadrar los pedidos de la tienda con los pagos de la pasarela y los depósitos del banco, con comisiones, devoluciones, contracargos y monedas en el medio.</p></div>
+    <div class="mod soon" data-id="agregadores-y-marketplaces"><span class="n">10</span><b>Agregadores y *marketplaces*: cobrar por muchos vendedores</b><p>El facilitador de pagos y el *marketplace*: afiliar subcomercios, dividir cada pago, pagar a cada vendedor y asumir su riesgo.</p></div>
+    <div class="mod soon" data-id="orquestacion-y-aprobacion"><span class="n">11</span><b>Orquestación y tasa de aprobación: no perder ventas por rechazos</b><p>Por qué se rechazan compras buenas, cómo se enruta entre varios adquirentes, qué ganan las ventas transfronterizas con adquirencia local y qué indicadores mirar.</p></div>
+  </div>
+</details>
+
+
+
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+</body>
+</html>
