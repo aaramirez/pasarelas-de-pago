@@ -9,3 +9,26 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/pasarelas-de-pago/temario.md)
+
+## Parte 1 · Vender en línea
+
+- [01. El mapa del pago en línea](https://aaramirez.github.io/pasarelas-de-pago/01-el-mapa-del-pago-en-linea.md)
+- [02. Pasarela, PSP y agregador](https://aaramirez.github.io/pasarelas-de-pago/02-pasarela-psp-y-agregador.md)
+
+## Parte 2 · El checkout y la integración
+
+- [03. El checkout](https://aaramirez.github.io/pasarelas-de-pago/03-el-checkout.md)
+- [04. La API de pagos](https://aaramirez.github.io/pasarelas-de-pago/04-la-api-de-pagos.md)
+- [05. Pagos recurrentes](https://aaramirez.github.io/pasarelas-de-pago/05-pagos-recurrentes.md)
+- [06. Otros medios de pago](https://aaramirez.github.io/pasarelas-de-pago/06-otros-medios-de-pago.md)
+
+## Parte 3 · Seguridad sin tarjeta presente
+
+- [07. Tokenización](https://aaramirez.github.io/pasarelas-de-pago/07-tokenizacion.md)
+- [08. 3-D Secure](https://aaramirez.github.io/pasarelas-de-pago/08-3-d-secure.md)
+
+## Parte 4 · El dinero del comercio
+
+- [09. Conciliación](https://aaramirez.github.io/pasarelas-de-pago/09-conciliacion.md)
+- [10. Agregadores y marketplaces](https://aaramirez.github.io/pasarelas-de-pago/10-agregadores-y-marketplaces.md)
+- [11. Orquestación y aprobación](https://aaramirez.github.io/pasarelas-de-pago/11-orquestacion-y-aprobacion.md)

@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conciliación · Pasarelas de pago · Pasarelas de pago</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El pago en línea de punta a punta, contado para cualquier área: pasarelas, PSP y agregadores, el *checkout* y la API de pagos, los pagos recurrentes, los otros medios de pago, la tokenización, 3-D Secure, la conciliación del comercio, los *marketplaces* y la orquestación entre varios adquirentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="conciliacion">
+<header class="topbar"><a class="brand" href="index.html">Pasarelas de <b>pago</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 11</span><h1>Conciliación: lo que vendí, lo que me autorizaron y lo que me llegó</h1><p class="lede">Lunes 3 de enero de 2028. Jacinta vendió 18 540,00 en diciembre y a la cuenta del negocio llegaron, por las ventas de ese mes, 16 268,89. Con Rebeca Salom, su contadora, va a seguir cada peso hasta que no quede ninguno sin explicar.</p><p class="descargas"><a href="09-conciliacion.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Lunes 3 de enero de 2028. <b>Jacinta Albornoz</b> abre su laptop con <b>Rebeca Salom</b>, la contadora independiente que lleva los libros de <b>Barro y Telar</b>. Diciembre fue el mejor mes: <b>412 pedidos por 18 540,00</b>. Pero por las ventas de diciembre, Pasarela Ejemplo depositó <b>16 268,89</b> en la cuenta <code>11-0061229-7</code> de Banco Ejemplo. «Me faltan más de dos mil», dice Jacinta. Rebeca no se asusta: «No te faltan. Todavía no sabemos dónde están, y eso es distinto».</p><p>Conciliar es responder esa pregunta. No es desconfiar de la pasarela ni del banco: es comprobar que las tres historias que se cuentan sobre la misma venta coinciden y, donde no, saber por qué.</p></div></section>
+<section><h2>La analogía de la libreta del almacén que se compara con el extracto del banco</h2><div class="analogia"><b>Imagínalo así</b><p>Un almacenero anota en una libreta todo lo que vende. A fin de mes compara esa libreta con el extracto del banco. Los números nunca salen iguales a la primera: el banco cobra comisiones, un cliente devolvió un paquete, un cheque se depositó el último día y todavía no entró. El almacenero no rompe la libreta: va línea por línea y anota al lado por qué cada diferencia es como es. Cuando ya no queda nada sin explicar, el mes está cuadrado.</p></div><div class="prose"><p>En el comercio en línea la libreta es el sistema de pedidos, hay un intermediario en medio (la pasarela) y son miles de líneas. La palabra es <b>conciliación</b> (<i>reconciliation</i>), y lo que queda sin explicar se llama <b>partida</b> (<i>item</i>) pendiente. El <a href="https://aaramirez.github.io/switch-transaccional/10-conciliacion-y-excepciones.html" target="_blank" rel="noopener">capítulo 10 de Switch transaccional</a> cuenta cómo cuadra un banco su <i>switch</i>; aquí se cuadra una tienda.</p></div></section>
+<section><h2>Las tres fuentes: el sistema de pedidos, el reporte de la pasarela y el estado de cuenta</h2><div class="prose"><p>Cada venta deja huella en tres lugares, y ninguno ve lo que ve el otro.</p><div class="tbl"><table><thead><tr><th>Fuente</th><th>Quién la lleva</th><th>Qué sabe</th><th>Qué no sabe</th></tr></thead><tbody><tr><td><b>Sistema de pedidos</b> (<i>order system</i>)</td><td>La tienda</td><td>Qué se compró, cuánto y si se despachó</td><td>Qué comisión se cobró y cuándo llega el dinero</td></tr><tr><td><b>Reporte de la pasarela</b></td><td>Pasarela Ejemplo</td><td>Cada cobro, su estado, la comisión y el neto</td><td>Si el paquete se envió</td></tr><tr><td><b>Estado de cuenta</b> (<i>bank statement</i>)</td><td>Banco Ejemplo</td><td>Lo que de verdad entró, con fecha</td><td>A qué venta corresponde cada peso</td></tr></tbody></table></div></div><figure class="fig fig-arquitectura" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 640 300" role="img" aria-label="Tres fuentes que deben coincidir: los pedidos de la tienda, el reporte de la pasarela y el estado de cuenta del banco, unidos por el número de pedido, el identificador del cobro y el código de liquidación.">
+<defs><marker id="pp09-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp09-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp09-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp09-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp09-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp09-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp09-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="70" width="180" height="100" rx="8" class="c-fis"/>
+<text x="100.0" y="100.3" text-anchor="middle" class="t t-b" style="font-size:12px">Tienda</text>
+<text x="100.0" y="116.3" text-anchor="middle" class="t" style="font-size:12px">sistema de pedidos</text>
+<text x="100.0" y="132.3" text-anchor="middle" class="t" style="font-size:12px">pedido BT-…</text>
+<text x="100.0" y="148.3" text-anchor="middle" class="t" style="font-size:12px">total y estado</text>
+<rect x="230" y="70" width="180" height="100" rx="8" class="c-apl"/>
+<text x="320.0" y="100.3" text-anchor="middle" class="t t-b" style="font-size:12px">Pasarela Ejemplo</text>
+<text x="320.0" y="116.3" text-anchor="middle" class="t" style="font-size:12px">reporte y liquidación</text>
+<text x="320.0" y="132.3" text-anchor="middle" class="t" style="font-size:12px">cobro PE-…, bruto,</text>
+<text x="320.0" y="148.3" text-anchor="middle" class="t" style="font-size:12px">comisión, neto, LIQ-…</text>
+<rect x="450" y="70" width="180" height="100" rx="8" class="c-enl"/>
+<text x="540.0" y="100.3" text-anchor="middle" class="t t-b" style="font-size:12px">Banco Ejemplo</text>
+<text x="540.0" y="116.3" text-anchor="middle" class="t" style="font-size:12px">estado de cuenta</text>
+<text x="540.0" y="132.3" text-anchor="middle" class="t" style="font-size:12px">fecha, glosa</text>
+<text x="540.0" y="148.3" text-anchor="middle" class="t" style="font-size:12px">y monto</text>
+<text x="100" y="40" text-anchor="middle" class="t t-b" style="font-size:13px">lo que vendí</text>
+<text x="320" y="40" text-anchor="middle" class="t t-b" style="font-size:13px">lo que me autorizaron</text>
+<text x="540" y="40" text-anchor="middle" class="t t-b" style="font-size:13px">lo que me llegó</text>
+<path d="M192 108 L228 108" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp09-1-tra)"/>
+<path d="M412 108 L448 108" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp09-1-tra)"/>
+<text x="210" y="205" text-anchor="middle" class="t" style="font-size:12px">cruce 1: pedido BT-…</text>
+<path d="M210 192 L210 116" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp09-1-g)"/>
+<text x="430" y="233" text-anchor="middle" class="t" style="font-size:12px">cruce 2: código LIQ-…</text>
+<path d="M430 220 L430 116" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp09-1-g)"/>
+<rect x="60" y="250" width="520" height="38" rx="8" class="caja"/>
+<text x="320.0" y="273.3" text-anchor="middle" class="t" style="font-size:12px">Lo que no encuentra pareja es una excepción: alguien la investiga</text>
+</svg></div><figcaption><b>Tres fuentes que deben coincidir.</b> De izquierda a derecha, lo que la tienda vendió, lo que la pasarela autorizó y capturó, y lo que el banco recibió. Las líneas punteadas marcan las dos referencias que unen las columnas: el número de pedido y el código de la liquidación.</figcaption></figure><div class="prose"><p>Una diferencia entre las dos primeras columnas suele ser un error o un aviso perdido. Una diferencia entre la segunda y la tercera suele ser de <b>fechas</b> o de <b>descuentos</b>. Separar los dos cruces ahorra mucho tiempo.</p></div></section>
+<section><h2>El archivo de liquidación de la pasarela: ventas, comisiones, impuestos, devoluciones y retenciones</h2><div class="prose"><p>La <b>liquidación</b> (<i>settlement</i>) es el momento en que el dinero se entrega; la pasarela acompaña cada depósito con un <b>archivo de liquidación</b> (<i>settlement file</i>) que dice de qué está hecho. Es la pieza central del cuadre: una línea por movimiento, con su <b>bruto</b> (<i>gross</i>, lo que pagó el cliente), su <b>comisión</b> (<i>fee</i>) y su <b>neto</b> (<i>net</i>, lo que llega a la tienda).</p><p>Los tipos de línea que puede traer:</p><ul><li><b>Venta</b> (<i>sale</i> o <i>charge</i>): suma el monto y resta la comisión.</li><li><b>Devolución</b> (<i>refund</i>): resta. En Pasarela Ejemplo la comisión de la venta original no se devuelve.</li><li><b>Contracargo</b> (<i>chargeback</i>): resta, con un cargo aparte.</li><li><b>Impuestos y retenciones</b> (<i>taxes</i> y <i>withholding</i>): en muchos países la pasarela descuenta un anticipo de impuestos y entrega un certificado. En el ejemplo de este curso no hay ninguno.</li><li><b>Reserva</b> (<i>reserve</i>): una parte retenida por riesgo. Barro y Telar no tiene reserva al inicio; en el <a href="10-agregadores-y-marketplaces.html">capítulo 10</a> aparece.</li><li><b>Ajustes</b>: correcciones de la pasarela, que siempre merecen una explicación.</li></ul><p>Un aviso sobre el alcance: los cobros de la «Caja del mes», las suscripciones del <a href="05-pagos-recurrentes.html">capítulo 5</a>, salen en un reporte aparte del módulo de suscripciones, con sus propias liquidaciones, y se cuadran por separado. No están en los archivos ni en las cifras de este capítulo.</p></div><figure class="fig fig-esquema" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 640 330" role="img" aria-label="Ejemplo ilustrativo de un archivo de liquidación: dos ventas, una devolución y un contracargo con su cargo, que suman el neto de un único depósito.">
+<defs><marker id="pp09-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp09-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp09-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp09-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp09-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp09-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp09-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="8" y="8" width="624" height="32" rx="8" class="c-apl"/>
+<text x="20" y="29" text-anchor="start" class="t t-b" style="font-size:12px">línea</text>
+<text x="200" y="29" text-anchor="start" class="t t-b" style="font-size:12px">bruto</text>
+<text x="300" y="29" text-anchor="start" class="t t-b" style="font-size:12px">comisión</text>
+<text x="410" y="29" text-anchor="start" class="t t-b" style="font-size:12px">neto</text>
+<text x="520" y="29" text-anchor="start" class="t t-b" style="font-size:12px">pedido</text>
+<rect x="8" y="46" width="624" height="30" rx="8" class="caja"/>
+<text x="20" y="66" text-anchor="start" class="t" style="font-size:12px">venta</text>
+<text x="200" y="66" text-anchor="start" class="t" style="font-size:12px">42,00</text>
+<text x="300" y="66" text-anchor="start" class="t" style="font-size:12px">1,73</text>
+<text x="410" y="66" text-anchor="start" class="t" style="font-size:12px">40,27</text>
+<text x="520" y="66" text-anchor="start" class="t" style="font-size:12px">BT-A</text>
+<rect x="8" y="82" width="624" height="30" rx="8" class="caja"/>
+<text x="20" y="102" text-anchor="start" class="t" style="font-size:12px">venta</text>
+<text x="200" y="102" text-anchor="start" class="t" style="font-size:12px">30,00</text>
+<text x="300" y="102" text-anchor="start" class="t" style="font-size:12px">1,32</text>
+<text x="410" y="102" text-anchor="start" class="t" style="font-size:12px">28,68</text>
+<text x="520" y="102" text-anchor="start" class="t" style="font-size:12px">BT-B</text>
+<rect x="8" y="118" width="624" height="30" rx="8" class="caja"/>
+<text x="20" y="138" text-anchor="start" class="t" style="font-size:12px">devolución</text>
+<text x="200" y="138" text-anchor="start" class="t" style="font-size:12px">−10,00</text>
+<text x="300" y="138" text-anchor="start" class="t" style="font-size:12px">0,00</text>
+<text x="410" y="138" text-anchor="start" class="t" style="font-size:12px">−10,00</text>
+<text x="520" y="138" text-anchor="start" class="t" style="font-size:12px">BT-A</text>
+<rect x="8" y="154" width="624" height="30" rx="8" class="caja"/>
+<text x="20" y="174" text-anchor="start" class="t" style="font-size:12px">contracargo</text>
+<text x="200" y="174" text-anchor="start" class="t" style="font-size:12px">−20,00</text>
+<text x="300" y="174" text-anchor="start" class="t" style="font-size:12px">15,00</text>
+<text x="410" y="174" text-anchor="start" class="t" style="font-size:12px">−35,00</text>
+<text x="520" y="174" text-anchor="start" class="t" style="font-size:12px">BT-C</text>
+<path d="M20 212 L620 212" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<text x="410" y="236" text-anchor="start" class="t t-b" style="font-size:14px">23,95</text>
+<text x="20" y="236" text-anchor="start" class="t" style="font-size:12px">Suma de la columna «neto»</text>
+<path d="M430 246 L430 268" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp09-3-enl)"/>
+<rect x="270" y="270" width="320" height="44" rx="8" class="c-enl"/>
+<text x="430.0" y="288.3" text-anchor="middle" class="t t-b" style="font-size:12px">Un solo depósito en el banco: 23,95</text>
+<text x="430.0" y="304.3" text-anchor="middle" class="t" style="font-size:12px">glosa PASARELA EJEMPLO LIQ-…</text>
+</svg></div><figcaption><b>Un archivo de liquidación de muestra, con números inventados.</b> Cada línea resta o suma; la suma de la columna «neto» es exactamente un depósito. Si el banco muestra otra cifra, hay un problema antes de mirar ningún pedido.</figcaption></figure><div class="prose"><p>Los comercios que reciben archivos grandes los piden en CSV (<i>comma-separated values</i>, valores separados por comas) o en formatos bancarios como <b>camt.053</b>, el extracto del estándar ISO 20022 (ISO, <i>International Organization for Standardization</i>, es la Organización Internacional de Normalización). Como ejemplo público, las pasarelas del mercado publican un reporte de conciliación de pagos que agrupa las líneas por depósito.</p><h3>El calendario también descuadra</h3><p>El depósito llega el <b>D+2 hábil</b> (el segundo día hábil después de la captura) a las 11:00. Los días de fin de semana no cuentan. Vale igual para PagoAhora y el efectivo: Pasarela Ejemplo recibe ese dinero al momento, pero lo abona a la tienda con el mismo plazo. Lo capturado a fin de mes se paga en el mes siguiente: es <b>dinero en tránsito</b> (<i>in transit</i>), ni perdido ni recibido.</p></div><figure class="fig fig-esquema" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 640 250" role="img" aria-label="Calendario del cambio de año: lo capturado el miércoles 29 llega el viernes 31, pero lo del jueves 30 llega el lunes 3 y lo del viernes 31 el martes 4, ya en el extracto de enero.">
+<defs><marker id="pp09-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp09-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp09-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp09-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp09-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp09-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp09-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="6" y="42" width="268" height="190" rx="8" class="c-fis"/>
+<rect x="276" y="42" width="358" height="190" rx="8" class="c-tra"/>
+<text x="140" y="26" text-anchor="middle" class="t t-b" style="font-size:13px">diciembre 2027</text>
+<text x="455" y="26" text-anchor="middle" class="t t-b" style="font-size:13px">enero 2028</text>
+<text x="50" y="66" text-anchor="middle" class="t" style="font-size:12px">mié 29</text>
+<text x="140" y="66" text-anchor="middle" class="t" style="font-size:12px">jue 30</text>
+<text x="230" y="66" text-anchor="middle" class="t" style="font-size:12px">vie 31</text>
+<text x="320" y="66" text-anchor="middle" class="t" style="font-size:12px">sáb 1</text>
+<text x="410" y="66" text-anchor="middle" class="t" style="font-size:12px">dom 2</text>
+<text x="500" y="66" text-anchor="middle" class="t" style="font-size:12px">lun 3</text>
+<text x="590" y="66" text-anchor="middle" class="t" style="font-size:12px">mar 4</text>
+<rect x="14" y="90" width="72" height="30" rx="8" class="caja"/>
+<text x="50.0" y="109.0" text-anchor="middle" class="t" style="font-size:11px">captura</text>
+<rect x="104" y="90" width="72" height="30" rx="8" class="caja"/>
+<text x="140.0" y="109.0" text-anchor="middle" class="t" style="font-size:11px">captura</text>
+<rect x="194" y="90" width="72" height="30" rx="8" class="caja"/>
+<text x="230.0" y="109.0" text-anchor="middle" class="t" style="font-size:11px">captura</text>
+<rect x="194" y="180" width="72" height="30" rx="8" class="caja"/>
+<text x="230.0" y="199.0" text-anchor="middle" class="t" style="font-size:11px">depósito</text>
+<rect x="464" y="180" width="72" height="30" rx="8" class="caja"/>
+<text x="500.0" y="199.0" text-anchor="middle" class="t" style="font-size:11px">depósito</text>
+<rect x="554" y="180" width="72" height="30" rx="8" class="caja"/>
+<text x="590.0" y="199.0" text-anchor="middle" class="t" style="font-size:11px">depósito</text>
+<path d="M50 122 C50 160 200 150 220 178" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp09-4-enl)"/>
+<path d="M140 122 C180 165 440 130 500 178" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#pp09-4-warm)"/>
+<path d="M242 122 C350 135 570 120 590 178" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#pp09-4-warm)"/>
+<text x="320" y="243" text-anchor="middle" class="t t-m" style="font-size:12px">D+2 hábil: sábado y domingo no cuentan</text>
+</svg></div><figcaption><b>El cambio de año.</b> Lo capturado el miércoles 29 cae el viernes 31 y aparece en el extracto de diciembre; lo del jueves 30 y el viernes 31 cae en enero. Para cuadrar diciembre hay que mirar la fecha de captura, no la del depósito.</figcaption></figure><div class="prose"><p>El extracto de diciembre también trae, en sus primeros días, depósitos de ventas de fines de noviembre. Esos se apartan: pertenecen al cuadre anterior. El código de liquidación permite reconocerlos.</p></div></section>
+<section><h2>Los contracargos que llegan descontados</h2><div class="prose"><p>Cuando un cliente desconoce una compra o reclama que no le llegó, su banco inicia un <b>contracargo</b> y la red se lo cobra al adquirente. La pasarela no manda una factura: <b>descuenta</b> el monto, más su cargo, del siguiente depósito. Quien no lee las líneas negativas del archivo se entera por la diferencia.</p><p>Lo habitual es que el contracargo corresponda a una venta de semanas antes, así que su pedido no está en el mes que se está cuadrando. Hay que buscarlo por su número en el mes anterior. El proceso de la disputa, los códigos de motivo, los plazos y la respuesta del comercio están en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/12-contracargos.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 12</a>. Para el cuadre basta con esto: una disputa que se gana devuelve el dinero en una liquidación posterior, así que también hay que seguirla. En Pasarela Ejemplo el cargo por contracargo es de <b>15,00</b>, se gane o se pierda.</p></div></section>
+<section><h2>Ventas en otra moneda y diferencias de cambio</h2><div class="prose"><p>Barro y Telar cobra en dólares. Si alguien paga desde fuera, es <b>su banco</b> quien convierte a su moneda; la tienda recibe dólares y solo paga el recargo de tarjeta extranjera (1,50 % sobre la tarifa nacional).</p><p>Cuando la tienda muestra precios en otra moneda, el problema cambia de dueño. Imagina (un ejemplo, no una venta de Barro y Telar) que la tienda cobra 50,00 euros a 1,1000 dólares por euro: anota 55,00 dólares. Si la pasarela convierte dos días después a 1,0920, llegan 54,60. Los 0,40 son una <b>diferencia de cambio</b> (<i>foreign exchange difference</i>): no es un error, pero hay que registrarla con su fecha y su tasa. Por eso el archivo trae la tasa usada.</p><p>Otra variante es la <b>conversión dinámica de moneda</b> (<i>Dynamic Currency Conversion</i>, DCC), en la que el vendedor ofrece cobrar en la moneda del cliente con su propio tipo de cambio. Suele ser más caro para el comprador.</p></div></section>
+<section><h2>Automatizar el cuadre: la referencia que viaja de punta a punta</h2><div class="prose"><p>Ahora sí, a cruzar. Antes de ver el método, haz el cuadre de diciembre tú.</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cuadra el mes</h3></div><p class="hint">Cruza los tres archivos de diciembre por referencia, revisa cada caso que no encaje y explícalo con la evidencia que se muestra. Cuando tus explicaciones son correctas, el puente entre lo vendido y lo depositado se cierra hasta cero.</p><style>
+[id="09-lab-1"] .pp09a-tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+[id="09-lab-1"] .pp09a-box{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:500 .84rem var(--f-display)}
+[id="09-lab-1"] .pp09a-box b{display:block;font-size:1.05rem;color:var(--accent)}
+[id="09-lab-1"] .pp09a-card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px;font-size:.9rem}
+[id="09-lab-1"] .pp09a-card.ok{border-color:var(--good)}
+[id="09-lab-1"] .pp09a-card.mal{border-color:var(--warm)}
+[id="09-lab-1"] .pp09a-card code{overflow-wrap:anywhere}
+[id="09-lab-1"] select{max-width:100%;width:100%}
+[id="09-lab-1"] .pp09a-cards{display:grid;gap:10px}
+[id="09-lab-1"] table{width:100%;border-collapse:collapse;font-size:.88rem}
+[id="09-lab-1"] td{border-bottom:1px solid var(--line);padding:4px 2px}
+[id="09-lab-1"] td:last-child{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+</style>
+<p class="hint">Diciembre de 2027 de Barro y Telar, con los tres archivos del curso. Primero cruza por referencia; después explica cada caso que aparezca.</p>
+<div class="pp09a-tres" id="pp09a-tres"></div>
+<div class="btns"><button type="button" class="primary" id="pp09a-go">Cruzar por referencia</button><button type="button" id="pp09a-reset">Empezar de nuevo</button></div>
+<div class="readout texto" id="pp09a-res" aria-live="polite"><span>Todavía no se cruzó nada.</span></div>
+<div class="pp09a-cards" id="pp09a-cards"></div>
+<div class="btns" id="pp09a-btns" hidden><button type="button" class="primary" id="pp09a-ver">Comprobar mis explicaciones</button></div>
+<div class="tbl"><table aria-label="Puente entre los pedidos de la tienda y el depósito del banco"><tbody id="pp09a-puente"></tbody></table></div>
+<div class="readout texto" id="pp09a-out" aria-live="polite"></div></div><div class="prose"><p>A mano, 412 pedidos son una tarde perdida. Automatizado es un minuto, <b>si cada eslabón lleva la referencia del anterior</b>. El método se llama <b>emparejamiento</b> (<i>matching</i>) y siempre es el mismo:</p><ol class="steps"><li><span>Cruzar pedidos con cobros por el número de pedido que la tienda envió al crear el cobro (en la <b>API</b>, <i>Application Programming Interface</i> o interfaz de programación, un campo de datos propios, <i>metadata</i>). Como respaldo, la tienda guarda el identificador <code>PE-…</code> que le devolvió la pasarela.</span></li><li><span>Cruzar cada línea del archivo con su depósito por el código <code>LIQ-…</code>.</span></li><li><span>Lo que no empareja por referencia se intenta por monto y fecha, que es débil: dos pedidos de 45,00 del mismo día son indistinguibles.</span></li><li><span>Lo que queda, lo revisa una persona.</span></li></ol></div><figure class="fig fig-flujo" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 640 378" role="img" aria-label="Recorrido de la referencia: la tienda manda el número de pedido al crear el cobro, la pasarela devuelve el identificador PE, avisa la captura, pone ambos en el archivo de liquidación con el código LIQ y el banco muestra ese código en la glosa del depósito.">
+<defs><marker id="pp09-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp09-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp09-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp09-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp09-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp09-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp09-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="4.0" y="6" width="152.0" height="46" rx="8" class="c-fis"/>
+<text x="80.0" y="33.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Tienda</text>
+<line x1="80.0" y1="52" x2="80.0" y2="372" class="vida"/>
+<rect x="164.0" y="6" width="152.0" height="46" rx="8" class="c-apl"/>
+<text x="240.0" y="25.4" text-anchor="middle" class="t t-b" style="font-size:11.5px">Pasarela</text>
+<text x="240.0" y="40.9" text-anchor="middle" class="t" style="font-size:11.5px">Ejemplo</text>
+<line x1="240.0" y1="52" x2="240.0" y2="372" class="vida"/>
+<rect x="324.0" y="6" width="152.0" height="46" rx="8" class="c-enl"/>
+<text x="400.0" y="25.4" text-anchor="middle" class="t t-b" style="font-size:11.5px">Banco</text>
+<text x="400.0" y="40.9" text-anchor="middle" class="t" style="font-size:11.5px">Ejemplo</text>
+<line x1="400.0" y1="52" x2="400.0" y2="372" class="vida"/>
+<rect x="484.0" y="6" width="152.0" height="46" rx="8" class="c-tra"/>
+<text x="560.0" y="25.4" text-anchor="middle" class="t t-b" style="font-size:11.5px">Rebeca</text>
+<text x="560.0" y="40.9" text-anchor="middle" class="t" style="font-size:11.5px">cuadre</text>
+<line x1="560.0" y1="52" x2="560.0" y2="372" class="vida"/>
+<text x="160.0" y="85" text-anchor="middle" class="t" style="font-size:11.5px">① cobro con pedido BT-…</text>
+<path d="M84.0 92 L236.0 92" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp09-2-apl)"/>
+<text x="160.0" y="127" text-anchor="middle" class="t" style="font-size:11.5px">② PE-… (se guarda)</text>
+<path d="M236.0 134 L84.0 134" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp09-2-g)"/>
+<text x="160.0" y="169" text-anchor="middle" class="t" style="font-size:11.5px">③ aviso: capturado</text>
+<path d="M236.0 176 L84.0 176" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp09-2-apl)"/>
+<text x="160.0" y="211" text-anchor="middle" class="t" style="font-size:11.5px">④ archivo: PE, BT, LIQ</text>
+<path d="M236.0 218 L84.0 218" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp09-2-tra)"/>
+<text x="320.0" y="253" text-anchor="middle" class="t" style="font-size:11.5px">⑤ depósito: LIQ-…</text>
+<path d="M244.0 260 L396.0 260" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp09-2-enl)"/>
+<text x="480.0" y="295" text-anchor="middle" class="t" style="font-size:11.5px">⑥ extracto</text>
+<path d="M404.0 302 L556.0 302" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp09-2-enl)"/>
+<text x="320.0" y="337" text-anchor="middle" class="t" style="font-size:11.5px">⑦ pedidos + archivo</text>
+<path d="M84.0 344 L556.0 344" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp09-2-fis)"/>
+</svg></div><figcaption><b>El recorrido de la referencia.</b> ① La tienda manda el número de pedido; ② la pasarela devuelve el <code>PE-…</code> y la tienda lo guarda; ③ y ④ la referencia vuelve en los avisos y en el archivo; ⑤ el depósito del banco trae el <code>LIQ-…</code>; ⑥ y ⑦ Rebeca cruza extracto, archivo y pedidos. Cada flecha es un lugar donde puede perderse.</figcaption></figure><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La referencia perdida</h3></div><p class="hint">Quita la referencia en distintos puntos de la cadena y mira cuántas partidas dejan de cuadrar solas.</p><style>
+[id="09-lab-2"] .pp09b-ch{display:grid;gap:6px;font-size:.92rem}
+[id="09-lab-2"] .pp09b-ch label{display:flex;gap:8px;align-items:flex-start}
+[id="09-lab-2"] svg{width:100%;height:auto;max-width:620px}
+[id="09-lab-2"] .pp09b-n rect{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+[id="09-lab-2"] .pp09b-n text{fill:var(--ink);font:600 13px var(--f-display);text-anchor:middle}
+[id="09-lab-2"] .pp09b-l{stroke:var(--good);stroke-width:4}
+[id="09-lab-2"] .pp09b-l.rota{stroke:var(--warm);stroke-dasharray:6 6}
+</style>
+<p class="hint">El cuadre de diciembre sigue una cadena de referencias. Marca dónde se pierde y mira cuántas partidas quedan para hacer a mano.</p>
+<svg viewBox="0 0 560 90" role="img" aria-label="Cadena: pedido de la tienda, cobro en la pasarela, línea de liquidación y depósito del banco; cada tramo se pinta roto si se pierde la referencia">
+<line class="pp09b-l" id="pp09b-l1" x1="110" y1="45" x2="170" y2="45"/><line class="pp09b-l" id="pp09b-l2" x1="270" y1="45" x2="320" y2="45"/><line class="pp09b-l" id="pp09b-l3" x1="420" y1="45" x2="450" y2="45"/>
+<g class="pp09b-n"><rect x="6" y="20" width="104" height="50" rx="8"/><text x="58" y="50">Pedido</text><rect x="170" y="20" width="100" height="50" rx="8"/><text x="220" y="50">Cobro PE</text><rect x="320" y="20" width="100" height="50" rx="8"/><text x="370" y="50">Liquidación</text><rect x="450" y="20" width="104" height="50" rx="8"/><text x="502" y="50">Banco</text></g></svg>
+<div class="pp09b-ch">
+<label><input type="checkbox" id="pp09b-a"> <span>La tienda no envía el número de pedido al crear el cobro</span></label>
+<label><input type="checkbox" id="pp09b-b"> <span>La tienda no guarda el identificador <code>PE-…</code> que le devuelve la API</span></label>
+<label><input type="checkbox" id="pp09b-c"> <span>El archivo de liquidación no dice en qué depósito cae cada línea</span></label>
+<label><input type="checkbox" id="pp09b-d"> <span>El banco recorta la glosa y se pierde el código <code>LIQ-…</code></span></label>
+</div>
+<div class="readout texto" id="pp09b-o" aria-live="polite"></div></div><div class="prose"><p>Los dos laboratorios usan los mismos datos que puedes generar en tu computadora.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Genera los tres archivos de diciembre y crúzalos en una hoja de cálculo</h3></div><p>Vas a crear los tres CSV del cuadre y abrirlos en una hoja de cálculo, sin registro en ningún servicio. En la carpeta <code>pasarelas-de-pago</code> del <a href="01-el-mapa-del-pago-en-linea.html">cap. 1</a>, activa el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>pp09_datos.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Los tres archivos de diciembre de 2027 de Barro y Telar (datos simulados del curso).</span>
+<span class="ln">import csv</span>
+<span class="ln">from datetime import date, timedelta</span>
+<span class="ln"></span>
+<span class="ln"># Días hábiles de diciembre de 2027 (no hay feriados en el ejemplo)</span>
+<span class="ln">HABILES = [date(2027, 12, d) for d in range(1, 32) if date(2027, 12, d).weekday() &lt; 5]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def abono(dia):</span>
+<span class="ln">    """Segundo día hábil después de la captura (D+2)."""</span>
+<span class="ln">    n = 0</span>
+<span class="ln">    while n &lt; 2:</span>
+<span class="ln">        dia += timedelta(days=1)</span>
+<span class="ln">        if dia.weekday() &lt; 5:</span>
+<span class="ln">            n += 1</span>
+<span class="ln">    return dia</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># medio: (pedidos, total en dólares enteros, precios que se repiten)</span>
+<span class="ln">GRUPOS = {</span>
+<span class="ln">    "tarjeta":    (250, 11250, [42, 38, 56, 30, 49, 64, 27, 45, 52, 34, 61]),</span>
+<span class="ln">    "extranjera": (12, 690, [58, 46, 72, 54]),</span>
+<span class="ln">    "billetera":  (58, 2610, [44, 39, 52, 33, 61, 41]),</span>
+<span class="ln">    "pagoahora":  (52, 2236, [40, 36, 55, 29, 47]),</span>
+<span class="ln">    "efectivo":   (22, 858, [36, 31, 49, 34, 45]),</span>
+<span class="ln">    "pagaluego":  (18, 896, [52, 44, 60, 38]),</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def montos(n, total, precios):</span>
+<span class="ln">    m = [precios[i % len(precios)] for i in range(n)]</span>
+<span class="ln">    i = 0</span>
+<span class="ln">    while sum(m) != total:</span>
+<span class="ln">        m[i % n] += 1 if sum(m) &lt; total else -1</span>
+<span class="ln">        i += 1</span>
+<span class="ln">    return m</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def comision(medio, centavos):</span>
+<span class="ln">    """Comisión de Pasarela Ejemplo en centavos (redondeo al centavo, hacia arriba en la mitad)."""</span>
+<span class="ln">    if medio in ("tarjeta", "billetera"):</span>
+<span class="ln">        return (centavos * 340 + 5000) // 10000 + 30</span>
+<span class="ln">    if medio == "extranjera":</span>
+<span class="ln">        return (centavos * 490 + 5000) // 10000 + 30</span>
+<span class="ln">    if medio == "pagoahora":</span>
+<span class="ln">        return (centavos * 90 + 5000) // 10000</span>
+<span class="ln">    if medio == "efectivo":</span>
+<span class="ln">        return 120</span>
+<span class="ln">    return (centavos * 500 + 5000) // 10000          # Paga Luego</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def generar():</span>
+<span class="ln">    # 1) los 412 pedidos, repartidos en el mes</span>
+<span class="ln">    filas = []</span>
+<span class="ln">    for medio, (n, total, precios) in GRUPOS.items():</span>
+<span class="ln">        for j, m in enumerate(montos(n, total, precios)):</span>
+<span class="ln">            filas.append(((j + 0.5) / n, medio, m * 100))</span>
+<span class="ln">    filas.sort()</span>
+<span class="ln">    pedidos = []</span>
+<span class="ln">    numero, pendiente = 1230, None</span>
+<span class="ln">    for i, (_, medio, c) in enumerate(filas):</span>
+<span class="ln">        if pendiente is None and HABILES[i * len(HABILES) // len(filas)].day &gt;= 14:</span>
+<span class="ln">            pendiente, numero = f"BT-{numero}", numero + 1    # un número que quedó «pendiente»</span>
+<span class="ln">        numero += 1</span>
+<span class="ln">        pedidos.append({"pedido": f"BT-{numero - 1}", "fecha": HABILES[i * len(HABILES) // len(filas)],</span>
+<span class="ln">                        "medio": medio, "total": c, "estado": "pagado"})</span>
+<span class="ln"></span>
+<span class="ln">    def elegir(medio, total, dia):</span>
+<span class="ln">        """El primer pedido de ese medio desde ese día toma ese monto, sin cambiar la suma."""</span>
+<span class="ln">        p = next(p for p in pedidos if p["medio"] == medio and p["fecha"].day &gt;= dia and "fijo" not in p)</span>
+<span class="ln">        sobra = p["total"] - total</span>
+<span class="ln">        for q in pedidos:</span>
+<span class="ln">            if sobra == 0:</span>
+<span class="ln">                break</span>
+<span class="ln">            if q is not p and q["medio"] == medio and "fijo" not in q:</span>
+<span class="ln">                paso = 100 if sobra &gt; 0 else -100</span>
+<span class="ln">                q["total"] += paso</span>
+<span class="ln">                sobra -= paso</span>
+<span class="ln">        p["total"], p["fijo"] = total, True</span>
+<span class="ln">        return p</span>
+<span class="ln"></span>
+<span class="ln">    sin_cobro = elegir("efectivo", 4900, 9)     # marcado «pagado» sin cobro</span>
+<span class="ln">    devuelto = elegir("tarjeta", 8200, 16)      # se devolverán 36,00</span>
+<span class="ln"></span>
+<span class="ln">    # 2) lo que la pasarela cobró: un cobro por pedido pagado, menos el que no se cobró,</span>
+<span class="ln">    #    más un cobro que la tienda nunca anotó</span>
+<span class="ln">    cobros = []</span>
+<span class="ln">    for i, p in enumerate(pedidos):</span>
+<span class="ln">        if p is sin_cobro:</span>
+<span class="ln">            continue</span>
+<span class="ln">        cobros.append({"cobro": f"PE-{0xD10000 + i * 37:06X}", "pedido": p["pedido"], "fecha": p["fecha"],</span>
+<span class="ln">                       "medio": p["medio"], "tipo": "venta", "bruto": p["total"],</span>
+<span class="ln">                       "comision": comision(p["medio"], p["total"])})</span>
+<span class="ln">    cobros.append({"cobro": "PE-D14F9A", "pedido": pendiente, "fecha": date(2027, 12, 14), "medio": "tarjeta",</span>
+<span class="ln">                   "tipo": "venta", "bruto": 6400, "comision": comision("tarjeta", 6400)})</span>
+<span class="ln">    cobro_dev = next(c for c in cobros if c["pedido"] == devuelto["pedido"])</span>
+<span class="ln">    cobros.append({"cobro": cobro_dev["cobro"], "pedido": devuelto["pedido"], "fecha": date(2027, 12, 17),</span>
+<span class="ln">                   "medio": "tarjeta", "tipo": "devolucion", "bruto": -3600, "comision": 0})</span>
+<span class="ln">    cobros.append({"cobro": "PE-C41B07", "pedido": "BT-1188", "fecha": date(2027, 12, 21), "medio": "tarjeta",</span>
+<span class="ln">                   "tipo": "contracargo", "bruto": -7200, "comision": 1500})</span>
+<span class="ln">    cobros.sort(key=lambda c: c["fecha"])</span>
+<span class="ln">    for c in cobros:</span>
+<span class="ln">        c["neto"] = c["bruto"] - c["comision"]</span>
+<span class="ln">        c["abono"] = abono(c["fecha"])</span>
+<span class="ln">        c["liquidacion"] = f"LIQ-{c['abono']:%Y%m%d}"</span>
+<span class="ln">    # 3) las 41 autorizaciones del ataque del 12-12, anuladas el 13 sin captura</span>
+<span class="ln">    anuladas = [{"cobro": f"PE-AT{n:04d}", "pedido": "", "fecha": date(2027, 12, 13), "medio": "tarjeta",</span>
+<span class="ln">                 "tipo": "anulada", "bruto": 100, "comision": 0, "neto": 0, "abono": None,</span>
+<span class="ln">                 "liquidacion": ""} for n in range(1, 42)]</span>
+<span class="ln"></span>
+<span class="ln">    # 4) el extracto del banco: un depósito por liquidación, hasta el 31-12</span>
+<span class="ln">    banco = {}</span>
+<span class="ln">    for c in cobros:</span>
+<span class="ln">        if c["abono"] &lt;= date(2027, 12, 31):</span>
+<span class="ln">            banco[c["liquidacion"]] = banco.get(c["liquidacion"], 0) + c["neto"]</span>
+<span class="ln">    depositos = [{"fecha": date(int(k[4:8]), int(k[8:10]), int(k[10:12])), "glosa": f"PASARELA EJEMPLO {k}",</span>
+<span class="ln">                  "monto": v} for k, v in sorted(banco.items())]</span>
+<span class="ln">    pedidos.append({"pedido": pendiente, "fecha": date(2027, 12, 14), "medio": "tarjeta", "total": 6400,</span>
+<span class="ln">                    "estado": "pendiente"})</span>
+<span class="ln">    pedidos.sort(key=lambda p: p["pedido"])</span>
+<span class="ln">    return pedidos, cobros + anuladas, depositos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def dinero(centavos):</span>
+<span class="ln">    return f"{centavos / 100:.2f}"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def escribir(nombre, columnas, filas):</span>
+<span class="ln">    with open(nombre, "w", newline="", encoding="utf-8") as f:</span>
+<span class="ln">        w = csv.writer(f)</span>
+<span class="ln">        w.writerow(columnas)</span>
+<span class="ln">        w.writerows(filas)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">if __name__ == "__main__":</span>
+<span class="ln">    pedidos, pasarela, banco = generar()</span>
+<span class="ln">    escribir("pedidos.csv", ["pedido", "fecha", "medio", "total", "estado"],</span>
+<span class="ln">             [[p["pedido"], p["fecha"], p["medio"], dinero(p["total"]), p["estado"]] for p in pedidos])</span>
+<span class="ln">    escribir("pasarela.csv", ["fecha", "cobro", "pedido", "tipo", "medio", "bruto", "comision", "neto", "liquidacion"],</span>
+<span class="ln">             [[c["fecha"], c["cobro"], c["pedido"], c["tipo"], c["medio"], dinero(c["bruto"]),</span>
+<span class="ln">               dinero(c["comision"]), dinero(c["neto"]), c["liquidacion"]] for c in pasarela])</span>
+<span class="ln">    escribir("banco.csv", ["fecha", "glosa", "monto"],</span>
+<span class="ln">             [[d["fecha"], d["glosa"], dinero(d["monto"])] for d in banco])</span>
+<span class="ln">    pagados = [p for p in pedidos if p["estado"] == "pagado"]</span>
+<span class="ln">    print(f"pedidos.csv: {len(pedidos)} filas; {len(pagados)} pagados por {sum(p['total'] for p in pagados) / 100:.2f}")</span>
+<span class="ln">    print(f"pasarela.csv: {len(pasarela)} filas")</span>
+<span class="ln">    print(f"banco.csv: {len(banco)} depositos por {sum(d['monto'] for d in banco) / 100:.2f}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 147 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python pp09_datos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Abre <code>pedidos.csv</code>, <code>pasarela.csv</code> y <code>banco.csv</code> en tu hoja de cálculo. Si tu computadora usa la coma como separador decimal, al importar indica que el decimal es el punto.</span></li><li><span>En una columna nueva de <code>pasarela</code>, busca cada <code>pedido</code> en <code>pedidos</code> (función de búsqueda, como <code>BUSCARV</code> o <code>XLOOKUP</code>).</span></li><li><span>Agrupa el neto de la pasarela por <code>liquidacion</code> y compáralo con los depósitos del banco.</span></li><li><span><b>Opcional, pide cuenta gratuita:</b> si quieres ver un archivo real de una pasarela del mercado, usa el modo de prueba de una (por ejemplo, <a href="https://docs.stripe.com/reports" target="_blank" rel="noopener">Stripe</a>): crea una cuenta, haz tres o cuatro pagos con sus tarjetas de prueba y descarga la lista de pagos en CSV desde el panel. Nunca uses tarjetas reales. Crúzalo con una lista de pedidos inventada.</span></li></ol><p><b>Qué observar:</b> la columna que permite emparejar cada pago con su pedido es la referencia que tú enviaste; sin ella solo quedan monto y fecha. Además, cada línea trae la comisión descontada, y las líneas negativas no son errores: son devoluciones y contracargos.</p></div></section>
+<section><h2>Las partidas que no cuadran y cómo se investigan</h2><div class="prose"><p>Una partida pendiente no se borra ni se «ajusta» con un número: se investiga con un orden fijo y se le deja fecha de seguimiento.</p></div><figure class="fig fig-flujo" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 640 400" role="img" aria-label="Árbol para investigar una partida que no cuadra: se busca por identificador en las tres fuentes, se revisa la fecha de abono, se miran devoluciones y contracargos, se consulta el estado en la pasarela y, si no se explica, se abre un reclamo.">
+<defs><marker id="pp09-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp09-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp09-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp09-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp09-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp09-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp09-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="140" y="10" width="360" height="56" rx="8" class="c-apl"/>
+<text x="320.0" y="34.3" text-anchor="middle" class="t t-b" style="font-size:12px">① ¿Aparece en las tres fuentes?</text>
+<text x="320.0" y="50.3" text-anchor="middle" class="t" style="font-size:12px">Busca por BT-…, PE-… y LIQ-…</text>
+<path d="M320 68 L320 86" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp09-5-g)"/>
+<text x="340" y="82" text-anchor="start" class="t t-m" style="font-size:11px">no</text>
+<rect x="140" y="88" width="360" height="56" rx="8" class="c-apl"/>
+<text x="320.0" y="112.3" text-anchor="middle" class="t t-b" style="font-size:12px">② ¿Es solo de fecha?</text>
+<text x="320.0" y="128.3" text-anchor="middle" class="t" style="font-size:12px">Mira la fecha de abono y el corte del extracto</text>
+<path d="M320 146 L320 164" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp09-5-g)"/>
+<text x="340" y="160" text-anchor="start" class="t t-m" style="font-size:11px">no alcanza</text>
+<rect x="140" y="166" width="360" height="56" rx="8" class="c-apl"/>
+<text x="320.0" y="190.3" text-anchor="middle" class="t t-b" style="font-size:12px">③ ¿Hay un ajuste?</text>
+<text x="320.0" y="206.3" text-anchor="middle" class="t" style="font-size:12px">Devoluciones, contracargos, cargos y retenciones</text>
+<path d="M320 224 L320 242" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp09-5-g)"/>
+<text x="340" y="238" text-anchor="start" class="t t-m" style="font-size:11px">no alcanza</text>
+<rect x="140" y="244" width="360" height="56" rx="8" class="c-apl"/>
+<text x="320.0" y="268.3" text-anchor="middle" class="t t-b" style="font-size:12px">④ ¿Qué dice el estado real?</text>
+<text x="320.0" y="284.3" text-anchor="middle" class="t" style="font-size:12px">Consulta el cobro en la pasarela, no la captura de pantalla</text>
+<path d="M320 302 L320 320" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp09-5-g)"/>
+<text x="340" y="316" text-anchor="start" class="t t-m" style="font-size:11px">no alcanza</text>
+<rect x="140" y="322" width="360" height="56" rx="8" class="c-tra"/>
+<text x="320.0" y="346.3" text-anchor="middle" class="t t-b" style="font-size:12px">⑤ ¿Sigue sin explicarse?</text>
+<text x="320.0" y="362.3" text-anchor="middle" class="t" style="font-size:12px">Anota, abre un reclamo y ponle fecha de seguimiento</text>
+<path d="M502 38 L548 38" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp09-5-enl)"/>
+<text x="553" y="34" text-anchor="start" class="t t-s" style="font-size:11px">sí: comparar</text>
+<text x="553" y="49" text-anchor="start" class="t t-s" style="font-size:11px">montos</text>
+<path d="M502 116 L548 116" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp09-5-enl)"/>
+<text x="553" y="112" text-anchor="start" class="t t-s" style="font-size:11px">sí: en</text>
+<text x="553" y="127" text-anchor="start" class="t t-s" style="font-size:11px">tránsito</text>
+<path d="M502 194 L548 194" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp09-5-enl)"/>
+<text x="553" y="190" text-anchor="start" class="t t-s" style="font-size:11px">sí: registrar</text>
+<text x="553" y="205" text-anchor="start" class="t t-s" style="font-size:11px">el ajuste</text>
+<path d="M502 272 L548 272" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp09-5-enl)"/>
+<text x="553" y="268" text-anchor="start" class="t t-s" style="font-size:11px">sí: corregir</text>
+<text x="553" y="283" text-anchor="start" class="t t-s" style="font-size:11px">el pedido</text>
+</svg></div><figcaption><b>Cómo se investiga una partida.</b> Cada paso descarta una causa; la mayoría se resuelve en los tres primeros. Solo lo que sobrevive a los cuatro primeros va a reclamo.</figcaption></figure><div class="prose"><p>Así quedó diciembre cuando Rebeca y Jacinta terminaron. Si hiciste el primer laboratorio, compara:</p><div class="tbl"><table><thead><tr><th>Concepto</th><th>Monto</th></tr></thead><tbody><tr><td>Pedidos pagados según la tienda (412)</td><td>18 540,00</td></tr><tr><td>Pedido <code>BT-1351</code> marcado pagado sin cobro (efectivo)</td><td>−49,00</td></tr><tr><td>Cobro <code>PE-D14F9A</code> sin pedido marcado (<code>BT-1392</code>)</td><td>+64,00</td></tr><tr><td>Comisiones de 412 ventas</td><td>−693,78</td></tr><tr><td>Devolución parcial de <code>BT-1429</code></td><td>−36,00</td></tr><tr><td>Contracargo de <code>BT-1188</code> (72,00) y su cargo (15,00)</td><td>−87,00</td></tr><tr><td>En tránsito al 31-12 (35 ventas, neto)</td><td>−1 469,33</td></tr><tr><td><b>Depositado en diciembre</b></td><td><b>16 268,89</b></td></tr></tbody></table></div><p>Y esto es lo que descubrieron en cada caso:</p><ul><li><b><code>BT-1351</code></b> era un pago en efectivo en Farmacias Ejemplo. La referencia se creó el 9 y venció a las 48 horas sin que nadie pagara. Alguien lo marcó como pagado a mano tras recibir la foto de un comprobante, y salió el paquete. Jacinta escribe a la clienta y quita el botón de «marcar pagado» a mano.</li><li><b><code>BT-1392</code></b>: el cliente pagó, pero el complemento de la tienda contestó <code>200</code> al aviso <b>antes</b> de guardarlo, falló al escribir y la pasarela no reintentó. Se corrige guardando primero y respondiendo después, como explica <a href="https://aaramirez.github.io/backend/17-asincronas-y-webhooks.html" target="_blank" rel="noopener">Backend y APIs, cap. 17</a>, y revisando cada día los cobros sin pedido.</li><li><b><code>BT-1429</code></b>: un jarrón llegó roto y Jacinta devolvió 36,00 desde el panel de la pasarela. La tienda nunca lo supo.</li><li><b><code>BT-1188</code></b>: venta de noviembre. El cliente dice que no recibió el paquete (motivo de disputa de «no recibido», código Visa 13.1). 3-D Secure <b>no</b> protege de esto: se defiende con la guía de envío y la firma de entrega.</li><li><b>En tránsito:</b> las ventas del 30 y 31 caen el 3 y el 4 de enero. No hay nada que arreglar, solo anotarlo.</li></ul><p>Los <b>41</b> cobros de 1,00 del ataque del 12 de diciembre (<a href="08-3-d-secure.html">cap. 8</a>) aparecen en el reporte de transacciones como <code>anulada</code>: nunca se capturaron, así que no hay comisión ni depósito. Sirven de recordatorio: el reporte de transacciones y el archivo de liquidación no son lo mismo.</p><p>Las comisiones merecen su propio control, porque son la partida más grande. Sobre 18 555,00 cobrados en diciembre fueron <b>693,78</b>, es decir 3,74 %:</p><div class="tbl"><table><thead><tr><th>Medio</th><th>Ventas</th><th>Cobrado</th><th>Comisión</th></tr></thead><tbody><tr><td>Tarjeta nacional</td><td>251</td><td>11 314,00</td><td>460,13</td></tr><tr><td>Tarjeta extranjera</td><td>12</td><td>690,00</td><td>37,41</td></tr><tr><td>Billetera</td><td>58</td><td>2 610,00</td><td>106,16</td></tr><tr><td>PagoAhora</td><td>52</td><td>2 236,00</td><td>20,08</td></tr><tr><td>Efectivo con referencia</td><td>21</td><td>809,00</td><td>25,20</td></tr><tr><td>Paga Luego</td><td>18</td><td>896,00</td><td>44,80</td></tr></tbody></table></div><p>Con la tarifa de tarjeta nacional para todo, como en la comparación del <a href="02-pasarela-psp-y-agregador.html">capítulo 2</a>, serían 754,63 redondeando venta por venta (el capítulo 2 estimó 753,96 sobre 18 540,00 y sin redondear cada una): PagoAhora y el efectivo bajan el promedio. Rebeca recalcula cada comisión con la tarifa del contrato (3,40 % + 0,30, redondeando <b>por transacción</b>) y la compara con la del archivo. Un cobro de 45,00 en tarjeta nacional deja 1,83.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un conciliador de tres archivos en Python</h3></div><p>Con los CSV de la práctica anterior en la misma carpeta, guarda esto como <code>pp09_conciliar.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Cruza pedidos.csv, pasarela.csv y banco.csv de diciembre y arma el puente.</span>
+<span class="ln">import csv</span>
+<span class="ln">from decimal import Decimal</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def leer(nombre):</span>
+<span class="ln">    with open(nombre, encoding="utf-8") as f:</span>
+<span class="ln">        return list(csv.DictReader(f))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">pedidos = leer("pedidos.csv")</span>
+<span class="ln">pasarela = [f for f in leer("pasarela.csv") if f["tipo"] != "anulada"]   # sin captura no hay dinero</span>
+<span class="ln">banco = leer("banco.csv")</span>
+<span class="ln"></span>
+<span class="ln">ventas = {f["pedido"]: f for f in pasarela if f["tipo"] == "venta"}</span>
+<span class="ln">pagados = {p["pedido"]: p for p in pedidos if p["estado"] == "pagado"}</span>
+<span class="ln">depositos = {d["glosa"].split()[-1]: Decimal(d["monto"]) for d in banco}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def suma(filas, campo):</span>
+<span class="ln">    return sum((Decimal(f[campo]) for f in filas), Decimal("0"))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("1) Pedidos marcados pagados sin ningún cobro")</span>
+<span class="ln">sin_cobro = [p for n, p in pagados.items() if n not in ventas]</span>
+<span class="ln">for p in sin_cobro:</span>
+<span class="ln">    print("  ", p["pedido"], p["medio"], p["total"])</span>
+<span class="ln"></span>
+<span class="ln">print("2) Cobros sin pedido pagado en la tienda")</span>
+<span class="ln">sin_pedido = [v for n, v in ventas.items() if n not in pagados]</span>
+<span class="ln">for v in sin_pedido:</span>
+<span class="ln">    print("  ", v["pedido"], v["cobro"], v["bruto"])</span>
+<span class="ln"></span>
+<span class="ln">print("3) Devoluciones y contracargos que descuenta la pasarela")</span>
+<span class="ln">ajustes = [f for f in pasarela if f["tipo"] in ("devolucion", "contracargo")]</span>
+<span class="ln">for a in ajustes:</span>
+<span class="ln">    print("  ", a["tipo"], a["pedido"], "neto", a["neto"])</span>
+<span class="ln"></span>
+<span class="ln">print("4) Líneas que todavía no llegan al banco")</span>
+<span class="ln">transito = [f for f in pasarela if f["liquidacion"] not in depositos]</span>
+<span class="ln">print("  ", len(transito), "líneas por", suma(transito, "neto"))</span>
+<span class="ln"></span>
+<span class="ln">print("5) Depósitos que no coinciden con su liquidación")</span>
+<span class="ln">malos = 0</span>
+<span class="ln">for liq, monto in depositos.items():</span>
+<span class="ln">    lineas = suma([f for f in pasarela if f["liquidacion"] == liq], "neto")</span>
+<span class="ln">    if lineas != monto:</span>
+<span class="ln">        malos += 1</span>
+<span class="ln">        print("  ", liq, "archivo", lineas, "banco", monto)</span>
+<span class="ln">print("  ", "ninguno" if not malos else f"{malos} con diferencia")</span>
+<span class="ln"></span>
+<span class="ln">comisiones = suma([f for f in pasarela if f["tipo"] == "venta"], "comision")</span>
+<span class="ln">puente = [</span>
+<span class="ln">    ("Pedidos pagados según la tienda", suma(pagados.values(), "total")),</span>
+<span class="ln">    ("- pedidos pagados sin cobro", -suma(sin_cobro, "total")),</span>
+<span class="ln">    ("+ cobros sin pedido pagado", suma(sin_pedido, "bruto")),</span>
+<span class="ln">    ("- comisiones de las ventas", -comisiones),</span>
+<span class="ln">    ("+ devoluciones y contracargos (neto)", suma(ajustes, "neto")),</span>
+<span class="ln">    ("- en tránsito al 31 de diciembre", -suma(transito, "neto")),</span>
+<span class="ln">]</span>
+<span class="ln">print()</span>
+<span class="ln">total = Decimal("0")</span>
+<span class="ln">for nombre, valor in puente:</span>
+<span class="ln">    total += valor</span>
+<span class="ln">    print(f"{nombre:40s}{valor:12.2f}")</span>
+<span class="ln">real = sum(depositos.values())</span>
+<span class="ln">print(f"{'= depósito esperado':40s}{total:12.2f}")</span>
+<span class="ln">print(f"{'depósito real del banco':40s}{real:12.2f}")</span>
+<span class="ln">print("Diferencia sin explicar:", total - real)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 69 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python pp09_conciliar.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Lee las cinco listas en orden y localiza cada caso en los CSV.</span></li><li><span>Cambia en <code>banco.csv</code> un depósito en 1,00 y vuelve a ejecutar.</span></li><li><span>Elimina una línea de <code>pasarela.csv</code> y mira en qué lista aparece.</span></li></ol><p><b>Qué observar:</b> la última línea dice «Diferencia sin explicar: 0.00». Al tocar un depósito, el paso 5 señala la liquidación exacta: cuadrar primero por liquidación y después por pedido acota el problema.</p></div><div class="caso"><b>Un caso real</b><p>Un comercio de la región cuadraba sus ventas sumando los depósitos del mes y comparándolos con la suma de pedidos, con una «tolerancia» de unos pocos puntos que atribuía a comisiones. Al cruzar por referencia encontró pedidos despachados sin cobro que la tolerancia escondía desde hacía meses. Una diferencia que entra en el margen no está explicada.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en finanzas, pide el archivo por liquidación y no solo el extracto. Si atiendes comercios, pregunta qué guardan de cada cobro y quién revisa los cobros sin pedido. Si eres de producto o tecnología, la referencia del pedido debe viajar desde el primer día: añadirla después no sirve para lo que ya se vendió.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Conciliar es seguir una referencia desde el pedido hasta el banco: si viaja completa, el cuadre se hace solo; si se pierde, alguien lo hace a mano.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué no basta con comparar el total vendido con el total depositado?</summary><p>Porque las comisiones, las devoluciones, los contracargos y las fechas se mezclan, y dos errores pueden compensarse sin que se note.</p></details><details><summary>¿Qué es dinero en tránsito?</summary><p>Ventas capturadas en un periodo cuyo depósito cae en el siguiente, por el plazo D+2 hábil y los fines de semana.</p></details><details><summary>¿Por qué el contracargo de una venta de noviembre aparece en el cuadre de diciembre?</summary><p>Porque la pasarela lo descuenta de una liquidación cuando ocurre, no cuando se vendió.</p></details><details><summary>¿Por qué monto y fecha son una referencia débil?</summary><p>Porque varias ventas del mismo día tienen el mismo monto y no se sabe cuál es cuál.</p></details><details><summary>¿Deben aparecer en el archivo de liquidación las autorizaciones anuladas?</summary><p>No: nunca se capturó dinero. Sí pueden aparecer en el reporte de transacciones.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un archivo <b>camt.053</b> y en qué se parece a un extracto en PDF?<small>Pista: busca «ISO 20022 camt.053 bank to customer statement».</small></li><li>¿Qué significa que un sistema contable lleve cuentas por <b>devengo</b> (<i>accrual</i>) y no por caja?<small>Pista: busca «principio de devengo».</small></li><li>¿Qué es una <b>retención de impuestos</b> en la fuente y quién la declara?<small>Pista: busca «retención en la fuente ventas con tarjeta» en tu país.</small></li><li>¿Qué es el <b>redondeo bancario</b> y en qué se diferencia del redondeo «medio hacia arriba»?<small>Pista: busca «redondeo al par más cercano».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.stripe.com/reports" target="_blank" rel="noopener">Stripe: reportes (en inglés) <small>referencia</small></a><a class="vid" href="https://docs.stripe.com/reports/payout-reconciliation" target="_blank" rel="noopener">Stripe: conciliación de pagos a la cuenta (en inglés) <small>referencia</small></a><a class="vid" href="https://docs.adyen.com/reporting/settlement-reconciliation/transaction-level/settlement-details-report/" target="_blank" rel="noopener">Adyen: reporte de detalle de liquidación (en inglés) <small>referencia</small></a><a class="vid" href="https://docs.python.org/3/library/csv.html" target="_blank" rel="noopener">Python: el módulo csv <small>documentación</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const HAB=[];for(let d=1;d<=31;d++){const w=new Date(Date.UTC(2027,11,d)).getUTCDay();if(w>0&&w<6)HAB.push(d);}
+  // abono: segundo día hábil después de la captura; 32 = 1-1-2028, 34 = 3-1, 35 = 4-1
+  const abono=d=>{let n=0;while(n<2){d++;const w=new Date(Date.UTC(2027,11,d)).getUTCDay();if(w>0&&w<6)n++;}return d;};
+  const G={tarjeta:[250,11250,[42,38,56,30,49,64,27,45,52,34,61]],extranjera:[12,690,[58,46,72,54]],billetera:[58,2610,[44,39,52,33,61,41]],pagoahora:[52,2236,[40,36,55,29,47]],efectivo:[22,858,[36,31,49,34,45]],pagaluego:[18,896,[52,44,60,38]]};
+  const comi=(m,c)=>m==='tarjeta'||m==='billetera'?Math.floor((c*340+5000)/10000)+30:m==='extranjera'?Math.floor((c*490+5000)/10000)+30:m==='pagoahora'?Math.floor((c*90+5000)/10000):m==='efectivo'?120:Math.floor((c*500+5000)/10000);
+  function datos(){
+    const filas=[];
+    Object.entries(G).forEach(([m,[n,total,pr]])=>{const a=Array.from({length:n},(_,i)=>pr[i%pr.length]);let i=0,s=a.reduce((x,y)=>x+y,0);
+      while(s!==total){const p=s<total?1:-1;a[i%n]+=p;s+=p;i++;}
+      a.forEach((v,j)=>filas.push({k:(j+0.5)/n,medio:m,total:v*100}));});
+    filas.sort((x,y)=>x.k-y.k||(x.medio<y.medio?-1:x.medio>y.medio?1:0)||x.total-y.total);
+    const ped=[];let num=1230,pend=null;
+    filas.forEach((f,i)=>{const dia=HAB[Math.floor(i*HAB.length/filas.length)];if(!pend&&dia>=14){pend='BT-'+num;num++;}
+      ped.push({pedido:'BT-'+num,dia,medio:f.medio,total:f.total,estado:'pagado'});num++;});
+    const fijar=(m,total,dia)=>{const p=ped.find(x=>x.medio===m&&x.dia>=dia&&!x.fijo);let sobra=p.total-total;
+      for(const q of ped){if(!sobra)break;if(q!==p&&q.medio===m&&!q.fijo){const paso=sobra>0?100:-100;q.total+=paso;sobra-=paso;}}p.total=total;p.fijo=true;return p;};
+    const sin=fijar('efectivo',4900,9),dev=fijar('tarjeta',8200,16);
+    const cob=[];
+    ped.forEach((p,i)=>{if(p===sin)return;cob.push({cobro:'PE-'+(0xD10000+i*37).toString(16).toUpperCase(),pedido:p.pedido,dia:p.dia,medio:p.medio,tipo:'venta',bruto:p.total,com:comi(p.medio,p.total)});});
+    cob.push({cobro:'PE-D14F9A',pedido:pend,dia:14,medio:'tarjeta',tipo:'venta',bruto:6400,com:comi('tarjeta',6400)});
+    const cd=cob.find(c=>c.pedido===dev.pedido);
+    cob.push({cobro:cd.cobro,pedido:dev.pedido,dia:17,medio:'tarjeta',tipo:'devolucion',bruto:-3600,com:0});
+    cob.push({cobro:'PE-C41B07',pedido:'BT-1188',dia:21,medio:'tarjeta',tipo:'contracargo',bruto:-7200,com:1500});
+    cob.sort((x,y)=>x.dia-y.dia);
+    cob.forEach(c=>{c.neto=c.bruto-c.com;c.abono=abono(c.dia);});
+    ped.push({pedido:pend,dia:14,medio:'tarjeta',total:6400,estado:'pendiente'});
+    return {ped,cob,sin,dev,pend};
+  }
+  const d=datos();
+  const M=c=>{const s=c<0?'−':'';const a=Math.abs(c);const e=String(Math.floor(a/100)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');return s+e+','+String(a%100).padStart(2,'0');};
+  const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+  const pag=d.ped.filter(p=>p.estado==='pagado');
+  const ped=sum(pag,p=>p.total),com=sum(d.cob.filter(c=>c.tipo==='venta'),c=>c.com);
+  const dep=sum(d.cob.filter(c=>c.abono<=31),c=>c.neto);
+  const trans=d.cob.filter(c=>c.abono>31);
+  const fd=n=>n+'-12';
+  const cobSin=d.cob.find(c=>c.cobro==='PE-D14F9A');
+  const dv=d.cob.find(c=>c.tipo==='devolucion');
+  const OPC=['— elige la explicación —','Se devolvió dinero en la pasarela y la tienda no lo anotó','Contracargo de una venta de otro mes, descontado del depósito','La pasarela cobró y la tienda nunca marcó el pedido','La tienda marcó pagado un pedido que nadie pagó','Ventas en tránsito: se depositan en enero','La comisión está mal calculada','Cobro duplicado al mismo cliente','No cuenta: autorizaciones anuladas sin capturar'];
+  const CASOS=[
+    {id:'a',t:'Pedido '+d.sin.pedido+' · efectivo · '+M(d.sin.total),
+     e:'Tienda: <b>pagado</b>. Pasarela: no hay ningún cobro. Hay una referencia de Farmacias Ejemplo creada el '+fd(d.sin.dia)+' sin confirmación de pago.',ok:4,v:-d.sin.total,r:'Pedido marcado pagado sin cobro'},
+    {id:'b',t:'Cobro '+cobSin.cobro+' · '+M(cobSin.bruto)+' · '+d.pend,
+     e:'Pasarela: capturado el 14-12. Tienda: el pedido figura <b>pendiente</b>. El aviso se entregó con respuesta 200.',ok:3,v:cobSin.bruto,r:'Cobro sin pedido marcado'},
+    {id:'c',t:'Línea '+M(dv.bruto)+' sobre '+dv.cobro+' · '+dv.pedido,
+     e:'Archivo de liquidación: línea negativa del 17-12. Tienda: el pedido sigue pagado por '+M(d.dev.total)+', sin nada más.',ok:1,v:dv.bruto,r:'Devolución sin registrar en la tienda'},
+    {id:'d',t:'Línea −87,00 (−72,00 y −15,00) · BT-1188',
+     e:'Archivo de liquidación del 21-12. El pedido BT-1188 no está en la lista de pedidos de diciembre.',ok:2,v:-8700,r:'Contracargo y cargo descontados'},
+    {id:'e',t:trans.length+' ventas del 30 y 31-12 · '+M(sum(trans,c=>c.bruto)),
+     e:'Archivo de liquidación: fecha de abono 3-1 y 4-1-2028. Extracto de diciembre: no aparecen. Neto de esas ventas: '+M(sum(trans,c=>c.neto))+'.',ok:5,v:-sum(trans,c=>c.neto),r:'Ventas en tránsito (neto)'},
+    {id:'f',t:'41 filas de 1,00 del 13-12 · PE-AT0001 a PE-AT0041',
+     e:'Reporte de transacciones: estado <b>anulada</b>, sin pedido, sin comisión y sin liquidación.',ok:8,v:0,r:''}
+  ];
+  $('#pp09a-tres').innerHTML='<div class="pp09a-box">Tienda (pedidos)<b>'+M(ped)+'</b>'+pag.length+' pagados y '+(d.ped.length-pag.length)+' pendiente</div><div class="pp09a-box">Pasarela (reporte)<b>'+(d.cob.length+41)+' filas</b>ventas, ajustes y anuladas</div><div class="pp09a-box">Banco (extracto de dic.)<b>'+M(dep)+'</b>'+new Set(d.cob.filter(c=>c.abono<=31).map(c=>c.abono)).size+' depósitos</div>';
+  let cruzado=false,hechas={};
+  function puente(){
+    let f='<tr><td>Pedidos que la tienda marcó pagados</td><td>'+M(ped)+'</td></tr><tr><td>Comisiones de las ventas (según el archivo)</td><td>'+M(-com)+'</td></tr>';
+    let ex=0;
+    CASOS.forEach(c=>{if(hechas[c.id]&&c.v){f+='<tr><td>'+c.r+'</td><td>'+(c.v>0?'+':'')+M(c.v)+'</td></tr>';ex+=c.v;}});
+    const falta=ped-com+ex-dep;
+    f+='<tr><td><b>Depositado en diciembre (banco)</b></td><td><b>'+M(dep)+'</b></td></tr><tr><td>Sin explicar todavía</td><td>'+M(falta)+'</td></tr>';
+    $('#pp09a-puente').innerHTML=f;return falta;
+  }
+  function pintar(){
+    const C=$('#pp09a-cards');C.innerHTML='';
+    if(!cruzado){$('#pp09a-btns').hidden=true;return;}
+    CASOS.forEach(c=>{const x=document.createElement('div');x.className='pp09a-card';x.id='pp09a-c-'+c.id;
+      x.innerHTML='<b>'+c.t+'</b><span>'+c.e+'</span><label class="hint" for="pp09a-s-'+c.id+'">Explicación</label><select id="pp09a-s-'+c.id+'">'+OPC.map((o,i)=>'<option value="'+i+'">'+o+'</option>').join('')+'</select><span id="pp09a-f-'+c.id+'" aria-live="polite"></span>';
+      C.appendChild(x);});
+    $('#pp09a-btns').hidden=false;
+  }
+  $('#pp09a-go').addEventListener('click',()=>{cruzado=true;hechas={};pintar();
+    const porRef=pag.filter(p=>d.cob.some(c=>c.pedido===p.pedido&&c.tipo==='venta')).length;
+    $('#pp09a-res').innerHTML='<span class="big">'+porRef+' de '+pag.length+' pedidos pagados emparejan solos</span><span>Quedan seis casos que la máquina no sabe explicar. Cinco son diferencias de verdad.</span>';
+    $('#pp09a-out').innerHTML='';puente();});
+  $('#pp09a-reset').addEventListener('click',()=>{cruzado=false;hechas={};pintar();$('#pp09a-res').innerHTML='<span>Todavía no se cruzó nada.</span>';$('#pp09a-out').innerHTML='';puente();});
+  $('#pp09a-ver').addEventListener('click',()=>{if(!cruzado)return;let bien=0,resp=0;
+    CASOS.forEach(c=>{const v=+$('#pp09a-s-'+c.id).value,x=$('#pp09a-c-'+c.id),f=$('#pp09a-f-'+c.id);
+      x.classList.remove('ok','mal');delete hechas[c.id];f.textContent='';
+      if(!v)return;resp++;
+      if(v===c.ok){x.classList.add('ok');hechas[c.id]=1;bien++;f.textContent='Correcto.';}
+      else{x.classList.add('mal');f.textContent='No encaja con la evidencia: mira quién tiene el dato y qué fecha trae.';}});
+    const falta=puente();
+    $('#pp09a-out').innerHTML='<span class="big">'+bien+' de 6 explicados</span><span>'+(falta===0?'El puente cuadra: no queda dinero sin explicar.':'Faltan '+M(falta)+' por explicar.')+(resp<6?' Hay casos sin respuesta.':'')+'</span>';});
+  puente();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const HAB=[];for(let d=1;d<=31;d++){const w=new Date(Date.UTC(2027,11,d)).getUTCDay();if(w>0&&w<6)HAB.push(d);}
+  // abono: segundo día hábil después de la captura; 32 = 1-1-2028, 34 = 3-1, 35 = 4-1
+  const abono=d=>{let n=0;while(n<2){d++;const w=new Date(Date.UTC(2027,11,d)).getUTCDay();if(w>0&&w<6)n++;}return d;};
+  const G={tarjeta:[250,11250,[42,38,56,30,49,64,27,45,52,34,61]],extranjera:[12,690,[58,46,72,54]],billetera:[58,2610,[44,39,52,33,61,41]],pagoahora:[52,2236,[40,36,55,29,47]],efectivo:[22,858,[36,31,49,34,45]],pagaluego:[18,896,[52,44,60,38]]};
+  const comi=(m,c)=>m==='tarjeta'||m==='billetera'?Math.floor((c*340+5000)/10000)+30:m==='extranjera'?Math.floor((c*490+5000)/10000)+30:m==='pagoahora'?Math.floor((c*90+5000)/10000):m==='efectivo'?120:Math.floor((c*500+5000)/10000);
+  function datos(){
+    const filas=[];
+    Object.entries(G).forEach(([m,[n,total,pr]])=>{const a=Array.from({length:n},(_,i)=>pr[i%pr.length]);let i=0,s=a.reduce((x,y)=>x+y,0);
+      while(s!==total){const p=s<total?1:-1;a[i%n]+=p;s+=p;i++;}
+      a.forEach((v,j)=>filas.push({k:(j+0.5)/n,medio:m,total:v*100}));});
+    filas.sort((x,y)=>x.k-y.k||(x.medio<y.medio?-1:x.medio>y.medio?1:0)||x.total-y.total);
+    const ped=[];let num=1230,pend=null;
+    filas.forEach((f,i)=>{const dia=HAB[Math.floor(i*HAB.length/filas.length)];if(!pend&&dia>=14){pend='BT-'+num;num++;}
+      ped.push({pedido:'BT-'+num,dia,medio:f.medio,total:f.total,estado:'pagado'});num++;});
+    const fijar=(m,total,dia)=>{const p=ped.find(x=>x.medio===m&&x.dia>=dia&&!x.fijo);let sobra=p.total-total;
+      for(const q of ped){if(!sobra)break;if(q!==p&&q.medio===m&&!q.fijo){const paso=sobra>0?100:-100;q.total+=paso;sobra-=paso;}}p.total=total;p.fijo=true;return p;};
+    const sin=fijar('efectivo',4900,9),dev=fijar('tarjeta',8200,16);
+    const cob=[];
+    ped.forEach((p,i)=>{if(p===sin)return;cob.push({cobro:'PE-'+(0xD10000+i*37).toString(16).toUpperCase(),pedido:p.pedido,dia:p.dia,medio:p.medio,tipo:'venta',bruto:p.total,com:comi(p.medio,p.total)});});
+    cob.push({cobro:'PE-D14F9A',pedido:pend,dia:14,medio:'tarjeta',tipo:'venta',bruto:6400,com:comi('tarjeta',6400)});
+    const cd=cob.find(c=>c.pedido===dev.pedido);
+    cob.push({cobro:cd.cobro,pedido:dev.pedido,dia:17,medio:'tarjeta',tipo:'devolucion',bruto:-3600,com:0});
+    cob.push({cobro:'PE-C41B07',pedido:'BT-1188',dia:21,medio:'tarjeta',tipo:'contracargo',bruto:-7200,com:1500});
+    cob.sort((x,y)=>x.dia-y.dia);
+    cob.forEach(c=>{c.neto=c.bruto-c.com;c.abono=abono(c.dia);});
+    ped.push({pedido:pend,dia:14,medio:'tarjeta',total:6400,estado:'pendiente'});
+    return {ped,cob,sin,dev,pend};
+  }
+  const D=datos();
+  const cv=D.cob.filter(c=>c.tipo==='venta');
+  const ped=D.ped;
+  const k=(a,b)=>a+'|'+b;
+  const np={},nc={};
+  ped.forEach(p=>np[k(p.dia,p.total)]=(np[k(p.dia,p.total)]||0)+1);
+  cv.forEach(c=>nc[k(c.dia,c.bruto)]=(nc[k(c.dia,c.bruto)]||0)+1);
+  const conCobro=ped.filter(p=>cv.some(c=>c.pedido===p.pedido));
+  const unicos=conCobro.filter(p=>np[k(p.dia,p.total)]===1&&nc[k(p.dia,p.total)]===1).length;
+  const deps={};D.cob.filter(c=>c.abono<=31).forEach(c=>deps[c.abono]=(deps[c.abono]||0)+c.neto);
+  const nd=Object.keys(deps).length;
+  const montosUnicos=new Set(Object.values(deps)).size===nd;
+  const lineas=D.cob.filter(c=>c.abono<=31).length;
+  const n=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+  function ver(){
+    const a=$('#pp09b-a').checked,b=$('#pp09b-b').checked,c=$('#pp09b-c').checked,d=$('#pp09b-d').checked;
+    const r1=a&&b,r2=c,r3=d;
+    $('#pp09b-l1').classList.toggle('rota',r1);$('#pp09b-l2').classList.toggle('rota',r2);$('#pp09b-l3').classList.toggle('rota',r3);
+    const auto=r1?unicos:conCobro.length;
+    const manual1=conCobro.length-auto;
+    const manual2=r2?lineas:0;
+    const manual3=r3&&!montosUnicos?nd:0;
+    const total=manual1+manual2+manual3;
+    let h='<span class="big">'+n(total)+' partidas para hacer a mano</span>';
+    h+='<span>Pedido con cobro: '+n(auto)+' de '+n(conCobro.length)+' emparejan solos'+(r1?' (ya solo por fecha y monto: el resto tiene varios candidatos iguales).':(a||b)?' (queda el otro identificador como respaldo).':'.')+'</span>';
+    h+='<span>Línea con su depósito: '+(r2?'0 de '+n(lineas)+'; solo se puede revisar el total de cada día.':n(lineas)+' de '+n(lineas)+' emparejan solos.')+'</span>';
+    h+='<span>Depósito en el banco: '+(r3?(montosUnicos?'el código se perdió, pero hay un depósito por día y ningún monto se repite, así que fecha y monto todavía alcanzan.':'fecha y monto no alcanzan.'):nd+' de '+nd+' por su código.')+'</span>';
+    h+='<span>Con 2 minutos por partida (dato simulado): '+(total?String(Math.round(total*2/60*10)/10).replace('.',',')+' horas de trabajo cada mes.':'sin trabajo manual en el cruce.')+'</span>';
+    $('#pp09b-o').innerHTML=h;
+  }
+  ['a','b','c','d'].forEach(x=>$('#pp09b-'+x).addEventListener('change',ver));
+  ver();
+})();
+</script>
+</body>
+</html>

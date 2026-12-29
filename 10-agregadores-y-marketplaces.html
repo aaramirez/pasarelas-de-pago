@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agregadores y marketplaces · Pasarelas de pago · Pasarelas de pago</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El pago en línea de punta a punta, contado para cualquier área: pasarelas, PSP y agregadores, el *checkout* y la API de pagos, los pagos recurrentes, los otros medios de pago, la tokenización, 3-D Secure, la conciliación del comercio, los *marketplaces* y la orquestación entre varios adquirentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="agregadores-y-marketplaces">
+<header class="topbar"><a class="brand" href="index.html">Pasarelas de <b>pago</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 11</span><h1>Agregadores y marketplaces: cobrar por muchos vendedores</h1><p class="lede">Miércoles 1 de marzo de 2028. Barro y Telar abre sus puertas a diez talleres. Desde hoy Jacinta ya no vende solo lo suyo: en su tienda se paga dinero que es de otros, ella decide cómo se reparte y responde por ellos.</p><p class="descargas"><a href="10-agregadores-y-marketplaces.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p><b>Miércoles 1 de marzo de 2028.</b> En la portada de <code>barroytelar.example</code> aparece un nombre nuevo: <b>Barro y Telar Mercado</b>. Además de la cerámica de <b>Jacinta Albornoz</b>, hay diez talleres con su propia vitrina, entre ellos Tejidos de Valle Hondo. El cliente llena un solo carrito y paga una sola vez. Detrás de ese «una sola vez» hay una pregunta que Jacinta no se había hecho nunca: <b>¿de quién es el dinero que acaba de entrar?</b></p><p>Un <b>marketplace</b> (mercado en línea) reúne a varios vendedores en un mismo sitio. Para cobrar así hacen falta tres cosas que en una tienda simple no existen: dar de alta a cada vendedor, <b>dividir</b> cada pago y responder si uno falla. Rebeca Salom resume la parte contable en una frase: «De cada venta de un taller, lo tuyo es la comisión, no el precio».</p></div></section>
+<section><h2>La analogía del mercado de pulgas con una sola caja</h2><div class="analogia"><b>Imagínalo así</b><p>Un mercado de pulgas instala una caja única a la salida y la encarga a una empresa de confianza. El cliente paga todo junto; la caja custodia el dinero, anota qué puesto vendió qué y entrega a cada uno su parte. El organizador del mercado no toca ese dinero, pero fija las reglas: qué comisión se queda por el lugar y cuánto se guarda «por si alguien vuelve a reclamar». Si un vendedor desaparece y aparece un reclamo, el organizador tiene que responder por su puesto y, si no puede, la caja.</p></div><div class="prose"><p>La comodidad del cliente es la responsabilidad del organizador. En internet la caja es la empresa que procesa los pagos, el organizador es la plataforma y el puesto del mercado es un <b>subcomercio</b> (<i>sub-merchant</i>): un vendedor que cobra con tarjeta bajo el contrato de otro.</p></div><figure class="fig fig-arquitectura" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 640 330" role="img" aria-label="Un mercado con una sola caja: el cliente paga en la tienda de la plataforma Barro y Telar Mercado, que define el reparto; Pasarela Ejemplo, como facilitador, recibe, guarda y paga el dinero y tiene el contrato con los subcomercios; Adquirencia Ejemplo responde ante la red.">
+<defs><marker id="pp10-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp10-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp10-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp10-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp10-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp10-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp10-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="40" width="130" height="52" rx="8" class="c-fis"/>
+<text x="75.0" y="62.3" text-anchor="middle" class="t t-b" style="font-size:12px">Cliente</text>
+<text x="75.0" y="78.3" text-anchor="middle" class="t" style="font-size:12px">un solo pago</text>
+<rect x="190" y="40" width="210" height="52" rx="8" class="c-apl"/>
+<text x="295.0" y="62.3" text-anchor="middle" class="t t-b" style="font-size:12px">Barro y Telar Mercado</text>
+<text x="295.0" y="78.3" text-anchor="middle" class="t" style="font-size:12px">plataforma: define el reparto</text>
+<rect x="450" y="40" width="180" height="52" rx="8" class="c-tra"/>
+<text x="540.0" y="62.3" text-anchor="middle" class="t t-b" style="font-size:12px">Pasarela Ejemplo</text>
+<text x="540.0" y="78.3" text-anchor="middle" class="t" style="font-size:12px">recibe, guarda y paga</text>
+<rect x="450" y="140" width="180" height="52" rx="8" class="c-enl"/>
+<text x="540.0" y="162.3" text-anchor="middle" class="t t-b" style="font-size:12px">Adquirencia Ejemplo</text>
+<text x="540.0" y="178.3" text-anchor="middle" class="t" style="font-size:12px">responde ante la red</text>
+<rect x="450" y="240" width="180" height="44" rx="8" class="c-red"/>
+<text x="540.0" y="266.3" text-anchor="middle" class="t t-b" style="font-size:12px">Red y emisores</text>
+<path d="M142 66 L188 66" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp10-1-apl)"/>
+<path d="M402 66 L448 66" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp10-1-tra)"/>
+<path d="M540 94 L540 138" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp10-1-enl)"/>
+<path d="M540 194 L540 238" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp10-1-red)"/>
+<text x="540" y="22" text-anchor="middle" class="t t-m" style="font-size:12px">facilitador · contrato maestro</text>
+<rect x="10" y="200" width="78" height="44" rx="8" class="caja"/>
+<text x="49.0" y="226.0" text-anchor="middle" class="t t-b" style="font-size:11px">Tejidos</text>
+<path d="M49 198 C49 150 295 150 295 96" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp10-1-g)"/>
+<rect x="94" y="200" width="78" height="44" rx="8" class="caja"/>
+<text x="133.0" y="226.0" text-anchor="middle" class="t t-b" style="font-size:11px">Cestería</text>
+<path d="M133 198 C133 150 295 150 295 96" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp10-1-g)"/>
+<rect x="178" y="200" width="78" height="44" rx="8" class="caja"/>
+<text x="217.0" y="226.0" text-anchor="middle" class="t t-b" style="font-size:11px">Cerámica</text>
+<path d="M217 198 C217 150 295 150 295 96" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp10-1-g)"/>
+<rect x="262" y="200" width="78" height="44" rx="8" class="caja"/>
+<text x="301.0" y="226.0" text-anchor="middle" class="t t-b" style="font-size:11px">Madera</text>
+<path d="M301 198 C301 150 295 150 295 96" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp10-1-g)"/>
+<rect x="346" y="200" width="78" height="44" rx="8" class="caja"/>
+<text x="385.0" y="226.0" text-anchor="middle" class="t t-b" style="font-size:11px">Velas</text>
+<path d="M385 198 C385 150 295 150 295 96" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp10-1-g)"/>
+<text x="220" y="268" text-anchor="middle" class="t t-m" style="font-size:12px">diez talleres: subcomercios bajo la plataforma (aquí, cinco)</text>
+<text x="295" y="315" text-anchor="middle" class="t t-m" style="font-size:11.5px">La línea punteada es quién trabaja bajo quién; cada taller tiene su número de subcomercio.</text>
+</svg></div><figcaption><b>Una sola caja.</b> El cliente paga una vez en la tienda de la plataforma, y el dinero lo recibe, lo guarda y lo reparte Pasarela Ejemplo. El contrato de adquirencia no lo firma cada taller: Pasarela Ejemplo es el facilitador y Adquirencia Ejemplo responde por todos ante la red. La línea punteada muestra quién trabaja bajo quién.</figcaption></figure></section>
+<section><h2>El facilitador de pagos: el contrato maestro y los subcomercios</h2><div class="prose"><p>El <b>facilitador de pagos</b> (<i>payment facilitator</i>, también llamado agregador) firma un <b>contrato maestro</b> con un adquirente y afilia bajo él a muchos vendedores pequeños. Las redes lo registran y le exigen controles. En este caso, además, el dinero entra a Pasarela Ejemplo, que lo <b>salvaguarda</b> (lo guarda separado del suyo) y paga a cada taller. A cambio, el vendedor empieza a cobrar en días, no en semanas. El <a href="02-pasarela-psp-y-agregador.html">capítulo 2</a> lo comparó con la pasarela pura; <a href="https://aaramirez.github.io/puntos-de-venta/02-adquirencia.html" target="_blank" rel="noopener">Puntos de venta, cap. 2</a> explica la adquirencia tradicional.</p><p>En Barro y Telar Mercado hay tres niveles:</p><div class="tbl"><table><thead><tr><th>Quién</th><th>Qué es</th><th>Responde por</th></tr></thead><tbody><tr><td><b>Pasarela Ejemplo</b></td><td>Facilitador: contrato maestro con Adquirencia Ejemplo; recibe el dinero, lo salvaguarda y paga a cada taller</td><td>Todos sus subcomercios</td></tr><tr><td><b>Barro y Telar</b></td><td>Plataforma: capta a los vendedores y define el reparto y la reserva; no toca el dinero de ellos</td><td>Sus talleres</td></tr><tr><td><b>Cada taller</b></td><td>Subcomercio con su propio identificador</td><td>Sus ventas y sus envíos</td></tr></tbody></table></div><p>Las redes suelen fijar un tope de volumen anual por subcomercio a partir del cual este debe firmar directamente con un adquirente. La cifra cambia por red y por región, así que se consulta en las reglas vigentes.</p></div></section>
+<section><h2>Afiliar subcomercios rápido sin dejar entrar a cualquiera: conocer al vendedor y su riesgo</h2><div class="prose"><p>La velocidad es la ventaja y el peligro. La técnica para no abrir la puerta a cualquiera se llama <b>conocer al cliente</b> (<i>Know Your Customer</i>, KYC) y, cuando el cliente es un negocio, <b>conocer al negocio</b> (<i>Know Your Business</i>, KYB): comprobar quién es, de dónde viene su dinero y qué vende.</p><p><b>Casilda Ochoa</b>, gerenta de riesgo y afiliación de Pasarela Ejemplo, aprobó el <i>marketplace</i> y los diez talleres en la segunda quincena de febrero de 2028. Se le pide a cada uno identidad del responsable, cuenta bancaria a su nombre, rubro y fotos de sus productos; después se cruza contra listas de sanciones (por ejemplo la <a href="https://ofac.treasury.gov/sanctions-list-service" target="_blank" rel="noopener">lista de la OFAC</a>, <i>Office of Foreign Assets Control</i> u Oficina de Control de Activos Extranjeros de Estados Unidos) y contra bases de comercios cerrados por riesgo (Mastercard mantiene una llamada MATCH, <i>Member Alert to Control High-risk Merchants</i> o alerta de comercios de alto riesgo). El <a href="https://aaramirez.github.io/prevencion-de-lavado/temario.html" target="_blank" rel="noopener">curso de Prevención de lavado</a> desarrolla el resto.</p></div><figure class="fig fig-flujo" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 640 364" role="img" aria-label="Alta de un subcomercio: el taller entrega datos, la plataforma los envía, Pasarela Ejemplo verifica identidad, cuenta, listas de sanciones y productos, y aprueba, limita o rechaza.">
+<defs><marker id="pp10-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp10-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp10-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp10-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp10-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp10-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp10-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="4.0" y="6" width="152.0" height="46" rx="8" class="c-fis"/>
+<text x="80.0" y="33.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Taller</text>
+<line x1="80.0" y1="52" x2="80.0" y2="358" class="vida"/>
+<rect x="164.0" y="6" width="152.0" height="46" rx="8" class="c-apl"/>
+<text x="240.0" y="33.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Plataforma</text>
+<line x1="240.0" y1="52" x2="240.0" y2="358" class="vida"/>
+<rect x="324.0" y="6" width="152.0" height="46" rx="8" class="c-tra"/>
+<text x="400.0" y="25.4" text-anchor="middle" class="t t-b" style="font-size:11.5px">Pasarela</text>
+<text x="400.0" y="40.9" text-anchor="middle" class="t" style="font-size:11.5px">(riesgo)</text>
+<line x1="400.0" y1="52" x2="400.0" y2="358" class="vida"/>
+<rect x="484.0" y="6" width="152.0" height="46" rx="8" class="c-enl"/>
+<text x="560.0" y="25.4" text-anchor="middle" class="t t-b" style="font-size:11.5px">Listas y</text>
+<text x="560.0" y="40.9" text-anchor="middle" class="t" style="font-size:11.5px">registros</text>
+<line x1="560.0" y1="52" x2="560.0" y2="358" class="vida"/>
+<text x="160.0" y="85" text-anchor="middle" class="t" style="font-size:11.5px">① datos y documentos</text>
+<path d="M84.0 92 L236.0 92" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp10-2-fis)"/>
+<text x="320.0" y="125" text-anchor="middle" class="t" style="font-size:11.5px">② solicitud de alta</text>
+<path d="M244.0 132 L396.0 132" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp10-2-apl)"/>
+<text x="480.0" y="165" text-anchor="middle" class="t" style="font-size:11.5px">③ identidad y sanciones</text>
+<path d="M404.0 172 L556.0 172" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp10-2-tra)"/>
+<text x="480.0" y="205" text-anchor="middle" class="t" style="font-size:11.5px">④ resultado</text>
+<path d="M556.0 212 L404.0 212" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp10-2-g)"/>
+<rect x="329.0" y="235" width="142.0" height="24" rx="8" class="caja"/>
+<text x="400.0" y="252" text-anchor="middle" class="t" style="font-size:11.5px">⑤ cuenta y productos</text>
+<text x="320.0" y="285" text-anchor="middle" class="t" style="font-size:11.5px">⑥ aprobado, limitado o rechazado</text>
+<path d="M396.0 292 L244.0 292" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp10-2-tra)"/>
+<text x="160.0" y="325" text-anchor="middle" class="t" style="font-size:11.5px">⑦ puede vender</text>
+<path d="M236.0 332 L84.0 332" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp10-2-apl)"/>
+</svg></div><figcaption><b>Alta de un taller.</b> El taller entrega datos y documentos, la plataforma los envía y Pasarela Ejemplo verifica. Hay tres respuestas posibles, no dos: aprobado, aprobado con límites (por ejemplo un tope por venta) o rechazado.</figcaption></figure><div class="prose"><p>Los diez talleres de Barro y Telar Mercado, cada uno con su identificador:</p><div class="tbl"><table><thead><tr><th>Taller</th><th>Subcomercio</th><th>Vende</th></tr></thead><tbody><tr><td>Tejidos de Valle Hondo</td><td><code>PEJ-SUB-005201</code></td><td>Mantas y bolsos</td></tr><tr><td>Cestería La Quebrada</td><td><code>PEJ-SUB-005202</code></td><td>Canastos</td></tr><tr><td>Taller Fibra Cruda</td><td><code>PEJ-SUB-005203</code></td><td>Macramé</td></tr><tr><td>Cerámica El Horno Viejo</td><td><code>PEJ-SUB-005204</code></td><td>Vajilla</td></tr><tr><td>Cuero y Puntada</td><td><code>PEJ-SUB-005205</code></td><td>Cinturones y carteras</td></tr><tr><td>Madera del Cerro</td><td><code>PEJ-SUB-005206</code></td><td>Tablas y cucharas</td></tr><tr><td>Velas La Colmena</td><td><code>PEJ-SUB-005207</code></td><td>Velas de cera de abeja</td></tr><tr><td>Joyería Semilla Roja</td><td><code>PEJ-SUB-005208</code></td><td>Collares y aretes</td></tr><tr><td>Hilos de la Ladera</td><td><code>PEJ-SUB-005209</code></td><td>Bordados</td></tr><tr><td>Vidrio Aguaclara</td><td><code>PEJ-SUB-005210</code></td><td>Vasos soplados</td></tr></tbody></table></div><p>Aprobar no es el final. La plataforma sigue mirando: un taller que de repente vende diez veces más, cambia de cuenta bancaria o acumula reclamos merece una pausa antes del siguiente pago.</p></div></section>
+<section><h2>Pago dividido: la comisión del marketplace y la parte de cada vendedor</h2><div class="prose"><p>El <b>pago dividido</b> (<i>split payment</i>) reparte el cobro en el mismo momento en que se hace: el cliente paga una vez y la pasarela anota cuánto es de cada quién. La comisión de la plataforma es del <b>15 %</b> de cada venta. La tarifa de la pasarela (3,40 % + 0,30) sale de la parte de la plataforma: el taller sabe desde el primer día lo que recibe.</p></div><figure class="fig fig-flujo" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 640 378" role="img" aria-label="Pago dividido de 45,00: el cliente paga una vez, la pasarela reparte en el momento 6,75 a la plataforma y 38,25 al taller, con 3,83 en reserva; el taller cobra 34,42 el martes.">
+<defs><marker id="pp10-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp10-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp10-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp10-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp10-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp10-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp10-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="4.0" y="6" width="152.0" height="46" rx="8" class="c-fis"/>
+<text x="80.0" y="33.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Cliente</text>
+<line x1="80.0" y1="52" x2="80.0" y2="372" class="vida"/>
+<rect x="164.0" y="6" width="152.0" height="46" rx="8" class="c-apl"/>
+<text x="240.0" y="33.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Plataforma</text>
+<line x1="240.0" y1="52" x2="240.0" y2="372" class="vida"/>
+<rect x="324.0" y="6" width="152.0" height="46" rx="8" class="c-tra"/>
+<text x="400.0" y="25.4" text-anchor="middle" class="t t-b" style="font-size:11.5px">Pasarela</text>
+<text x="400.0" y="40.9" text-anchor="middle" class="t" style="font-size:11.5px">Ejemplo</text>
+<line x1="400.0" y1="52" x2="400.0" y2="372" class="vida"/>
+<rect x="484.0" y="6" width="152.0" height="46" rx="8" class="c-enl"/>
+<text x="560.0" y="33.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Taller</text>
+<line x1="560.0" y1="52" x2="560.0" y2="372" class="vida"/>
+<text x="160.0" y="85" text-anchor="middle" class="t" style="font-size:11.5px">① paga 45,00</text>
+<path d="M84.0 92 L236.0 92" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp10-3-fis)"/>
+<text x="320.0" y="127" text-anchor="middle" class="t" style="font-size:11.5px">② cobro con reparto</text>
+<path d="M244.0 134 L396.0 134" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp10-3-apl)"/>
+<rect x="291.2" y="159" width="217.6" height="24" rx="8" class="caja"/>
+<text x="400.0" y="176" text-anchor="middle" class="t" style="font-size:11.5px">③ plataforma 6,75 · taller 38,25</text>
+<rect x="310.1" y="201" width="179.8" height="24" rx="8" class="caja"/>
+<text x="400.0" y="218" text-anchor="middle" class="t" style="font-size:11.5px">④ del taller: reserva 3,83</text>
+<text x="480.0" y="253" text-anchor="middle" class="t" style="font-size:11.5px">⑤ martes: 34,42</text>
+<path d="M404.0 260 L556.0 260" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp10-3-enl)"/>
+<text x="320.0" y="295" text-anchor="middle" class="t" style="font-size:11.5px">⑥ comisión 15 % menos 1,83</text>
+<path d="M396.0 302 L244.0 302" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp10-3-apl)"/>
+<text x="480.0" y="337" text-anchor="middle" class="t" style="font-size:11.5px">⑦ a los 60 días: 3,83</text>
+<path d="M404.0 344 L556.0 344" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp10-3-enl)"/>
+</svg></div><figcaption><b>Una venta de 45,00.</b> ① El cliente paga; ② la plataforma pide el cobro con el reparto; ③ la pasarela anota 6,75 para la plataforma y 38,25 para el taller; ④ aparta el 10 % del taller como reserva; ⑤ paga al taller el martes; ⑥ la comisión de la plataforma queda, menos la tarifa; ⑦ a los 60 días libera la reserva.</figcaption></figure><div class="prose"><div class="tbl"><table><thead><tr><th>Concepto</th><th>Monto</th></tr></thead><tbody><tr><td>Venta</td><td>45,00</td></tr><tr><td>Comisión de la plataforma (15 %)</td><td>6,75</td></tr><tr><td>Tarifa de la pasarela (sale de la comisión)</td><td>1,83</td></tr><tr><td>Le queda a la plataforma</td><td>4,92</td></tr><tr><td>Parte del taller</td><td>38,25</td></tr><tr><td>Reserva (10 % de la parte del taller)</td><td>3,83</td></tr><tr><td>Pago del martes al taller</td><td>34,42</td></tr></tbody></table></div><p>Cuando un carrito mezcla productos de dos talleres, el reparto se hace por línea, y el envío también se asigna: a quien despacha. Lo que conviene escribir en el contrato antes de la primera venta es quién paga la tarifa en una devolución, cuál es el reparto si se devuelve un solo producto y qué pasa con la comisión.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La tienda se vuelve marketplace</h3></div><p class="hint">Mueve el precio y el día de una venta para ver cómo se reparte y cuándo llega cada parte. Después suma los talleres y mira la semana completa.</p><style>
+[id="10-lab-1"] .pp10a-ts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:4px 10px;font-size:.9rem}
+[id="10-lab-1"] .pp10a-ts label{display:flex;gap:7px;align-items:center}
+[id="10-lab-1"] .pp10a-bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+[id="10-lab-1"] .pp10a-bar i{display:block;height:100%}
+[id="10-lab-1"] .legend i{border-radius:3px}
+[id="10-lab-1"] table{width:100%;border-collapse:collapse;font-size:.82rem}
+[id="10-lab-1"] td,[id="10-lab-1"] th{border-bottom:1px solid var(--line);padding:4px 3px;text-align:right;white-space:nowrap}
+[id="10-lab-1"] td:first-child,[id="10-lab-1"] th:first-child{text-align:left;white-space:normal}
+[id="10-lab-1"] select{max-width:100%}
+</style>
+<p class="hint">Primero una venta: mira cómo se reparte y cuándo llega el dinero. Después suma talleres y mira la semana del 6 al 10 de marzo de 2028 (cifras simuladas).</p>
+<div class="ctls">
+<div class="ctl"><label for="pp10a-p">Precio de la venta</label><output id="pp10a-p-o"></output><input type="range" id="pp10a-p" min="10" max="200" value="45"></div>
+<div class="ctl"><label for="pp10a-d">Día de la captura</label><select id="pp10a-d"><option value="6">lunes 6-3</option><option value="7">martes 7-3</option><option value="8" selected>miércoles 8-3</option><option value="9">jueves 9-3</option><option value="10">viernes 10-3</option></select></div>
+</div>
+<div class="pp10a-bar" id="pp10a-bar" role="img" aria-label="Reparto de la venta"></div>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>Plataforma</span><span><i style="background:var(--c-enl)"></i>Taller, pago del martes</span><span><i style="background:var(--c-tra)"></i>Taller, en reserva</span></div>
+<div class="readout texto" id="pp10a-o" aria-live="polite"></div>
+<div class="btns"><button type="button" class="primary" id="pp10a-all">Sumar los diez talleres</button><button type="button" id="pp10a-none">Quitar todos</button></div>
+<div class="pp10a-ts" id="pp10a-ts"></div>
+<div class="tbl"><table aria-label="Reparto de la semana por taller"><thead><tr><th>Taller</th><th>Vende</th><th>15 %</th><th>Reserva</th><th>Martes 14-3</th></tr></thead><tbody id="pp10a-tb"></tbody></table></div>
+<div class="readout texto" id="pp10a-s" aria-live="polite"></div></div></section>
+<section><h2>Pagos a vendedores: plazos, retenciones y reservas para contracargos</h2><div class="prose"><p>El dinero no sale en cuanto entra. Pasarela Ejemplo paga a cada taller <b>los martes</b> lo capturado de lunes a viernes de la semana anterior, según las reglas que fijó Barro y Telar: para entonces los fondos del viernes ya llegaron (D+2, el segundo día hábil). Pagar con menos frecuencia da tiempo para detectar problemas; pagar más seguido gusta a los talleres.</p><p>Además, Pasarela Ejemplo <b>aparta una reserva</b> (<i>reserve</i>), la que definió la plataforma: el 10 % de la parte del taller durante 60 días. Es dinero del taller, guardado para cubrir devoluciones y contracargos que llegan tarde. Se llama <b>reserva rotativa</b> (<i>rolling reserve</i>) porque cada semana entra una parte nueva y sale la que cumplió su plazo.</p></div><figure class="fig fig-esquema" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 640 210" role="img" aria-label="Calendario de una venta del miércoles 8 de marzo de 2028: fondos el viernes 10, pago al taller el martes 14 y reserva que cumple 60 días el domingo 7 de mayo y se paga el martes 9.">
+<defs><marker id="pp10-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp10-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp10-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp10-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp10-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp10-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp10-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<path d="M30 110 L610 110" style="fill:none;stroke:var(--muted);stroke-width:2" marker-end="url(#pp10-4-g)"/>
+<circle cx="60" cy="110" r="7" style="fill:var(--accent)"/>
+<text x="60" y="92" text-anchor="middle" class="t t-b" style="font-size:13px">mié 8-3</text>
+<rect x="0" y="130" width="120" height="48" rx="8" class="c-fis"/>
+<text x="60.0" y="150.3" text-anchor="middle" class="t t-b" style="font-size:12px">captura</text>
+<text x="60.0" y="166.3" text-anchor="middle" class="t" style="font-size:12px">45,00</text>
+<circle cx="210" cy="110" r="7" style="fill:var(--accent)"/>
+<text x="210" y="92" text-anchor="middle" class="t t-b" style="font-size:13px">vie 10-3</text>
+<rect x="150" y="130" width="120" height="48" rx="8" class="c-tra"/>
+<text x="210.0" y="150.3" text-anchor="middle" class="t t-b" style="font-size:12px">fondos (D+2)</text>
+<text x="210.0" y="166.3" text-anchor="middle" class="t" style="font-size:12px">llegan</text>
+<circle cx="370" cy="110" r="7" style="fill:var(--accent)"/>
+<text x="370" y="92" text-anchor="middle" class="t t-b" style="font-size:13px">mar 14-3</text>
+<rect x="310" y="130" width="120" height="48" rx="8" class="c-enl"/>
+<text x="370.0" y="150.3" text-anchor="middle" class="t t-b" style="font-size:12px">pago al taller</text>
+<text x="370.0" y="166.3" text-anchor="middle" class="t" style="font-size:12px">34,42</text>
+<circle cx="560" cy="110" r="7" style="fill:var(--accent)"/>
+<text x="560" y="92" text-anchor="middle" class="t t-b" style="font-size:13px">dom 7-5</text>
+<rect x="500" y="130" width="120" height="48" rx="8" class="c-apl"/>
+<text x="560.0" y="150.3" text-anchor="middle" class="t t-b" style="font-size:12px">reserva: 3,83</text>
+<text x="560.0" y="166.3" text-anchor="middle" class="t" style="font-size:12px">pago mar 9-5</text>
+<text x="465" y="72" text-anchor="middle" class="t t-m" style="font-size:12px">60 días (no a escala)</text>
+<path d="M75 50 L545 50" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp10-4-g)"/>
+<text x="320" y="30" text-anchor="middle" class="t t-b" style="font-size:13px">Del cobro al dinero del taller</text>
+</svg></div><figcaption><b>El recorrido del dinero de una venta.</b> Captura el miércoles 8 de marzo, fondos el viernes, pago al taller el martes 14 y, 60 días después de la captura, la reserva: el plazo se cumple el domingo 7 de mayo y se paga el martes 9.</figcaption></figure><div class="prose"><p>¿Y si un taller desaparece? La escena que ningún contrato quiere llegó con <b>Madera del Cerro</b> en mayo de 2028: desde el lunes 15 dejó de contestar (el último pago que recibió fue el del martes 9) y empezaron a llegar reclamos de pedidos cobrados y nunca enviados. Barro y Telar pidió frenar el pago del martes 16 y las reservas que faltaban por liberar, y Pasarela Ejemplo los retuvo. Los reclamos de mayo se convirtieron en <b>11 contracargos</b> que llegaron en junio y julio. La pregunta es quién pone la diferencia.</p></div><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La reserva</h3></div><p class="hint">Mueve el porcentaje retenido y los días de retención y mira cuánto cubre el taller y cuánto pone la plataforma, y lo que cuesta esa protección a todos los demás.</p><style>
+[id="10-lab-2"] .pp10b-bar{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+[id="10-lab-2"] .pp10b-bar i{display:block;height:100%}
+[id="10-lab-2"] .legend i{border-radius:3px}
+[id="10-lab-2"] .btns button{font-size:.85rem}
+</style>
+<p class="hint">Madera del Cerro deja de responder el lunes 15 de mayo de 2028. La plataforma pide frenar el pago del martes 16 y las reservas pendientes, y Pasarela Ejemplo los retiene. En junio y julio llegan 11 contracargos por pedidos que nunca envió: <b>825,00</b> (660,00 de ventas y 165,00 de cargos).</p>
+<div class="ctls">
+<div class="ctl"><label for="pp10b-p">Reserva sobre la parte del taller</label><output id="pp10b-p-o"></output><input type="range" id="pp10b-p" min="0" max="30" value="10"></div>
+<div class="ctl"><label for="pp10b-d">Días que se retiene</label><output id="pp10b-d-o"></output><input type="range" id="pp10b-d" min="30" max="120" step="5" value="60"></div>
+</div>
+<div class="pp10b-bar" id="pp10b-bar" role="img" aria-label="Cómo se cubren los contracargos"></div>
+<div class="legend"><span><i style="background:var(--c-tra)"></i>Reserva del taller</span><span><i style="background:var(--c-enl)"></i>Pago del martes retenido</span><span><i style="background:var(--warm)"></i>Lo pone la plataforma</span></div>
+<div class="readout texto" id="pp10b-o" aria-live="polite"></div></div><figure class="fig fig-flujo" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 640 330" role="img" aria-label="Si un taller desaparece, la pérdida por contracargos sube por la cadena: primero la reserva y los pagos retenidos del taller, después la plataforma, después Pasarela Ejemplo y por último el adquirente.">
+<defs><marker id="pp10-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp10-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp10-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp10-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp10-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp10-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp10-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="150" y="6" width="340" height="44" rx="8" class="caja"/>
+<text x="320.0" y="32.3" text-anchor="middle" class="t t-b" style="font-size:12px">Contracargos de junio y julio sin taller que pague</text>
+<path d="M320 50 L320 74" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp10-5-g)"/>
+<rect x="120" y="76" width="400" height="38" rx="8" class="c-enl"/>
+<text x="320.0" y="99.3" text-anchor="middle" class="t t-b" style="font-size:12px">① Reserva y pagos retenidos del taller</text>
+<path d="M320 112 L320 136" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp10-5-g)"/>
+<rect x="120" y="138" width="400" height="38" rx="8" class="c-apl"/>
+<text x="320.0" y="161.3" text-anchor="middle" class="t t-b" style="font-size:12px">② La plataforma (Barro y Telar) pone el resto</text>
+<path d="M320 174 L320 198" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp10-5-g)"/>
+<rect x="120" y="200" width="400" height="38" rx="8" class="c-tra"/>
+<text x="320.0" y="223.3" text-anchor="middle" class="t t-b" style="font-size:12px">③ Si la plataforma no puede: Pasarela Ejemplo</text>
+<path d="M320 236 L320 260" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp10-5-g)"/>
+<rect x="120" y="262" width="400" height="38" rx="8" class="c-red"/>
+<text x="320.0" y="285.3" text-anchor="middle" class="t t-b" style="font-size:12px">④ Si tampoco: Adquirencia Ejemplo, ante la red</text>
+</svg></div><figcaption><b>La pérdida sube por la cadena.</b> La red cobra al adquirente; el adquirente, al facilitador; el facilitador, a la plataforma. Cada nivel responde por el de abajo, y por eso cada nivel tiene reservas y controles sobre el siguiente.</figcaption></figure><div class="prose"><p>Con la regla de Barro y Telar (10 % y 60 días), el taller tenía 602,65 entre reserva y pago retenido, y los contracargos sumaron 825,00: <b>la plataforma puso 222,35</b>. Un porcentaje más alto o un plazo más largo reducen ese hueco, pero cada punto de reserva es dinero que los talleres cumplidores ya ganaron y no pueden usar. No hay un número correcto: depende de cuánto tarda el vendedor en entregar y de cuánto tardan los reclamos.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Reparte una semana de ventas y arma el calendario</h3></div><p>En la carpeta <code>pasarelas-de-pago</code> del <a href="01-el-mapa-del-pago-en-linea.html">cap. 1</a>, activa el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>pp10_reparto.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Pago dividido, reserva y calendario de un marketplace (cifras simuladas).</span>
+<span class="ln">from datetime import date, timedelta</span>
+<span class="ln">from decimal import Decimal, ROUND_HALF_UP</span>
+<span class="ln"></span>
+<span class="ln">COMISION, RESERVA, DIAS = Decimal("0.15"), Decimal("0.10"), 60</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def centavos(x):</span>
+<span class="ln">    return x.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def siguiente_martes(dia):</span>
+<span class="ln">    """Martes de la semana siguiente a la captura."""</span>
+<span class="ln">    return dia + timedelta(days=7 - dia.weekday() + 1)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">ventas = [("Tejidos de Valle Hondo", date(2028, 3, 8), Decimal("45.00")),</span>
+<span class="ln">          ("Cerámica El Horno Viejo", date(2028, 3, 8), Decimal("96.00")),</span>
+<span class="ln">          ("Madera del Cerro", date(2028, 3, 9), Decimal("60.00")),</span>
+<span class="ln">          ("Tejidos de Valle Hondo", date(2028, 3, 10), Decimal("30.00"))]</span>
+<span class="ln"></span>
+<span class="ln">pagos, reservas, plataforma = {}, [], Decimal("0")</span>
+<span class="ln">for taller, dia, precio in ventas:</span>
+<span class="ln">    comision = centavos(precio * COMISION)</span>
+<span class="ln">    parte = precio - comision</span>
+<span class="ln">    reserva = centavos(parte * RESERVA)</span>
+<span class="ln">    tarifa = centavos(precio * Decimal("0.034") + Decimal("0.30"))</span>
+<span class="ln">    plataforma += comision - tarifa</span>
+<span class="ln">    martes = siguiente_martes(dia)</span>
+<span class="ln">    pagos[(martes, taller)] = pagos.get((martes, taller), Decimal("0")) + parte - reserva</span>
+<span class="ln">    reservas.append((dia + timedelta(days=DIAS), taller, reserva))</span>
+<span class="ln">    print(f"{taller:26s}{precio:&gt;8}  plataforma {comision:&gt;6}  taller {parte:&gt;6}  reserva {reserva}")</span>
+<span class="ln"></span>
+<span class="ln">print("\nPagos de los martes")</span>
+<span class="ln">for (martes, taller), monto in sorted(pagos.items()):</span>
+<span class="ln">    print(f"  {martes}  {taller:26s}{monto:&gt;8}")</span>
+<span class="ln">print("Reservas que cumplen el plazo (se pagan el martes siguiente)")</span>
+<span class="ln">for dia, taller, monto in sorted(reservas):</span>
+<span class="ln">    print(f"  {dia}  {taller:26s}{monto:&gt;8}")</span>
+<span class="ln">print("Margen de la plataforma:", plataforma)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 40 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python pp10_reparto.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia <code>COMISION</code> a <code>0.10</code> y mira cuánto queda después de la tarifa.</span></li><li><span>Agrega una venta de 10,00 y compara la comisión con la tarifa de la pasarela.</span></li><li><span>Cambia <code>DIAS</code> a <code>120</code> y mira cómo se corre el calendario.</span></li></ol><p><b>Qué observar:</b> los cuatro repartos suman exactamente cada venta. Con ventas muy chicas, la parte fija de 0,30 se come buena parte de la comisión, y por eso las plataformas fijan un mínimo por pedido o una comisión fija.</p></div></section>
+<section><h2>La regulación: dinero de terceros, dinero electrónico y las licencias en cada país</h2><div class="prose"><p>Cuando una empresa recibe dinero que es de otro y lo entrega después, ya no vende solo: <b>maneja fondos ajenos</b>. Los reguladores de muchos países lo tratan como actividad de pagos y piden licencia, capital y que ese dinero se guarde <b>separado</b> del propio (<i>safeguarding</i>, salvaguarda), para que no se pierda si la empresa quiebra.</p><p>Dos referencias públicas de Europa sirven para entender la idea:</p><ul><li>La <b>PSD2</b> (<i>Second Payment Services Directive</i>, segunda directiva de servicios de pago: Directiva (UE) 2015/2366) regula los servicios de pago. Deja fuera a ciertos agentes comerciales que negocian una compra por cuenta de <b>una sola</b> de las partes, así que una plataforma que actúa por comprador y vendedor a la vez no queda cubierta por esa excepción.</li><li>La <b>EMD2</b> (<i>Second Electronic Money Directive</i>, segunda directiva de dinero electrónico: Directiva 2009/110/CE) define el <b>dinero electrónico</b> (<i>e-money</i>): un saldo guardado que representa dinero y puede usarse para pagar a otros. Un <i>marketplace</i> que deja saldo a sus vendedores para gastarlo dentro puede caer en esta figura, salvo que encaje en la excepción de <b>red limitada</b> (<i>limited network</i>: un saldo que solo sirve dentro de un círculo acotado de comercios o de productos).</li></ul><p>En otros países las reglas y los nombres cambian (en Estados Unidos, por ejemplo, hay licencias de transmisión de dinero por estado). La regla práctica es la misma: <b>antes de construir un saldo o un reparto propio, pregunta a un abogado del país</b>. Muchas plataformas evitan la licencia dejando que el facilitador reciba, guarde y pague el dinero. Así está armado el caso del curso: Pasarela Ejemplo recibe el dinero, lo salvaguarda y paga a cada taller; Barro y Telar define el reparto y la reserva y puede pedir que se frene el pago de un taller, pero no toca el dinero de otros. El tratamiento de datos de los vendedores es tema de <a href="https://aaramirez.github.io/proteccion-de-datos/temario.html" target="_blank" rel="noopener">Protección de datos</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Cómo lo documenta una pasarela pública</h3></div><p>Lee, como ejemplo del mercado, cómo describe <a href="https://docs.stripe.com/connect/separate-charges-and-transfers" target="_blank" rel="noopener">Stripe Connect</a> los cobros separados de las transferencias y cómo presenta <a href="https://docs.adyen.com/platforms/" target="_blank" rel="noopener">Adyen for Platforms</a> su oferta. No hace falta registrarse.</p><ol class="steps"><li><span>Busca qué entidad figura ante el cliente en el estado de cuenta.</span></li><li><span>Busca quién asume los contracargos en cada modo.</span></li><li><span>Anota cómo llaman a la retención de saldo y al calendario de pagos.</span></li></ol><p><b>Qué observar:</b> los nombres cambian, pero siempre están las mismas piezas: un cobro, un reparto, un saldo por vendedor, un calendario de pagos y una regla sobre quién responde.</p></div><div class="caso"><b>Un caso real</b><p>Una plataforma de la región permitía a cualquier vendedor cobrar el día de la venta. Un grupo abrió varias cuentas, publicó productos que no existían, cobró y retiró el dinero antes de que llegara el primer reclamo. La plataforma tuvo que devolver los cargos de su bolsillo. Cambió tres cosas: verificación antes del primer pago, plazo de espera para vendedores nuevos y alertas cuando el volumen se dispara.</p></div><div class="ml"><b>En la práctica</b><p>Si atiendes a vendedores, explica la reserva <b>antes</b> de la primera venta, con un ejemplo en números: es la fuente de más reclamos de «me falta plata». Si trabajas en finanzas, lleva un saldo por vendedor separado del dinero propio. Si eres de riesgo, mira primero los vendedores que cambiaron de ritmo, no los que venden más.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Un agregador vende acceso rápido a los pagos y a cambio responde por cada vendedor: su negocio es tan bueno como su control de riesgo.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuál es la diferencia entre el facilitador y la plataforma en este caso?</summary><p>Pasarela Ejemplo es el facilitador, con el contrato maestro; Pasarela Ejemplo recibe, guarda y paga el dinero. Barro y Telar es la plataforma que capta a los talleres, define el reparto y la reserva, y responde por ellos.</p></details><details><summary>En una venta de 45,00, ¿cuánto recibe el taller el martes?</summary><p>34,42: la parte del 85 % (38,25) menos 3,83 de reserva.</p></details><details><summary>¿Para qué sirve la reserva rotativa?</summary><p>Para cubrir devoluciones y contracargos que llegan después de haber pagado al vendedor.</p></details><details><summary>¿Quién paga si el taller desaparece y la reserva no alcanza?</summary><p>Primero la plataforma; si no puede, el facilitador, y por último el adquirente ante la red.</p></details><details><summary>¿Por qué no basta con aprobar a un vendedor una vez?</summary><p>Porque el riesgo cambia: un salto de volumen o un cambio de cuenta merece revisión antes de pagar.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Quién puede inscribir o sacar a un comercio de <b>MATCH</b>?<small>Pista: busca «MATCH terminated merchant file».</small></li><li>¿Qué es un <b>beneficiario final</b> (<i>ultimate beneficial owner</i>) y por qué se pide al afiliar un negocio?<small>Pista: busca «FATF beneficial ownership».</small></li><li>¿En qué tipos de cuenta se salvaguarda el dinero?<small>Pista: busca «safeguarding de fondos PSD2 artículo 10».</small></li><li>¿Cómo se emiten las facturas e impuestos cuando vende un <i>marketplace</i>?<small>Pista: busca «marketplace facilitator sales tax».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.stripe.com/connect" target="_blank" rel="noopener">Stripe Connect (en inglés) <small>documentación</small></a><a class="vid" href="https://docs.adyen.com/marketplaces/" target="_blank" rel="noopener">Adyen: marketplaces (en inglés) <small>documentación</small></a><a class="vid" href="https://eur-lex.europa.eu/eli/dir/2015/2366/oj" target="_blank" rel="noopener">Directiva (UE) 2015/2366 (PSD2) <small>norma</small></a><a class="vid" href="https://eur-lex.europa.eu/eli/dir/2009/110/oj" target="_blank" rel="noopener">Directiva 2009/110/CE, dinero electrónico <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const T=[['Tejidos de Valle Hondo',540],['Cestería La Quebrada',410],['Taller Fibra Cruda',260],['Cerámica El Horno Viejo',620],['Cuero y Puntada',330],['Madera del Cerro',180],['Velas La Colmena',290],['Joyería Semilla Roja',450],['Hilos de la Ladera',240],['Vidrio Aguaclara',380]];
+  const M=c=>{const e=String(Math.floor(Math.abs(c)/100)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');return (c<0?'−':'')+e+','+String(Math.abs(c)%100).padStart(2,'0');};
+  const red=(c,pct)=>Math.floor((c*pct+50)/100);
+  const partes=c=>{const pl=red(c,15),t=c-pl,res=red(t,10);return{pl,t,res,pago:t-res,pas:Math.floor((c*340+5000)/10000)+30};};
+  const fecha=(d,n)=>{const x=new Date(Date.UTC(2028,2,d+n));return x.getUTCDate()+'-'+(x.getUTCMonth()+1);};
+  const martesDesde=n=>{while(new Date(Date.UTC(2028,2,n)).getUTCDay()!==2)n++;return n;};
+  function venta(){
+    const p=+$('#pp10a-p').value,d=+$('#pp10a-d').value,c=p*100,r=partes(c);
+    $('#pp10a-p-o').textContent=M(c);
+    $('#pp10a-bar').innerHTML=[['--c-apl',r.pl],['--c-enl',r.pago],['--c-tra',r.res]].map(([k,v])=>'<i style="width:'+(v/c*100)+'%;background:var('+k+')"></i>').join('');
+    // fondos: segundo día hábil
+    let f=d,n=0;while(n<2){f++;const w=new Date(Date.UTC(2028,2,f)).getUTCDay();if(w>0&&w<6)n++;}
+    $('#pp10a-o').innerHTML='<span>Plataforma: <b>'+M(r.pl)+'</b> (paga a la pasarela '+M(r.pas)+' y le quedan '+M(r.pl-r.pas)+')</span><span>Taller: '+M(r.t)+' = '+M(r.pago)+' de pago + '+M(r.res)+' de reserva</span><span>Fondos en la pasarela: '+fecha(f,0)+' (D+2). Pago al taller: martes 14-3. La reserva cumple 60 días el '+fecha(d,60)+' y se paga el martes '+fecha(martesDesde(d+60),0)+'.</span>';
+  }
+  function semana(){
+    let v=0,pl=0,res=0,pago=0,f='';
+    T.forEach(([n,s],i)=>{if(!$('#pp10a-t'+i).checked)return;const r=partes(s*100);v+=s*100;pl+=r.pl;res+=r.res;pago+=r.pago;
+      f+='<tr><td>'+n+'</td><td>'+M(s*100)+'</td><td>'+M(r.pl)+'</td><td>'+M(r.res)+'</td><td>'+M(r.pago)+'</td></tr>';});
+    $('#pp10a-tb').innerHTML=f||'<tr><td colspan="5">Sin talleres todavía.</td></tr>';
+    const fee=Math.round(v*340/10000)+Math.round(v/4500)*30;
+    $('#pp10a-s').innerHTML=v?'<span>Venta de la semana: <b>'+M(v)+'</b> · plataforma '+M(pl)+' · martes se pagan '+M(pago)+' · quedan '+M(res)+' en reserva</span><span>La pasarela se lleva cerca de '+M(fee)+' (con pedidos de 45,00) y la plataforma se queda con cerca de '+M(pl-fee)+'.</span>':'<span>La plataforma todavía vende solo lo suyo.</span>';
+  }
+  $('#pp10a-ts').innerHTML=T.map((t,i)=>'<label><input type="checkbox" id="pp10a-t'+i+'"> <span>'+t[0]+'</span></label>').join('');
+  T.forEach((_,i)=>$('#pp10a-t'+i).addEventListener('change',semana));
+  $('#pp10a-all').addEventListener('click',()=>{T.forEach((_,i)=>$('#pp10a-t'+i).checked=true);semana();});
+  $('#pp10a-none').addEventListener('click',()=>{T.forEach((_,i)=>$('#pp10a-t'+i).checked=false);semana();});
+  ['#pp10a-p','#pp10a-d'].forEach(s=>{$(s).addEventListener('input',venta);$(s).addEventListener('change',venta);});
+  venta();semana();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // venta semanal capturada por Madera del Cerro: semanas que terminan los viernes desde el 3-3-2028
+  const V=[90,180,230,260,280,340,380,420,440,540,420];
+  const FIN=Date.UTC(2028,4,16),DIA=864e5,DEUDA=82500;
+  const M=c=>{const e=String(Math.floor(Math.abs(c)/100)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');return (c<0?'−':'')+e+','+String(Math.abs(c)%100).padStart(2,'0');};
+  function ver(){
+    const pct=+$('#pp10b-p').value,dias=+$('#pp10b-d').value;
+    $('#pp10b-p-o').textContent=pct+' %';$('#pp10b-d-o').textContent=dias+' días';
+    let base=0;
+    V.slice(0,10).forEach((v,i)=>{const fri=Date.UTC(2028,2,3+7*i);if(fri+dias*DIA>=FIN)base+=v*85;});
+    const ult=V[10]*85;                       // parte del taller de la última semana, en centavos
+    const resUlt=Math.round(ult*pct/100);
+    const reserva=Math.round(base*pct/100)+resUlt;
+    const pago=ult-resUlt;
+    const usaRes=Math.min(reserva,DEUDA),usaPago=Math.min(pago,DEUDA-usaRes),plat=DEUDA-usaRes-usaPago;
+    const sobra=reserva+pago-usaRes-usaPago;
+    $('#pp10b-bar').innerHTML=[['--c-tra',usaRes],['--c-enl',usaPago],['--warm',plat]].map(([k,v])=>'<i style="width:'+(v/DEUDA*100)+'%;background:var('+k+')"></i>').join('');
+    const mensual=Math.round(3700*4.3*85);    // parte de los diez talleres en un mes, en centavos
+    const retenido=Math.round(mensual*pct/100*dias/30);
+    $('#pp10b-o').innerHTML='<span class="big">'+(plat?'La plataforma pone '+M(plat):'La plataforma no pone nada')+'</span><span>Del taller: reserva '+M(usaRes)+' + pago retenido '+M(usaPago)+(sobra?' · sobran '+M(sobra)+' para devolverle si aparece':'')+'.</span><span>El costo: los diez talleres tienen retenidos en promedio cerca de <b>'+M(retenido)+'</b> (dinero que ya vendieron).</span>';
+  }
+  ['#pp10b-p','#pp10b-d'].forEach(s=>$(s).addEventListener('input',ver));
+  ver();
+})();
+</script>
+</body>
+</html>

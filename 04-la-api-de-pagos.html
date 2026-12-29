@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La API de pagos · Pasarelas de pago · Pasarelas de pago</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El pago en línea de punta a punta, contado para cualquier área: pasarelas, PSP y agregadores, el *checkout* y la API de pagos, los pagos recurrentes, los otros medios de pago, la tokenización, 3-D Secure, la conciliación del comercio, los *marketplaces* y la orquestación entre varios adquirentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="la-api-de-pagos">
+<header class="topbar"><a class="brand" href="index.html">Pasarelas de <b>pago</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 11</span><h1>La API de pagos: autorizar, capturar, devolver y avisar</h1><p class="lede">Martes 28 de septiembre de 2027. Faltan tres días para la primera venta de Barro y Telar y Leandro Ugueto quiere estar seguro de una cosa: que cuando alguien toque «Pagar» dos veces, solo se le cobre una. Para eso hay que saber cómo conversa la tienda con la pasarela: qué estados tiene un pago, qué pasa cuando la respuesta se pierde y cómo se entera la tienda de lo que ocurrió después.</p><p class="descargas"><a href="04-la-api-de-pagos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Martes 28 de septiembre de 2027. Jacinta Albornoz ya tiene su cuenta de subcomercio en Pasarela Ejemplo y los campos de tarjeta aparecen en la página de pago de <a href="03-el-checkout.html">Barro y Telar</a>. Falta lo que no se ve: el programa de la tienda tiene que pedirle a la pasarela que cobre, saber cómo terminó, devolver dinero cuando haga falta y enterarse de lo que pase aunque nadie pregunte. Leandro, el desarrollador que la integra, lo resuelve con una <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones): un conjunto de peticiones que un programa le hace a otro por internet, con reglas fijas sobre qué se manda y qué se contesta.</p><p>Jacinta pregunta lo que de verdad le importa: «Si la señora se impacienta y toca dos veces, ¿le cobro dos veces?». La respuesta es que no, pero solo si Leandro hace una cosa bien. Este capítulo la explica junto con todo lo que rodea a un cobro.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el mostrador de una panadería que entrega números. Cada pedido tiene un estado claro: recibido, en el horno, listo, entregado, cancelado. El mozo no adivina en qué va un pan: mira el número. Y si el cliente pide dos veces «el número 37», no se hornea dos veces el pan. La API de pagos es ese mostrador: el número es el identificador del cobro y el estado es la respuesta a «¿en qué va?».</p></div></section>
+<section><h2>Los estados de un pago: creado, autorizado, capturado, anulado, devuelto, fallido</h2><div class="prose"><p>Un cobro en Pasarela Ejemplo no es un «sí» o un «no». Es un objeto con identificador (<code>PE-4B1A01</code>, por ejemplo) que cambia de <b>estado</b> (<i>status</i>) a lo largo de su vida. Las órdenes que la tienda puede dar dependen del estado en que esté.</p></div><figure class="fig fig-flujo" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 700 460" role="img" aria-label="Máquina de estados de un cobro en Pasarela Ejemplo: creado, requiere autenticación, autorizado, capturado, devuelto parcial, devuelto, anulado y fallido, con las órdenes que llevan de uno a otro.">
+<defs><marker id="pp04-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp04-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp04-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp04-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp04-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp04-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp04-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="275" y="50" width="150" height="40" rx="8" class="c-fis"/>
+<text x="350" y="74.32" text-anchor="middle" class="t t-b " style="font-size:12px">creado</text>
+<rect x="20" y="50" width="150" height="40" rx="8" class="c-fis"/>
+<text x="95" y="74.32" text-anchor="middle" class="t t-b " style="font-size:12px">requiere_autenticacion</text>
+<rect x="530" y="50" width="150" height="40" rx="8" class="c-apl"/>
+<text x="605" y="74.32" text-anchor="middle" class="t t-b " style="font-size:12px">fallido</text>
+<rect x="275" y="170" width="150" height="40" rx="8" class="c-red"/>
+<text x="350" y="194.32" text-anchor="middle" class="t t-b " style="font-size:12px">autorizado</text>
+<rect x="275" y="280" width="150" height="40" rx="8" class="c-enl"/>
+<text x="350" y="304.32" text-anchor="middle" class="t t-b " style="font-size:12px">capturado</text>
+<rect x="275" y="380" width="150" height="40" rx="8" class="c-tra"/>
+<text x="350" y="404.32" text-anchor="middle" class="t t-b " style="font-size:12px">devuelto_parcial</text>
+<rect x="530" y="380" width="150" height="40" rx="8" class="c-tra"/>
+<text x="605" y="404.32" text-anchor="middle" class="t t-b " style="font-size:12px">devuelto</text>
+<rect x="530" y="170" width="150" height="40" rx="8" class="caja"/>
+<text x="605" y="194.32" text-anchor="middle" class="t t-b " style="font-size:12px">anulado</text>
+<path d="M275 70 L174 70" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp04-1-g)"/>
+<text x="224" y="62" text-anchor="middle" class="t " style="font-size:11px">3-D Secure</text>
+<path d="M425 70 L526 70" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp04-1-apl)"/>
+<text x="476" y="62" text-anchor="middle" class="t " style="font-size:11px">rechazo</text>
+<path d="M350 90 L350 166" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp04-1-red)"/>
+<text x="358" y="134" text-anchor="start" class="t " style="font-size:11px">sin 3DS (cobro de la tienda)</text>
+<path d="M95 90 C95 170 180 190 271 190" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp04-1-red)"/>
+<text x="100" y="150" text-anchor="start" class="t " style="font-size:11px">autentica y aprueba</text>
+<path d="M95 50 C95 -2 605 -2 605 46" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp04-1-apl)"/>
+<text x="350" y="26" text-anchor="middle" class="t " style="font-size:11px">falla la autenticación o el banco rechaza</text>
+<path d="M425 190 L526 190" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp04-1-g)"/>
+<text x="476" y="182" text-anchor="middle" class="t " style="font-size:11px">anulación</text>
+<text x="476" y="208" text-anchor="middle" class="t " style="font-size:11px">o 7 días</text>
+<path d="M350 210 L350 276" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp04-1-enl)"/>
+<text x="358" y="248" text-anchor="start" class="t " style="font-size:11px">captura (todo o parte)</text>
+<path d="M350 320 L350 376" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp04-1-tra)"/>
+<text x="358" y="352" text-anchor="start" class="t " style="font-size:11px">devolución parcial</text>
+<path d="M425 400 L526 400" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp04-1-tra)"/>
+<text x="476" y="392" text-anchor="middle" class="t " style="font-size:11px">el resto</text>
+<path d="M425 302 Q605 300 605 376" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp04-1-tra)"/>
+<text x="585" y="298" text-anchor="middle" class="t " style="font-size:11px">devolución total</text>
+<text x="350" y="448" text-anchor="middle" class="t " style="font-size:11.5px">Los estados finales son anulado, devuelto y fallido.</text>
+</svg></div><figcaption><b>La vida de un cobro.</b> Cada caja es un estado y cada flecha, lo que lo hace cambiar. En un pago de la clienta con tarjeta, el cobro va de <code>creado</code> a <code>requiere_autenticacion</code> (aunque el 3-D Secure sea sin fricción y ella no vea nada), y de ahí a <code>autorizado</code> y <code>capturado</code>. Un cobro que lanza la tienda sola (<a href="05-pagos-recurrentes.html">cap. 5</a>) pasa de <code>creado</code> a <code>autorizado</code> sin autenticación. De ahí se sale con devoluciones. La salida lateral <code>anulado</code> solo existe mientras no se capture, y <code>fallido</code> es el final de un cobro que no se aprobó.</figcaption></figure><div class="prose"><div class="tbl"><table><thead><tr><th>Estado</th><th>Qué significa</th><th>Qué puede pedir la tienda</th></tr></thead><tbody><tr><td><code>creado</code></td><td>la petición existe, todavía no hay respuesta del banco (o se espera un pago en efectivo)</td><td>esperar el aviso</td></tr><tr><td><code>requiere_autenticacion</code></td><td>el cobro está pasando por 3-D Secure, con o sin desafío</td><td>esperar o mostrar el desafío (<a href="08-3-d-secure.html">cap. 8</a>)</td></tr><tr><td><code>autorizado</code></td><td>el banco reservó el monto en la tarjeta; el dinero no se movió</td><td>capturar o anular</td></tr><tr><td><code>capturado</code></td><td>la tienda confirmó el cobro y entra a la liquidación</td><td>devolver (todo o parte)</td></tr><tr><td><code>devuelto_parcial</code></td><td>se devolvió una parte</td><td>devolver el resto</td></tr><tr><td><code>devuelto</code></td><td>se devolvió todo</td><td>nada</td></tr><tr><td><code>anulado</code></td><td>se soltó la reserva sin cobrar (o caducó)</td><td>nada</td></tr><tr><td><code>fallido</code></td><td>rechazado o no se pudo completar</td><td>crear un cobro nuevo</td></tr></tbody></table></div><p>Lo que viaja por la API son objetos sencillos, escritos en <b>JSON</b> (<i>JavaScript Object Notation</i>, texto con pares de nombre y valor). Un pedido de cobro de Barro y Telar en el entorno de pruebas se ve así (las cifras van en <b>centavos enteros</b> para que nunca se pierda un decimal):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">POST https://pasarela.ejemplo.com/v1/cobros</span>
+<span class="ln">Authorization: Bearer pe_test_sk_…</span>
+<span class="ln">Idempotency-Key: bt-1001-7c1e</span>
+<span class="ln">Content-Type: application/json</span>
+<span class="ln"></span>
+<span class="ln">{"pedido": "BT-1001", "monto": 4200, "moneda": "USD",</span>
+<span class="ln"> "captura": "manual", "token": "tok_pe_9Kq2…"}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Y la respuesta:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">HTTP/1.1 201 Created</span>
+<span class="ln"></span>
+<span class="ln">{"id": "PE-4B1A01", "pedido": "BT-1001", "monto": 4200, "moneda": "USD",</span>
+<span class="ln"> "estado": "autorizado", "capturado": 0, "devuelto": 0,</span>
+<span class="ln"> "autorizacion": "204417", "tarjeta": {"marca": "visa", "ultimos4": "1111"},</span>
+<span class="ln"> "caduca": "2027-10-05T16:10:00-04:00"}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Tres detalles de ese intercambio:</p><ul><li><b>El número de tarjeta no aparece.</b> La casilla de la tarjeta vive en un marco de la pasarela (<a href="03-el-checkout.html">cap. 3</a>), así que lo que la tienda manda es un <b>token</b> (<code>tok_…</code>), un sustituto que solo sirve para este comercio.</li><li><b>Hay dos claves de acceso.</b> La <b>clave publicable</b> (<i>publishable key</i>, <code>pe_test_pk_…</code>) va en la página y solo permite crear tokens; la <b>clave secreta</b> (<i>secret key</i>, <code>pe_test_sk_…</code>) vive únicamente en el servidor de la tienda y puede cobrar y devolver. Si la secreta se publica en un repositorio o en el código de la app, hay que revocarla el mismo día.</li><li><b>Los errores tienen forma fija.</b> Un fallo de la petición (no un rechazo del banco) responde con un código <b>HTTP</b> (<i>HyperText Transfer Protocol</i>, el protocolo de la web) de la familia 4xx o 5xx y un cuerpo como <code>{"error": {"codigo": "estado-invalido", "mensaje": "…"}, "traceId": "…"}</code>. El <code>traceId</code> es lo que se le dicta al soporte para que encuentre esa petición exacta (<a href="https://aaramirez.github.io/backend/14-lineamientos.html" target="_blank" rel="noopener">Backend y APIs, cap. 14</a>).</li></ul><p>Ojo con la diferencia: un <b>rechazo</b> (el banco dijo que no) no es un error de la API. La petición salió bien y creó un cobro con <code>estado: "fallido"</code> y <code>"rechazo": "51"</code>, fondos insuficientes. Confundirlos es un fallo común: el programa reintenta como si fuera una avería y solo consigue otro rechazo.</p><p>Cuando Jacinta quiera listar los cobros del mes, la API no le devuelve miles de golpe: entrega <b>páginas</b> (<i>pagination</i>). <code>GET /v1/cobros?limite=20&amp;despues=PE-4B1A20</code> trae los veinte siguientes al último que ya se vio.</p></div></section>
+<section><h2>Autorizar y capturar juntos o por separado: la tienda que cobra al despachar</h2><div class="prose"><p>Autorizar es reservar; <b>capturar</b> (<i>capture</i>) es confirmar que se cobra. Barro y Telar no quiere cobrar lo que todavía no empaquetó, así que pide <code>"captura": "manual"</code>: el banco reserva los 42,00 y, al despachar, la tienda ordena la captura. Si vendiera un archivo descargable, pediría <code>"captura": "automatica"</code> y todo ocurriría en un solo paso.</p></div><figure class="fig fig-flujo" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 700 486" role="img" aria-label="Secuencia de autorizar y capturar por separado: la tienda pide el cobro con captura manual, el banco reserva 42,00, y días después la tienda captura al despachar el paquete.">
+<defs><marker id="pp04-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp04-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp04-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp04-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp04-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp04-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp04-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="4" y="6" width="167" height="46" rx="8" class="c-apl"/>
+<text x="87.5" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Tienda</text>
+<text x="87.5" y="41.32" text-anchor="middle" class="t " style="font-size:12px">Barro y Telar</text>
+<line x1="87.5" y1="52" x2="87.5" y2="482" class="vida"/>
+<rect x="179" y="6" width="167" height="46" rx="8" class="c-tra"/>
+<text x="262.5" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Pasarela</text>
+<text x="262.5" y="41.32" text-anchor="middle" class="t " style="font-size:12px">Ejemplo</text>
+<line x1="262.5" y1="52" x2="262.5" y2="482" class="vida"/>
+<rect x="354" y="6" width="167" height="46" rx="8" class="c-red"/>
+<text x="437.5" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Adquirencia</text>
+<text x="437.5" y="41.32" text-anchor="middle" class="t " style="font-size:12px">y red</text>
+<line x1="437.5" y1="52" x2="437.5" y2="482" class="vida"/>
+<rect x="529" y="6" width="167" height="46" rx="8" class="c-enl"/>
+<text x="612.5" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Banco de</text>
+<text x="612.5" y="41.32" text-anchor="middle" class="t " style="font-size:12px">la clienta</text>
+<line x1="612.5" y1="52" x2="612.5" y2="482" class="vida"/>
+<path d="M91.5 80 L258.5 80" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp04-2-apl)"/>
+<text x="175" y="72" text-anchor="middle" class="t " style="font-size:11.5px">① POST /v1/cobros (manual)</text>
+<path d="M266.5 124 L433.5 124" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp04-2-tra)"/>
+<text x="350" y="116" text-anchor="middle" class="t " style="font-size:11.5px">② pide autorización (0100)</text>
+<path d="M441.5 168 L608.5 168" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp04-2-red)"/>
+<text x="525" y="160" text-anchor="middle" class="t " style="font-size:11.5px">③ al emisor</text>
+<path d="M608.5 212 L266.5 212" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp04-2-g)"/>
+<text x="437.5" y="204" text-anchor="middle" class="t " style="font-size:11.5px">④ aprobada: reserva 42,00</text>
+<path d="M258.5 256 L91.5 256" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp04-2-g)"/>
+<text x="175" y="248" text-anchor="middle" class="t " style="font-size:11.5px">⑤ 201 estado autorizado</text>
+<rect x="14" y="283" width="672" height="28" rx="8" class="d-casa"/>
+<text x="350" y="301.14" text-anchor="middle" class="t " style="font-size:11.5px">Pasan uno a tres días: se prepara el paquete</text>
+<path d="M91.5 344 L258.5 344" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp04-2-apl)"/>
+<text x="175" y="336" text-anchor="middle" class="t " style="font-size:11.5px">⑥ POST …/captura</text>
+<path d="M266.5 388 L433.5 388" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp04-2-tra)"/>
+<text x="350" y="380" text-anchor="middle" class="t " style="font-size:11.5px">⑦ entra a compensación</text>
+<path d="M258.5 432 L91.5 432" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp04-2-g)"/>
+<text x="175" y="424" text-anchor="middle" class="t " style="font-size:11.5px">⑧ estado capturado</text>
+</svg></div><figcaption><b>Cobrar al despachar.</b> Los números siguen el orden. Los pasos ① a ⑤ ocurren mientras la clienta está en la página; los pasos ⑥ a ⑧, cuando la tienda entrega el paquete al mensajero.</figcaption></figure><div class="prose"><div class="tbl"><table><thead><tr><th></th><th>Juntos (<code>automatica</code>)</th><th>Por separado (<code>manual</code>)</th></tr></thead><tbody><tr><td>Cuándo se cobra</td><td>en el acto</td><td>al despachar</td></tr><tr><td>Si no hay mercadería</td><td>hay que devolver (tarda y puede tener costo)</td><td>se anula sin mover dinero</td></tr><tr><td>Riesgo</td><td>la tienda cobra antes de entregar</td><td>la autorización <b>caduca</b></td></tr><tr><td>Útil para</td><td>contenido digital, servicios inmediatos</td><td>productos físicos, reservas</td></tr></tbody></table></div><p>La reserva no es eterna. En Pasarela Ejemplo una autorización sin capturar <b>caduca a los 7 días</b> y el cobro pasa a <code>anulado</code>. Cada red y cada país fijan plazos propios, así que conviene mirar el contrato. También se puede capturar menos de lo autorizado (llegó una pieza de dos), y el resto de la reserva se libera. Capturar más de lo autorizado no se permite.</p><p>El motivo de fondo es el de <a href="https://aaramirez.github.io/banca/16-pasarelas-de-pago.html" target="_blank" rel="noopener">Banca, cap. 16</a>: «aprobado» no es «en mi cuenta». Autorizar, capturar y liquidar son tres momentos distintos.</p></div></section>
+<section><h2>Anulación y devolución: total, parcial y cuánto tarda en verla el cliente</h2><div class="prose"><p>Hay dos maneras de deshacer un cobro, y la diferencia está en si ya se capturó.</p><ul><li><b>Anulación</b> (<i>void</i> o <i>cancel</i>): antes de capturar. La reserva se suelta y el dinero nunca se movió. La clienta ve desaparecer el movimiento pendiente, en general en pocos días según su banco.</li><li><b>Devolución</b> (<i>refund</i>): después de capturar. Se genera un movimiento nuevo en sentido contrario. Puede ser <b>total</b> o <b>parcial</b>, y puede haber varias parciales mientras la suma no supere lo cobrado.</li></ul></div><figure class="fig fig-comparacion" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 700 290" role="img" aria-label="Comparación entre anulación y devolución: la anulación se hace antes de capturar y el dinero nunca se mueve; la devolución se hace después de capturar y el dinero vuelve en unos días.">
+<defs><marker id="pp04-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp04-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp04-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp04-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp04-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp04-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp04-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="20" y="10" width="320" height="34" rx="8" class="c-red"/>
+<text x="180" y="31.68" text-anchor="middle" class="t t-b " style="font-size:13px">Anulación (antes de capturar)</text>
+<rect x="360" y="10" width="320" height="34" rx="8" class="c-tra"/>
+<text x="520" y="31.68" text-anchor="middle" class="t t-b " style="font-size:13px">Devolución (después de capturar)</text>
+<rect x="60" y="62" width="240" height="46" rx="8" class="caja"/>
+<text x="180" y="81.32" text-anchor="middle" class="t " style="font-size:12px">Reserva de 42,00</text>
+<text x="180" y="97.32" text-anchor="middle" class="t " style="font-size:12px">en el límite</text>
+<path d="M180 108 v18" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp04-5-red)"/>
+<rect x="60" y="130" width="240" height="46" rx="8" class="caja"/>
+<text x="180" y="149.32" text-anchor="middle" class="t " style="font-size:12px">La tienda anula</text>
+<text x="180" y="165.32" text-anchor="middle" class="t " style="font-size:12px">no hay venta</text>
+<path d="M180 176 v18" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp04-5-red)"/>
+<rect x="60" y="198" width="240" height="46" rx="8" class="caja"/>
+<text x="180" y="217.32" text-anchor="middle" class="t " style="font-size:12px">El emisor suelta</text>
+<text x="180" y="233.32" text-anchor="middle" class="t " style="font-size:12px">la reserva</text>
+<rect x="400" y="62" width="240" height="46" rx="8" class="caja"/>
+<text x="520" y="81.32" text-anchor="middle" class="t " style="font-size:12px">Cargo de 42,00</text>
+<text x="520" y="97.32" text-anchor="middle" class="t " style="font-size:12px">ya compensado</text>
+<path d="M520 108 v18" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp04-5-tra)"/>
+<rect x="400" y="130" width="240" height="46" rx="8" class="caja"/>
+<text x="520" y="149.32" text-anchor="middle" class="t " style="font-size:12px">La tienda devuelve</text>
+<text x="520" y="165.32" text-anchor="middle" class="t " style="font-size:12px">4,00 o 42,00</text>
+<path d="M520 176 v18" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp04-5-tra)"/>
+<rect x="400" y="198" width="240" height="46" rx="8" class="caja"/>
+<text x="520" y="217.32" text-anchor="middle" class="t " style="font-size:12px">El crédito llega al</text>
+<text x="520" y="233.32" text-anchor="middle" class="t " style="font-size:12px">estado de cuenta</text>
+<text x="180" y="275" text-anchor="middle" class="t " style="font-size:11.5px">El dinero nunca se movió</text>
+<text x="520" y="275" text-anchor="middle" class="t " style="font-size:11.5px">Unos 5 a 10 días hábiles (ejemplo de Stripe)</text>
+</svg></div><figcaption><b>Antes y después de capturar.</b> A la izquierda, la anulación: la venta no llega a existir. A la derecha, la devolución: la venta existió y el dinero vuelve, con un plazo que depende del banco del cliente.</figcaption></figure><div class="prose"><p>Con la API de Barro y Telar, devolver el envío de 4,00 de un pedido de 42,00 es:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">POST https://pasarela.ejemplo.com/v1/cobros/PE-4B1A01/devoluciones</span>
+<span class="ln">Authorization: Bearer pe_test_sk_…</span>
+<span class="ln">Idempotency-Key: bt-1001-dev-1</span>
+<span class="ln"></span>
+<span class="ln">{"monto": 400}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El cobro queda en <code>devuelto_parcial</code> con <code>"devuelto": 400</code>. Si después se devuelven los 38,00 restantes, queda en <code>devuelto</code>.</p><p>¿Cuánto tarda la clienta en verlo? La pasarela envía la orden enseguida, pero el crédito lo publica su banco. Stripe, como ejemplo del mercado, indica en su documentación que una devolución a tarjeta se ve aproximadamente <b>5 a 10 días hábiles</b> después, y que una devolución hecha muy pronto puede aparecer como si el cargo nunca hubiera existido. También advierte que las comisiones del cobro original no se devuelven: cada pasarela fija lo suyo, y en la conciliación del <a href="09-conciliacion.html">cap. 9</a> se ve cómo aparece.</p><p>Devolver no es lo mismo que un <b>contracargo</b> (<i>chargeback</i>): la devolución la decide la tienda; el contracargo lo inicia el cliente a través de su banco, con plazos y pruebas propios (<a href="https://aaramirez.github.io/procesadores-de-tarjetas/12-contracargos.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 12</a>). Una devolución a tiempo suele evitar un contracargo.</p><p>Antes de seguir, prueba las órdenes en una consola.</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Consola de la API</h3></div><p class="hint">Crea un cobro, autorízalo, captúralo y devuélvelo por partes. Antes de pedir cada orden, piensa si la pasarela la aceptará en el estado actual. Mira el estado, la petición, la respuesta y los avisos que llegan a la tienda. Con las tarjetas que no piden desafío, el paso por <code>requiere_autenticacion</code> solo se ve en los avisos.</p><style>
+[id="04-lab-1"] .pp04a-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+[id="04-lab-1"] .pp04a-est{display:flex;flex-wrap:wrap;gap:6px}
+[id="04-lab-1"] .pp04a-est span{border:1.5px solid var(--line);border-radius:20px;padding:3px 10px;font:600 .78rem var(--f-mono);color:var(--muted)}
+[id="04-lab-1"] .pp04a-est span.on{border-color:var(--accent);background:var(--accent);color:var(--card)}
+[id="04-lab-1"] pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:500 .76rem var(--f-mono)}
+[id="04-lab-1"] h4{margin:0 0 4px;font:600 .8rem var(--f-display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+[id="04-lab-1"] input[type=number]{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="04-lab-1"] .pp04a-log{max-height:190px;overflow:auto}
+</style>
+<div class="opciones">
+<label>Tarjeta de prueba<select id="pp04a-tar">
+<option value="ok">…1111</option><option value="51">…0519</option><option value="05">…0055</option><option value="54">…0543</option><option value="3ds">…3224</option></select></label>
+<label>Captura<select id="pp04a-cap"><option value="manual">manual (al despachar)</option><option value="automatica">automática</option></select></label>
+<label>Monto a capturar<input id="pp04a-mon" type="number" min="0" step="1" value="42"></label>
+<label>Monto a devolver<input id="pp04a-dev" type="number" min="0" step="1" value="4"></label>
+</div>
+<div class="btns" id="pp04a-b">
+<button type="button" data-a="crear">Crear cobro de 42,00</button>
+<button type="button" data-a="si">Aprobar desafío 3DS</button>
+<button type="button" data-a="no">Fallar desafío</button>
+<button type="button" data-a="capturar">Capturar</button>
+<button type="button" data-a="anular">Anular</button>
+<button type="button" data-a="devolver">Devolver</button>
+<button type="button" data-a="dias">Pasan 7 días</button>
+<button type="button" data-a="reset">Empezar de nuevo</button>
+</div>
+<div class="pp04a-est" id="pp04a-est" aria-live="polite"></div>
+<div class="pp04a-g">
+<div><h4>Petición</h4><div class="readout"><pre id="pp04a-req"></pre></div></div>
+<div><h4>Respuesta</h4><div class="readout"><pre id="pp04a-res"></pre></div></div>
+</div>
+<div><h4>Avisos que llegan a la tienda</h4><div class="readout texto pp04a-log" id="pp04a-av" aria-live="polite"></div></div></div></section>
+<section><h2>Idempotencia: el clic doble que no debe cobrar dos veces</h2><div class="prose"><p>Este es el problema de Jacinta. La tienda envía el cobro y la respuesta no llega: ¿se cobró o no? Puede haberse perdido la petición (no pasó nada) o la respuesta (ya pasó todo). Desde el lado de la tienda se ven igual: un tiempo de espera agotado. Y la clienta, que ve la rueda girando, vuelve a tocar «Pagar».</p><p>En el ensayo del martes, a las 16:10, Leandro toca «Pagar» dos veces en la página de prueba. La tienda puede mandar con cada petición una <b>clave</b>, una etiqueta que la acompaña. Antes de leer cómo se resuelve, apuesta.</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El clic doble</h3></div><p class="hint">Elige cómo genera la tienda la clave, dónde se corta la conexión y si el segundo envío cambia el monto. Apuesta cuántos cobros quedarán y después ejecuta. Mira cuántas veces se cobra de verdad.</p><style>
+[id="04-lab-2"] .pp04b-p{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font:600 .86rem var(--f-display)}
+[id="04-lab-2"] .pp04b-n{font:700 1.8rem var(--f-display);color:var(--accent)}
+</style>
+<div class="opciones">
+<label>Clave de la tienda<select id="pp04b-k"><option value="sin">sin clave</option><option value="nueva">una clave nueva por intento</option><option value="misma">la misma en los dos intentos</option></select></label>
+<label>Qué se corta<select id="pp04b-c"><option value="nada">nada (solo el doble toque)</option><option value="resp">se pierde la primera respuesta</option><option value="pet">se pierde la primera petición</option><option value="curso">el segundo llega con la primera aún en curso</option></select></label>
+<label>El segundo envío<select id="pp04b-d"><option value="igual">lleva el mismo monto (42,00)</option><option value="otro">lleva otro monto (43,00)</option></select></label>
+</div>
+<div class="pp04b-p">
+<label>Tu apuesta: ¿cuántos cobros quedan?<select id="pp04b-a"><option value="">—</option><option>0</option><option>1</option><option>2</option></select></label>
+<div class="btns"><button type="button" id="pp04b-go">Ejecutar</button></div>
+</div>
+<div class="readout texto" id="pp04b-out" aria-live="polite"><span>Elige las condiciones, apuesta y ejecuta.</span></div></div><div class="prose"><p>La solución es la <b>idempotencia</b> (<i>idempotency</i>): que repetir la misma petición tenga el mismo efecto que hacerla una vez. Para una lectura es natural, pero crear un cobro no lo es: cada <code>POST</code> podría crear uno nuevo. La <b>RFC</b> (<i>Request for Comments</i>, documento con el que se publican las normas de internet) 9110, la norma de HTTP, dice justamente que <code>POST</code> no es idempotente. La salida es que la tienda genere, <b>una sola vez por intención de pago</b>, una <b>clave de idempotencia</b> y la mande en la cabecera <code>Idempotency-Key</code>. El grupo HTTPAPI del <b>IETF</b> (<i>Internet Engineering Task Force</i>, la organización que publica las normas de internet) tiene un borrador sobre esa cabecera, todavía no es una norma.</p></div><figure class="fig fig-flujo" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 700 458" role="img" aria-label="Idempotencia: la tienda manda el cobro con la clave bt-1001-7c1e, la respuesta se pierde, la tienda repite la petición y la pasarela devuelve la respuesta guardada sin cobrar de nuevo.">
+<defs><marker id="pp04-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp04-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp04-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp04-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp04-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp04-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp04-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="4" y="6" width="225.333" height="46" rx="8" class="c-apl"/>
+<text x="116.667" y="33.32" text-anchor="middle" class="t t-b " style="font-size:12px">Tienda</text>
+<line x1="116.667" y1="52" x2="116.667" y2="454" class="vida"/>
+<rect x="237.333" y="6" width="225.333" height="46" rx="8" class="c-tra"/>
+<text x="350" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Pasarela</text>
+<text x="350" y="41.32" text-anchor="middle" class="t " style="font-size:12px">Ejemplo</text>
+<line x1="350" y1="52" x2="350" y2="454" class="vida"/>
+<rect x="470.667" y="6" width="225.333" height="46" rx="8" class="c-enl"/>
+<text x="583.333" y="33.32" text-anchor="middle" class="t t-b " style="font-size:12px">Banco</text>
+<line x1="583.333" y1="52" x2="583.333" y2="454" class="vida"/>
+<path d="M120.667 80 L346 80" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp04-3-apl)"/>
+<text x="233.333" y="72" text-anchor="middle" class="t " style="font-size:11.5px">① POST con Idempotency-Key: bt-1001-7c1e</text>
+<path d="M354 126 L579.333 126" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp04-3-tra)"/>
+<text x="466.667" y="118" text-anchor="middle" class="t " style="font-size:11.5px">② autoriza</text>
+<path d="M579.333 172 L354 172" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp04-3-g)"/>
+<text x="466.667" y="164" text-anchor="middle" class="t " style="font-size:11.5px">③ aprobada</text>
+<path d="M346 218 L221.667 218" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5"/>
+<path d="M215.667 212 l12 12 M227.667 212 l-12 12" style="fill:none;stroke:var(--warm);stroke-width:2.4"/>
+<text x="233.333" y="210" text-anchor="middle" class="t " style="font-size:11.5px">④ la respuesta se pierde</text>
+<path d="M120.667 264 L346 264" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp04-3-apl)"/>
+<text x="233.333" y="256" text-anchor="middle" class="t " style="font-size:11.5px">⑤ repite: misma clave, mismo cuerpo</text>
+<text x="360" y="304" text-anchor="start" class="t " style="font-size:11.5px">⑥ ya la conoce: no vuelve a cobrar</text>
+<path d="M350 308 h30 v14 h-26" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp04-3-tra)"/>
+<path d="M346 356 L120.667 356" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp04-3-enl)"/>
+<text x="233.333" y="348" text-anchor="middle" class="t " style="font-size:11.5px">⑦ la misma respuesta 201 guardada</text>
+<rect x="18.6667" y="385" width="662.667" height="28" rx="8" class="c-enl"/>
+<text x="350" y="403.14" text-anchor="middle" class="t " style="font-size:11.5px">Un solo cobro: el clic doble no cuesta nada</text>
+</svg></div><figcaption><b>La misma petición dos veces.</b> Es el ensayo de Leandro, con la clave <code>bt-1001-7c1e</code>: la tienda manda el cobro, la respuesta se pierde (cruz naranja) y repite con la <b>misma</b> clave y el <b>mismo</b> cuerpo. La pasarela reconoce la clave y contesta lo que ya contestó, sin volver a ir al banco.</figcaption></figure><div class="prose"><p>Lo que Pasarela Ejemplo hace con cada clave:</p><ul><li><b>Primera vez:</b> ejecuta el cobro y guarda la clave, una huella de la petición y la respuesta. Recuerda las claves durante <b>24 horas</b>.</li><li><b>Misma clave, misma petición:</b> devuelve la respuesta guardada. No cobra de nuevo.</li><li><b>Misma clave, otro cuerpo:</b> responde <code>422</code> con <code>clave-reutilizada</code>, porque seguramente es un error del programa.</li><li><b>Misma clave mientras la primera sigue en curso:</b> responde <code>409</code> con <code>peticion-en-curso</code>; la tienda espera un momento y pregunta otra vez.</li></ul><p>La regla para Leandro tiene dos partes. La clave sale de la <b>intención</b>, no del intento: se crea cuando la clienta empieza a pagar el pedido y se conserva en todos los reintentos. Y cada operación que mueve dinero lleva la suya: el cobro, la captura, la devolución. El cómo se guarda del lado del servidor es el tema de <a href="https://aaramirez.github.io/backend/16-idempotencia.html" target="_blank" rel="noopener">Backend y APIs, cap. 16</a>.</p><p>Nota que la tienda tampoco debe confiar en el botón: deshabilitarlo mientras carga ayuda, pero no protege de una recarga, de un corte de red ni de un reintento automático. La clave sí.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La mini pasarela: estados e idempotencia</h3></div><p>Sin cuentas ni internet: una pasarela en memoria con las mismas reglas que acabas de leer. En la carpeta <code>pasarelas-de-pago</code> del <a href="01-el-mapa-del-pago-en-linea.html">cap. 1</a>, activa el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda esto como <code>pp04_cobros.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Una pasarela en miniatura: estados de un cobro e idempotencia (en memoria).</span>
+<span class="ln">import json, hashlib</span>
+<span class="ln"></span>
+<span class="ln">ESTADOS = {"autorizado": {"capturar": "capturado", "anular": "anulado"},</span>
+<span class="ln">           "capturado": {"devolver": "devuelto"},</span>
+<span class="ln">           "devuelto_parcial": {"devolver": "devuelto"}}</span>
+<span class="ln">RECHAZOS = {"tok_ok": None, "tok_sin_fondos": "51", "tok_no_aprobar": "05", "tok_vencida": "54"}</span>
+<span class="ln">cobros, claves = {}, {}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def crear(pedido, centavos, token, clave):</span>
+<span class="ln">    huella = hashlib.sha256(json.dumps([pedido, centavos, token]).encode()).hexdigest()</span>
+<span class="ln">    if clave in claves:</span>
+<span class="ln">        anterior, respuesta = claves[clave]</span>
+<span class="ln">        if anterior != huella:</span>
+<span class="ln">            return 422, {"error": {"codigo": "clave-reutilizada"}}</span>
+<span class="ln">        return 201, respuesta</span>
+<span class="ln">    codigo = RECHAZOS[token]</span>
+<span class="ln">    cobro = {"id": f"PE-4B1A{len(cobros) + 1:02d}", "pedido": pedido, "monto": centavos,</span>
+<span class="ln">             "estado": "fallido" if codigo else "autorizado", "devuelto": 0}</span>
+<span class="ln">    if codigo:</span>
+<span class="ln">        cobro["rechazo"] = codigo</span>
+<span class="ln">    cobros[cobro["id"]] = cobro</span>
+<span class="ln">    claves[clave] = (huella, dict(cobro))</span>
+<span class="ln">    return 201, dict(cobro)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def actuar(ident, accion, centavos=None):</span>
+<span class="ln">    cobro = cobros[ident]</span>
+<span class="ln">    nuevo = ESTADOS.get(cobro["estado"], {}).get(accion)</span>
+<span class="ln">    if nuevo is None:</span>
+<span class="ln">        return 409, {"error": {"codigo": "estado-invalido",</span>
+<span class="ln">                               "mensaje": f"no se puede {accion} un cobro {cobro['estado']}"}}</span>
+<span class="ln">    if accion == "devolver":</span>
+<span class="ln">        resto = cobro["monto"] - cobro["devuelto"]</span>
+<span class="ln">        centavos = resto if centavos is None else centavos</span>
+<span class="ln">        if not 0 &lt; centavos &lt;= resto:</span>
+<span class="ln">            return 422, {"error": {"codigo": "monto-excede", "mensaje": f"quedan {resto} centavos"}}</span>
+<span class="ln">        cobro["devuelto"] += centavos</span>
+<span class="ln">        if cobro["devuelto"] &lt; cobro["monto"]:</span>
+<span class="ln">            nuevo = "devuelto_parcial"</span>
+<span class="ln">    cobro["estado"] = nuevo</span>
+<span class="ln">    return 200, dict(cobro)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def mostrar(titulo, respuesta):</span>
+<span class="ln">    codigo, cuerpo = respuesta</span>
+<span class="ln">    print(f"{titulo}\n   {codigo} {json.dumps(cuerpo, ensure_ascii=False)}")</span>
+<span class="ln">    return cuerpo</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">c = mostrar("1. Cobro de prueba", crear("BT-1001", 4200, "tok_ok", "bt-1001-7c1e"))</span>
+<span class="ln">mostrar("2. Clic doble (misma clave)", crear("BT-1001", 4200, "tok_ok", "bt-1001-7c1e"))</span>
+<span class="ln">mostrar("3. Misma clave, otro monto", crear("BT-1001", 4300, "tok_ok", "bt-1001-7c1e"))</span>
+<span class="ln">mostrar("4. Sin fondos", crear("BT-1002", 4200, "tok_sin_fondos", "bt-1002-aa01"))</span>
+<span class="ln">mostrar("5. Devolver sin capturar", actuar(c["id"], "devolver", 400))</span>
+<span class="ln">mostrar("6. Capturar al despachar", actuar(c["id"], "capturar"))</span>
+<span class="ln">mostrar("7. Devolver el envío", actuar(c["id"], "devolver", 400))</span>
+<span class="ln">mostrar("8. Devolver de más", actuar(c["id"], "devolver", 4000))</span>
+<span class="ln">mostrar("9. Devolver el resto", actuar(c["id"], "devolver"))</span>
+<span class="ln">print("Cobros creados:", len(cobros))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 61 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python pp04_cobros.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Antes de correrlo, anota qué código esperas en los pasos 3, 5 y 8.</span></li><li><span>Agrega un paso que anule el cobro <code>PE-4B1A01</code> después de capturarlo.</span></li></ol><p><b>Qué observar:</b> el clic doble (paso 2) devuelve el mismo cobro y el contador queda en 2, no en 3; cambiar el monto con la misma clave da <code>422</code>; devolver antes de capturar da <code>409</code>; y el rechazo del paso 4 no es un error: es un cobro <code>fallido</code> con su código.</p></div></section>
+<section><h2>Avisos (<i>webhooks</i>): la pasarela le cuenta a la tienda lo que pasó, aunque nadie pregunte</h2><div class="prose"><p>La respuesta a la petición no lo cuenta todo. La clienta puede cerrar la pestaña antes de que la página vuelva, el banco puede tardar, un pago en efectivo se completa horas después y un contracargo llega semanas más tarde. Por eso la pasarela llama a la tienda cuando algo cambia: es un <b>webhook</b> (aviso que un sistema envía a una dirección del otro cuando ocurre un evento). Barro y Telar registra <code>https://barroytelar.example/avisos/pasarela</code>.</p><p>Un aviso lleva el tipo de evento, el identificador del cobro y su propio identificador (<code>evt_…</code>), y una cabecera <code>PE-Firma</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">POST /avisos/pasarela HTTP/1.1</span>
+<span class="ln">Host: barroytelar.example</span>
+<span class="ln">PE-Firma: t=1822164000,v1=c9519e887b4bb42990a583ec2071ebea6fd9b5a9fa54d0ac18e5cee679841aef</span>
+<span class="ln"></span>
+<span class="ln">{"id":"evt_7a21","tipo":"cobro.autorizado","cobro":"PE-4B1A01","monto":4200}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>t</code> es la hora del envío en segundos desde 1970 (esta marca corresponde a las 16:40 del 28-9-2027) y <code>v1</code> es la firma <b>HMAC-SHA256</b> (<i>Hash-based Message Authentication Code</i>, código de autenticación de mensajes con una función de resumen): un sello que solo puede calcular quien conoce el secreto compartido. Se calcula sobre <code>t</code>, un punto y los bytes exactos del cuerpo. (El ejemplo usa el secreto ficticio <code>secreto-de-ejemplo-no-usar</code>, el mismo de la práctica.)</p></div><figure class="fig fig-flujo" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 700 300" role="img" aria-label="Aviso firmado y sus reintentos: el primer envío y seis reintentos al minuto, 5 minutos, 30 minutos, 2 horas, 6 horas y 24 horas; si todos fallan, el aviso queda fallido. Abajo, lo que hace la tienda al recibirlo.">
+<defs><marker id="pp04-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp04-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp04-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp04-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp04-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp04-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp04-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="22" text-anchor="start" class="t t-b " style="font-size:13px">La pasarela insiste hasta que la tienda responde 2xx</text>
+<path d="M30 80 L680 80" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<circle cx="40" cy="80" r="7" class="c-tra"/>
+<text x="40" y="62" text-anchor="middle" class="t " style="font-size:11.5px">envío</text>
+<text x="40" y="102" text-anchor="middle" class="t t-b " style="font-size:11.5px">0</text>
+<circle cx="135" cy="80" r="7" class="c-tra"/>
+<text x="135" y="62" text-anchor="middle" class="t " style="font-size:11.5px">1.º</text>
+<text x="135" y="102" text-anchor="middle" class="t t-b " style="font-size:11.5px">1 min</text>
+<circle cx="230" cy="80" r="7" class="c-tra"/>
+<text x="230" y="62" text-anchor="middle" class="t " style="font-size:11.5px">2.º</text>
+<text x="230" y="102" text-anchor="middle" class="t t-b " style="font-size:11.5px">5 min</text>
+<circle cx="325" cy="80" r="7" class="c-tra"/>
+<text x="325" y="62" text-anchor="middle" class="t " style="font-size:11.5px">3.º</text>
+<text x="325" y="102" text-anchor="middle" class="t t-b " style="font-size:11.5px">30 min</text>
+<circle cx="420" cy="80" r="7" class="c-tra"/>
+<text x="420" y="62" text-anchor="middle" class="t " style="font-size:11.5px">4.º</text>
+<text x="420" y="102" text-anchor="middle" class="t t-b " style="font-size:11.5px">2 h</text>
+<circle cx="515" cy="80" r="7" class="c-tra"/>
+<text x="515" y="62" text-anchor="middle" class="t " style="font-size:11.5px">5.º</text>
+<text x="515" y="102" text-anchor="middle" class="t t-b " style="font-size:11.5px">6 h</text>
+<circle cx="610" cy="80" r="7" class="c-tra"/>
+<text x="610" y="62" text-anchor="middle" class="t " style="font-size:11.5px">6.º</text>
+<text x="610" y="102" text-anchor="middle" class="t t-b " style="font-size:11.5px">24 h</text>
+<text x="668" y="130" text-anchor="end" class="t k-warm" style="font-size:11.5px">después: fallido</text>
+<text x="20" y="165" text-anchor="start" class="t t-b " style="font-size:13px">Del lado de la tienda, en este orden</text>
+<rect x="20" y="185" width="150" height="56" rx="8" class="c-red"/>
+<text x="95" y="209.32" text-anchor="middle" class="t t-b " style="font-size:12px">1. Verificar</text>
+<text x="95" y="225.32" text-anchor="middle" class="t " style="font-size:12px">firma y hora</text>
+<path d="M170 213 L188 213" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp04-4-g)"/>
+<rect x="190" y="185" width="150" height="56" rx="8" class="c-fis"/>
+<text x="265" y="209.32" text-anchor="middle" class="t t-b " style="font-size:12px">2. ¿Ya lo vi?</text>
+<text x="265" y="225.32" text-anchor="middle" class="t " style="font-size:12px">evt_ repetido</text>
+<path d="M340 213 L358 213" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp04-4-g)"/>
+<rect x="360" y="185" width="150" height="56" rx="8" class="c-enl"/>
+<text x="435" y="209.32" text-anchor="middle" class="t t-b " style="font-size:12px">3. Anotar</text>
+<text x="435" y="225.32" text-anchor="middle" class="t " style="font-size:12px">y responder 200</text>
+<path d="M510 213 L528 213" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp04-4-g)"/>
+<rect x="530" y="185" width="150" height="56" rx="8" class="c-apl"/>
+<text x="605" y="209.32" text-anchor="middle" class="t t-b " style="font-size:12px">4. Trabajar</text>
+<text x="605" y="225.32" text-anchor="middle" class="t " style="font-size:12px">después</text>
+<text x="350" y="272" text-anchor="middle" class="t " style="font-size:12px">Si la firma no coincide: 400 y no se toca nada.</text>
+</svg></div><figcaption><b>Reintentos y recepción.</b> Arriba, los momentos en que la pasarela envía el mismo aviso si no recibe una respuesta 2xx, contados desde el primer envío. Abajo, los cuatro pasos de la tienda, en orden.</figcaption></figure><div class="prose"><p>La tienda hace cuatro cosas, en este orden:</p><ol class="steps"><li><span><b>Verificar la firma</b> sobre los bytes crudos del cuerpo y comprobar que la marca de tiempo sea reciente (cinco minutos). Sin esto, cualquiera podría inventarse un «pagado».</span></li><li><span><b>Mirar si ya procesó ese <code>evt_</code>.</b> Los avisos pueden llegar repetidos y en desorden.</span></li><li><span><b>Anotarlo y responder <code>200</code> rápido.</b> El trabajo pesado (correo, factura, inventario) va después.</span></li><li><span><b>Actuar según el estado actual del cobro,</b> no solo según el evento que llegó: ante la duda, <code>GET /v1/cobros/PE-4B1A01</code>.</span></li></ol><p>Si la tienda no confirma, Pasarela Ejemplo reintenta a 1, 5 y 30 minutos y a 2, 6 y 24 horas (6 reintentos). Si todos fallan, marca el aviso como <b>fallido</b> y aparece en el panel. Los detalles de la técnica están en <a href="https://aaramirez.github.io/backend/17-asincronas-y-webhooks.html" target="_blank" rel="noopener">Backend y APIs, cap. 17</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un receptor de avisos que no se deja engañar</h3></div><p>Este programa levanta una «tienda» en tu computadora (solo en <code>127.0.0.1</code>), le manda avisos firmados y prueba los casos difíciles. Usa solo la biblioteca estándar de Python. En la carpeta <code>pasarelas-de-pago</code> del <a href="01-el-mapa-del-pago-en-linea.html">cap. 1</a>, activa el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda esto como <code>pp04_avisos.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Recibe avisos en localhost, comprueba la firma PE-Firma y descarta repetidos.</span>
+<span class="ln">import hashlib, hmac, json, threading, time, urllib.error, urllib.request</span>
+<span class="ln">from http.server import BaseHTTPRequestHandler, HTTPServer</span>
+<span class="ln"></span>
+<span class="ln">SECRETO = b"secreto-de-ejemplo-no-usar"</span>
+<span class="ln">vistos, intentos = set(), {}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def firmar(marca, cuerpo):</span>
+<span class="ln">    return hmac.new(SECRETO, f"{marca}.".encode() + cuerpo, hashlib.sha256).hexdigest()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class Tienda(BaseHTTPRequestHandler):</span>
+<span class="ln">    def do_POST(self):</span>
+<span class="ln">        cuerpo = self.rfile.read(int(self.headers["Content-Length"]))</span>
+<span class="ln">        partes = dict(p.split("=", 1) for p in self.headers["PE-Firma"].split(","))</span>
+<span class="ln">        vigente = abs(time.time() - int(partes["t"])) &lt;= 300</span>
+<span class="ln">        if not (vigente and hmac.compare_digest(firmar(partes["t"], cuerpo), partes["v1"])):</span>
+<span class="ln">            return self.responder(400, "firma o marca de tiempo inválida")</span>
+<span class="ln">        aviso = json.loads(cuerpo)</span>
+<span class="ln">        intentos[aviso["id"]] = intentos.get(aviso["id"], 0) + 1</span>
+<span class="ln">        if aviso["id"] == "evt_002" and intentos["evt_002"] == 1:</span>
+<span class="ln">            return self.responder(503, "la base de datos no responde")</span>
+<span class="ln">        if aviso["id"] in vistos:</span>
+<span class="ln">            return self.responder(200, "repetido, ya estaba anotado")</span>
+<span class="ln">        vistos.add(aviso["id"])</span>
+<span class="ln">        self.responder(200, f"anotado: {aviso['tipo']} {aviso['cobro']}")</span>
+<span class="ln"></span>
+<span class="ln">    def responder(self, codigo, texto):</span>
+<span class="ln">        self.send_response(codigo)</span>
+<span class="ln">        self.end_headers()</span>
+<span class="ln">        self.wfile.write(texto.encode())</span>
+<span class="ln"></span>
+<span class="ln">    def log_message(self, *args):</span>
+<span class="ln">        pass</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def enviar(aviso, puerto, marca=None, alterar=False):</span>
+<span class="ln">    cuerpo = json.dumps(aviso).encode()</span>
+<span class="ln">    marca = int(marca or time.time())</span>
+<span class="ln">    firma = firmar(marca, cuerpo)</span>
+<span class="ln">    if alterar:</span>
+<span class="ln">        cuerpo = cuerpo.replace(b"4200", b"4201")</span>
+<span class="ln">    peticion = urllib.request.Request(f"http://127.0.0.1:{puerto}/avisos/pasarela", data=cuerpo,</span>
+<span class="ln">                                      headers={"PE-Firma": f"t={marca},v1={firma}"})</span>
+<span class="ln">    try:</span>
+<span class="ln">        with urllib.request.urlopen(peticion) as r:</span>
+<span class="ln">            return r.status, r.read().decode()</span>
+<span class="ln">    except urllib.error.HTTPError as e:</span>
+<span class="ln">        return e.code, e.read().decode()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">servidor = HTTPServer(("127.0.0.1", 0), Tienda)</span>
+<span class="ln">puerto = servidor.server_port</span>
+<span class="ln">threading.Thread(target=servidor.serve_forever, daemon=True).start()</span>
+<span class="ln"></span>
+<span class="ln">uno = {"id": "evt_001", "tipo": "cobro.autorizado", "cobro": "PE-4B1A01", "monto": 4200}</span>
+<span class="ln">dos = {"id": "evt_002", "tipo": "cobro.capturado", "cobro": "PE-4B1A01", "monto": 4200}</span>
+<span class="ln">print("auténtico      ", enviar(uno, puerto))</span>
+<span class="ln">print("repetido       ", enviar(uno, puerto))</span>
+<span class="ln">print("alterado       ", enviar(uno, puerto, alterar=True))</span>
+<span class="ln">print("hora vieja     ", enviar(uno, puerto, marca=time.time() - 3600))</span>
+<span class="ln">for espera in (0, 1, 2):                 # reintentos con esperas cortas</span>
+<span class="ln">    time.sleep(espera)</span>
+<span class="ln">    codigo, texto = enviar(dos, puerto)</span>
+<span class="ln">    print(f"intento tras {espera} s", (codigo, texto))</span>
+<span class="ln">    if codigo &lt; 300:</span>
+<span class="ln">        break</span>
+<span class="ln">servidor.shutdown()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 69 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python pp04_avisos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia el <code>3600</code> de «hora vieja» por <code>60</code> y vuelve a correrlo.</span></li><li><span>Comenta las dos líneas que descartan el aviso repetido (<code>if aviso["id"] in vistos:</code> y la que sigue) y mira qué pasa.</span></li></ol><p><b>Qué observar:</b> el aviso alterado y el antiguo reciben <code>400</code>; el repetido recibe <code>200</code> pero no se anota de nuevo; el <code>evt_002</code> recibe <code>503</code> la primera vez y entra en el reintento. Con 60 segundos, el aviso «viejo» pasa: la ventana de tiempo protege solo de repeticiones antiguas, y para las recientes hace falta la lista de eventos ya vistos.</p></div></section>
+<section><h2>Entornos de prueba y tarjetas de prueba</h2><div class="prose"><p>Ninguna tienda prueba con dinero real. La pasarela ofrece un <b>entorno de pruebas</b> (<i>sandbox</i> o <i>test mode</i>): la misma API, con claves <code>pe_test_…</code>, sin bancos verdaderos. Al pasar a producción se usan las claves <code>pe_live_…</code> y nada más cambia en el código. Cada entorno tiene sus propios pedidos, cobros y avisos, así que el <code>BT-1001</code> de prueba no es el <code>BT-1001</code> que la clienta comprará el viernes.</p><p>Las pasarelas publican <b>tarjetas de prueba</b> que provocan resultados a voluntad. Las de Pasarela Ejemplo son ficticias, cumplen la comprobación de Luhn (una cuenta con los dígitos que detecta errores de tecleo) y sirven solo en pruebas, con cualquier vencimiento futuro y cualquier código de seguridad:</p><div class="tbl"><table><thead><tr><th>Tarjeta de prueba</th><th>Resultado</th></tr></thead><tbody><tr><td><code>4444 3333 2222 1111</code></td><td>aprobada</td></tr><tr><td><code>4444 3333 2222 0519</code></td><td>rechazada <code>51</code>, fondos insuficientes</td></tr><tr><td><code>4444 3333 2222 0055</code></td><td>rechazada <code>05</code>, no aprobar</td></tr><tr><td><code>4444 3333 2222 0543</code></td><td>rechazada <code>54</code>, tarjeta vencida</td></tr><tr><td><code>4444 3333 2222 3224</code></td><td>pide 3-D Secure con desafío</td></tr></tbody></table></div><p>Esa tarde Leandro las recorre una por una, comprueba que un rechazo no deje un pedido «pagado», prueba una devolución parcial, hace el clic doble y solo entonces cambia a las claves de producción. El paso a producción tiene su lista corta: claves secretas solo en el servidor, dirección de avisos con HTTPS y secreto distinto, y un pago real de poco monto que se devuelve.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>(Opcional) Lo mismo en el entorno de pruebas de una pasarela real</h3></div><p>Stripe es un ejemplo del mercado. <b>Pide crear una cuenta gratuita</b>; si no quieres registrarte, haz la práctica anterior, que prueba las mismas ideas. Nunca escribas una tarjeta real: el modo de prueba acepta las de su <a href="https://docs.stripe.com/testing" target="_blank" rel="noopener">documentación</a>.</p><ol class="steps"><li><span>Entra en el panel en modo de prueba y abre <a href="https://webhook.site" target="_blank" rel="noopener">webhook.site</a> en otra pestaña para obtener una dirección desechable.</span></li><li><span>En el panel, agrega esa dirección como destino de eventos (<i>webhook</i>) y elige <code>payment_intent.succeeded</code>, <code>payment_intent.payment_failed</code>, <code>charge.succeeded</code> y <code>charge.refunded</code>.</span></li><li><span>Crea un <b>enlace de pago</b> (<i>payment link</i>) con un producto de 42,00 USD y ábrelo.</span></li><li><span>Paga con <code>4242 4242 4242 4242</code> (aprobada), fecha futura y cualquier CVC; después abre el enlace otra vez y prueba con <code>4000 0000 0000 0002</code> (rechazada).</span></li><li><span>Sobre el pago aprobado, emite una devolución parcial desde el panel.</span></li><li><span>Vuelve a webhook.site y abre cada aviso recibido.</span></li></ol><p><b>Qué observar:</b> los nombres de los estados que devuelve la API, cuántos avisos llegan por cada acción y la cabecera de firma que trae cada uno. Compáralos con <code>PE-Firma</code>: la idea es la misma, el nombre cambia.</p></div></section>
+<section><h2>Detrás de la API, en una línea: ISO 8583 hacia el adquirente</h2><div class="prose"><p>Debajo de <code>POST /v1/cobros</code>, la pasarela habla con Adquirencia Ejemplo en <b>ISO 8583</b>, el formato de mensajes de las transacciones con tarjeta: un pedido <code>0100</code> y una respuesta <code>0110</code>. La API es la cara amable de esa conversación; el detalle de los campos está en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/06-iso-8583-a-fondo.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 6</a>.</p></div><div class="caso"><b>Un caso real</b><p>El grupo de trabajo HTTPAPI del IETF describe la cabecera <code>Idempotency-Key</code> en un borrador que recomienda responder <code>422</code> cuando una clave se reutiliza con otro contenido y <code>409</code> cuando la primera petición todavía está en curso. Varias pasarelas ya aceptaban claves así antes del borrador: es un caso en que la práctica fue delante de la norma.</p></div><div class="ml"><b>En la práctica</b><p>Si atiendes a comercios, pide siempre el identificador del cobro y el <code>traceId</code>, nunca el número de la tarjeta. Si un comercio dice «me cobraron dos veces», pregunta si su programa manda una clave de idempotencia y si reutiliza la misma al reintentar. Si es de tecnología, revisa que la clave secreta no esté en la página ni en la app.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Un pago en línea es una máquina de estados: la tienda no adivina, consulta el estado y escucha los avisos.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre anular y devolver?</summary><p>Se anula antes de capturar y el dinero nunca se mueve; se devuelve después de capturar, con un movimiento en sentido contrario.</p></details><details><summary>Un cobro responde <code>201</code> con <code>estado: "fallido"</code> y <code>rechazo: "51"</code>. ¿Es un error de la API?</summary><p>No. La petición funcionó; el banco rechazó por fondos insuficientes.</p></details><details><summary>La respuesta del cobro se pierde. ¿Qué hace la tienda?</summary><p>Repite la petición con la misma clave de idempotencia, o consulta el estado. No crea una clave nueva.</p></details><details><summary>¿Por qué la tienda verifica la firma sobre los bytes crudos?</summary><p>Porque si reconvierte el JSON puede cambiar un espacio u orden y la firma ya no coincide; además sin firma cualquiera puede enviar un aviso falso.</p></details><details><summary>¿Qué pasa con una autorización de Pasarela Ejemplo que no se captura?</summary><p>Caduca a los 7 días y el cobro queda anulado.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un <b>UUID</b> y por qué se usa como clave de idempotencia?<small>Pista: busca «UUID versión 4 <a href="https://www.rfc-editor.org/rfc/rfc9562" target="_blank" rel="noopener">RFC 9562</a>».</small></li><li>¿Por qué algunas tiendas aceptan avisos solo desde ciertas direcciones IP, además de comprobar la firma, y qué riesgo tiene confiar solo en eso?<small>Pista: busca «webhook IP allowlist».</small></li><li>¿Qué es <b>TLS</b> y por qué las direcciones de avisos deben ser <code>https</code>?<small>Pista: busca «transport layer security».</small></li><li>¿Qué pasa con los avisos si el reloj del servidor de la tienda está atrasado, y cómo se mantiene sincronizado?<small>Pista: busca «NTP sincronización de reloj».</small></li><li>¿Cómo se guarda un secreto en un servidor sin escribirlo en el código?<small>Pista: busca «variables de entorno gestor de secretos».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener">RFC 9110: semántica de HTTP (en inglés) <small>norma</small></a><a class="vid" href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/" target="_blank" rel="noopener">IETF: la cabecera Idempotency-Key, borrador (en inglés) <small>borrador</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc2104" target="_blank" rel="noopener">RFC 2104: HMAC (en inglés) <small>norma</small></a><a class="vid" href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener">Stripe: peticiones idempotentes (en inglés) <small>referencia</small></a><a class="vid" href="https://docs.stripe.com/refunds" target="_blank" rel="noopener">Stripe: anular y devolver (en inglés) <small>referencia</small></a><a class="vid" href="https://docs.stripe.com/webhooks" target="_blank" rel="noopener">Stripe: recibir webhooks (en inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const E=['creado','requiere_autenticacion','autorizado','capturado','devuelto_parcial','devuelto','anulado','fallido'];
+  let c,n=0,avisos=[];
+  const m=v=>(v/100).toFixed(2).replace('.',',');
+  const aviso=t=>avisos.push('<span><b>'+t+'</b> · '+c.id+' · evt_'+(7000+avisos.length+1).toString(16)+'</span>');
+  function resp(code,obj){$('#pp04a-res').textContent='HTTP '+code+'\n'+JSON.stringify(obj,null,1);}
+  const err=(code,cod,msg)=>resp(code,{error:{codigo:cod,mensaje:msg},traceId:'tr-'+(4000+avisos.length)});
+  const vista=()=>({id:c.id,monto:c.monto,estado:c.estado,capturado:c.capturado,devuelto:c.devuelto,...(c.rechazo?{rechazo:c.rechazo}:{})});
+  function req(t,body){$('#pp04a-req').textContent=t+(body?'\n'+JSON.stringify(body,null,1):'');}
+  function pintar(){
+    $('#pp04a-est').innerHTML=E.map(e=>'<span'+(c&&c.estado===e?' class="on"':'')+'>'+e+'</span>').join('');
+    const a=$('#pp04a-av');a.innerHTML=avisos.length?avisos.join(''):'<span>Todavía no llegó ningún aviso.</span>';a.scrollTop=a.scrollHeight;
+  }
+  function autorizar(){c.estado='autorizado';aviso('cobro.autorizado');if(c.captura==='automatica'){c.estado='capturado';c.capturado=c.monto;aviso('cobro.capturado');}}
+  function cents(id){const v=parseFloat($(id).value);return Number.isFinite(v)?Math.round(v*100):NaN;}
+  function acc(a){
+    if(a==='reset'){c=null;avisos=[];$('#pp04a-req').textContent='Elige una tarjeta y crea el cobro.';$('#pp04a-res').textContent='—';pintar();return;}
+    if(a==='crear'){
+      const t=$('#pp04a-tar').value;n++;
+      c={id:'PE-4B1A'+String(n).padStart(2,'0'),monto:4200,estado:'creado',capturado:0,devuelto:0,captura:$('#pp04a-cap').value};
+      req('POST /v1/cobros\nIdempotency-Key: lab-'+n,{pedido:'BT-1001',monto:4200,moneda:'USD',captura:c.captura,token:'tok_pe_…'});
+      if(t==='3ds'){c.estado='requiere_autenticacion';aviso('cobro.requiere_autenticacion');}
+      else if(t==='ok'){c.estado='requiere_autenticacion';aviso('cobro.requiere_autenticacion');autorizar();}
+      else{c.estado='requiere_autenticacion';aviso('cobro.requiere_autenticacion');c.estado='fallido';c.rechazo=t;aviso('cobro.fallido');}
+      resp(201,vista());pintar();return;}
+    if(!c){req('(ninguna)');err(404,'no-encontrado','todavía no hay un cobro: créalo primero');pintar();return;}
+    if(a==='si'||a==='no'){
+      req('POST /v1/cobros/'+c.id+'/autenticacion',{resultado:a==='si'?'aprobado':'fallido'});
+      if(c.estado!=='requiere_autenticacion')err(409,'estado-invalido','el cobro está '+c.estado);
+      else{if(a==='si')autorizar();else{c.estado='fallido';c.rechazo='autenticacion';aviso('cobro.fallido');}resp(200,vista());}
+      pintar();return;}
+    if(a==='dias'){req('(pasa el tiempo)');
+      if(c.estado==='autorizado'){c.estado='anulado';aviso('cobro.anulado');resp(200,{...vista(),motivo:'caducada'});}
+      else resp(200,vista());pintar();return;}
+    const x=cents(a==='devolver'?'#pp04a-dev':'#pp04a-mon');
+    if(a==='anular'){req('POST /v1/cobros/'+c.id+'/anulacion');
+      if(c.estado!=='autorizado')err(409,'estado-invalido','no se puede anular un cobro '+c.estado);
+      else{c.estado='anulado';aviso('cobro.anulado');resp(200,vista());}}
+    if(a==='capturar'){
+      if(!(x>0)){req('POST /v1/cobros/'+c.id+'/captura',{monto:Number.isNaN(x)?null:x});err(422,'monto-invalido','el monto debe ser mayor que 0');}
+      else{req('POST /v1/cobros/'+c.id+'/captura',{monto:x});
+        if(c.estado!=='autorizado')err(409,'estado-invalido','no se puede capturar un cobro '+c.estado);
+        else if(x>c.monto)err(422,'monto-excede','se autorizaron '+m(c.monto));
+        else{c.estado='capturado';c.capturado=x;aviso('cobro.capturado');resp(200,vista());}}}
+    if(a==='devolver'){
+      req('POST /v1/cobros/'+c.id+'/devoluciones',{monto:Number.isNaN(x)?null:x});
+      if(c.estado!=='capturado'&&c.estado!=='devuelto_parcial')err(409,'estado-invalido','no se puede devolver un cobro '+c.estado);
+      else if(!(x>0))err(422,'monto-invalido','el monto debe ser mayor que 0');
+      else if(x>c.capturado-c.devuelto)err(422,'monto-excede','quedan '+m(c.capturado-c.devuelto));
+      else{c.devuelto+=x;c.estado=c.devuelto===c.capturado?'devuelto':'devuelto_parcial';aviso('cobro.devuelto');resp(200,vista());}}
+    pintar();
+  }
+  $('#pp04a-b').addEventListener('click',e=>{const b=e.target.closest('button');if(b)acc(b.dataset.a);});
+  acc('reset');
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  function run(){
+    const k=$('#pp04b-k').value,c=$('#pp04b-c').value,d=$('#pp04b-d').value,a=$('#pp04b-a').value;
+    const cobros=[],guardado={},log=[];
+    const tienda=(i,monto)=>k==='misma'?'bt-1001-7c1e':k==='nueva'?'clave-'+i:null;
+    [4200,d==='otro'?4300:4200].forEach((monto,i)=>{
+      const n=i+1,cl=tienda(n,monto),m=(monto/100).toFixed(2).replace('.',',');
+      log.push('<span><b>Intento '+n+'</b>: POST /v1/cobros · '+m+(cl?' · clave '+cl:' · sin clave')+'</span>');
+      if(i===0&&c==='pet'){log.push('<span class="warn">La petición se pierde: la pasarela no se entera.</span>');return;}
+      let r;
+      if(i===1&&c==='curso'&&cl&&guardado[cl]&&guardado[cl].monto===monto){log.push('<span class="warn">409 peticion-en-curso: la primera todavía no termina. La tienda espera un momento y pregunta otra vez.</span>');return;}
+      if(cl&&guardado[cl]){
+        if(guardado[cl].monto!==monto){log.push('<span class="warn">422 clave-reutilizada: la clave ya se usó con otro monto. No se cobra.</span>');return;}
+        r=guardado[cl].id;log.push('<span class="ok">Ya conocida: devuelve el cobro '+r+' sin volver al banco.</span>');
+      }else{
+        r='PE-4B1A'+String(cobros.length+1).padStart(2,'0');cobros.push({id:r,monto});if(cl)guardado[cl]={id:r,monto};
+        log.push('<span>Cobra '+m+' y crea '+r+'.</span>');
+      }
+      if(i===0&&c==='curso')log.push('<span class="warn">La primera sigue en curso (la pasarela espera al banco) y la clienta vuelve a tocar.</span>');
+      else if(i===0&&c==='resp')log.push('<span class="warn">La respuesta se pierde: la tienda no sabe qué pasó y la clienta vuelve a tocar.</span>');
+      else log.push('<span>La tienda recibe la respuesta.</span>');
+    });
+    const tot=cobros.reduce((s,x)=>s+x.monto,0);
+    let v='<span class="pp04b-n">'+cobros.length+' cobro'+(cobros.length===1?'':'s')+' · '+(tot/100).toFixed(2).replace('.',',')+'</span>';
+    if(a!=='')v+='<span class="'+(+a===cobros.length?'ok':'warn')+'">'+(+a===cobros.length?'Acertaste.':'Apostaste '+a+'.')+'</span>';
+    v+='<span>'+(cobros.length>1?'La clienta pagó dos veces por un pedido.':k==='misma'&&d==='otro'&&c!=='pet'?'Queda un solo cobro; el cambio de monto se rechazó, así que el programa tiene un error que corregir.':'Un solo cobro.')+'</span>';
+    $('#pp04b-out').innerHTML=log.join('')+v;
+  }
+  $('#pp04b-go').addEventListener('click',run);
+  ['#pp04b-k','#pp04b-c','#pp04b-d'].forEach(s=>$(s).addEventListener('change',()=>{$('#pp04b-a').value='';$('#pp04b-out').innerHTML='<span>Apuesta otra vez y ejecuta.</span>';}));
+})();
+</script>
+</body>
+</html>

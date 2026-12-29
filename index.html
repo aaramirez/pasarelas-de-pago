@@ -38,7 +38,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section>
   <h2>Cómo usar este curso</h2>
   <div class="prose">
-    <p><b>Estado.</b> El curso está en preparación. La <a href="temario.html">tabla de contenido</a> ya tiene los 11 capítulos con sus secciones y sus laboratorios, y está en revisión.</p>
+    <p><b>Estado.</b> Curso completo: los 11 capítulos tienen sus laboratorios, diagramas y prácticas. Empieza por la <a href="temario.html">tabla de contenido</a> o por el primer capítulo.</p>
     <p><b>Para quién es.</b> Cualquier persona que trabaje con comercio electrónico o con comercios que venden en línea: ventas, atención a comercios, finanzas, riesgo, producto o tecnología. No hace falta formación técnica: cada idea empieza con una analogía y la sigla llega después. Quien viene de tecnología encuentra la API de pagos, los avisos (*webhooks*), los tokens y el flujo de 3-D Secure con el detalle necesario para integrar una pasarela. El panorama está en Cómo funciona un banco, cap. 16; la autorización, la compensación y los contracargos, en Procesadores de tarjetas; el terminal del mostrador y las billeteras en la tienda física, en Puntos de venta; los motores de fraude, en Motores antifraude; los pagos inmediatos, en Switch transaccional y pagos inmediatos; y PCI DSS, en Cómo funciona un banco, cap. 22.</p>
     <p><b>Cómo está hecho.</b> Una tienda en línea pequeña de artesanías recorre todo el curso. Elige una pasarela, pone su formulario de pago, cobra su primera venta, ofrece una suscripción mensual, acepta transferencias y billeteras, guarda tarjetas sin guardarlas, enfrenta un ataque de prueba de tarjetas, cuadra su primer mes y termina abriendo su sitio a otros artesanos como *marketplace*. Cada capítulo sigue uno de esos pasos. Las pasarelas, las redes y las billeteras aparecen solo como ejemplos públicos del mercado. Los laboratorios corren en la página con datos de prueba: armas un *checkout*, llamas una API simulada, recibes avisos, juegas 3-D Secure con y sin fricción, robas una base de tokens y cuadras un mes de ventas.</p>
   </div>
@@ -53,32 +53,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <details class="stage" id="parte-1" open><summary><h2><span class="pn">Parte 1</span> Vender en línea</h2><span class="cuenta" data-etapa-cuenta="1"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="el-mapa-del-pago-en-linea"><span class="n">01</span><b>El mapa: una compra sin tarjeta presente</b><p>Los actores de una compra en línea, en una página, y por qué cobrar sin tarjeta en la mano es más riesgoso que en el mostrador.</p></div>
-    <div class="mod soon" data-id="pasarela-psp-y-agregador"><span class="n">02</span><b>Pasarela, PSP, agregador y orquestador: quién es quién</b><p>Los modelos de negocio del pago en línea, qué hace cada uno y cuál le conviene a una tienda pequeña, a una grande y a un *marketplace*.</p></div>
+    <a class="mod" data-id="el-mapa-del-pago-en-linea" href="01-el-mapa-del-pago-en-linea.html"><span class="n">01</span><b>El mapa: una compra sin tarjeta presente</b><p>Los actores de una compra en línea, en una página, y por qué cobrar sin tarjeta en la mano es más riesgoso que en el mostrador.</p></a>
+    <a class="mod" data-id="pasarela-psp-y-agregador" href="02-pasarela-psp-y-agregador.html"><span class="n">02</span><b>Pasarela, PSP, agregador y orquestador: quién es quién</b><p>Los modelos de negocio del pago en línea, qué hace cada uno y cuál le conviene a una tienda pequeña, a una grande y a un marketplace.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-2" open><summary><h2><span class="pn">Parte 2</span> El checkout y la integración</h2><span class="cuenta" data-etapa-cuenta="2"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="el-checkout"><span class="n">03</span><b>El *checkout*: la página donde se gana o se pierde la venta</b><p>Página alojada, campos incrustados, SDK móvil o API directa: lo que ve el cliente, lo que toca la tienda y el alcance de PCI que trae cada opción.</p></div>
-    <div class="mod soon" data-id="la-api-de-pagos"><span class="n">04</span><b>La API de pagos: autorizar, capturar, devolver y avisar</b><p>Cómo habla la tienda con la pasarela: los estados de un pago, la idempotencia, los avisos (*webhooks*) y el entorno de pruebas.</p></div>
-    <div class="mod soon" data-id="pagos-recurrentes"><span class="n">05</span><b>Pagos recurrentes y tarjeta guardada</b><p>Suscripciones, cobros iniciados por el comercio, tarjetas que vencen y reintentos: cobrar todos los meses sin pedirle la tarjeta al cliente.</p></div>
-    <div class="mod soon" data-id="otros-medios-de-pago"><span class="n">06</span><b>Otros medios de pago: billeteras, transferencias, QR y compra ahora, paga después</b><p>Lo que el cliente espera ver en el *checkout* además de la tarjeta, cómo funciona cada medio y qué cambia para la tienda en riesgo, costo y plazo de pago.</p></div>
+    <a class="mod" data-id="el-checkout" href="03-el-checkout.html"><span class="n">03</span><b>El <i>checkout</i>: la página donde se gana o se pierde la venta</b><p>Página alojada, campos incrustados, SDK móvil o API directa: lo que ve el cliente, lo que toca la tienda y el alcance de PCI que trae cada opción.</p></a>
+    <a class="mod" data-id="la-api-de-pagos" href="04-la-api-de-pagos.html"><span class="n">04</span><b>La API de pagos: autorizar, capturar, devolver y avisar</b><p>Los estados de un pago, capturar al despachar, anular y devolver, la clave de idempotencia, los avisos firmados y el entorno de pruebas.</p></a>
+    <a class="mod" data-id="pagos-recurrentes" href="05-pagos-recurrentes.html"><span class="n">05</span><b>Pagos recurrentes y tarjeta guardada</b><p>Tarjeta guardada, cobros del cliente y del comercio, suscripciones, tarjetas que cambian, reintentos y la baja fácil.</p></a>
+    <a class="mod" data-id="otros-medios-de-pago" href="06-otros-medios-de-pago.html"><span class="n">06</span><b>Otros medios de pago: billeteras, transferencias, QR y compra ahora, paga después</b><p>Billeteras, pagos inmediatos y QR, efectivo con referencia, compra ahora y paga después, débito directo y medios locales.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-3" open><summary><h2><span class="pn">Parte 3</span> Seguridad sin tarjeta presente</h2><span class="cuenta" data-etapa-cuenta="3"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="tokenizacion"><span class="n">07</span><b>Tokenización: el número que no sirve si te lo roban</b><p>El token de la pasarela, el token de la red y el del teléfono: quién los crea, dónde viven, cómo se renuevan y qué le queda al ladrón.</p></div>
-    <div class="mod soon" data-id="3-d-secure"><span class="n">08</span><b>3-D Secure: probar que quien paga es el dueño</b><p>Los tres dominios, el servidor 3DS, el directorio y el servidor de control de acceso del emisor, el flujo sin fricción y con desafío, las exenciones y quién paga el fraude.</p></div>
+    <a class="mod" data-id="tokenizacion" href="07-tokenizacion.html"><span class="n">07</span><b>Tokenización: el número que no sirve si te lo roban</b><p>El token de la pasarela, el token de la red y el del teléfono: quién los crea, dónde viven, cómo se renuevan y qué le queda al ladrón.</p></a>
+    <a class="mod" data-id="3-d-secure" href="08-3-d-secure.html"><span class="n">08</span><b>3-D Secure: probar que quien paga es el dueño</b><p>Los tres dominios, el servidor 3DS, el directorio y el ACS del emisor, el flujo sin fricción y con desafío, las exenciones y quién paga el fraude.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-4" open><summary><h2><span class="pn">Parte 4</span> El dinero del comercio</h2><span class="cuenta" data-etapa-cuenta="4"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="conciliacion"><span class="n">09</span><b>Conciliación: lo que vendí, lo que me autorizaron y lo que me llegó</b><p>Cuadrar los pedidos de la tienda con los pagos de la pasarela y los depósitos del banco, con comisiones, devoluciones, contracargos y monedas en el medio.</p></div>
-    <div class="mod soon" data-id="agregadores-y-marketplaces"><span class="n">10</span><b>Agregadores y *marketplaces*: cobrar por muchos vendedores</b><p>El facilitador de pagos y el *marketplace*: afiliar subcomercios, dividir cada pago, pagar a cada vendedor y asumir su riesgo.</p></div>
-    <div class="mod soon" data-id="orquestacion-y-aprobacion"><span class="n">11</span><b>Orquestación y tasa de aprobación: no perder ventas por rechazos</b><p>Por qué se rechazan compras buenas, cómo se enruta entre varios adquirentes, qué ganan las ventas transfronterizas con adquirencia local y qué indicadores mirar.</p></div>
+    <a class="mod" data-id="conciliacion" href="09-conciliacion.html"><span class="n">09</span><b>Conciliación: lo que vendí, lo que me autorizaron y lo que me llegó</b><p>Cuadrar los pedidos de la tienda con los pagos de la pasarela y los depósitos del banco, con comisiones, devoluciones, contracargos, fechas y monedas en el medio.</p></a>
+    <a class="mod" data-id="agregadores-y-marketplaces" href="10-agregadores-y-marketplaces.html"><span class="n">10</span><b>Agregadores y <i>marketplaces</i>: cobrar por muchos vendedores</b><p>El facilitador de pagos y el marketplace: afiliar subcomercios, dividir cada pago, pagar a cada vendedor y asumir su riesgo.</p></a>
+    <a class="mod" data-id="orquestacion-y-aprobacion" href="11-orquestacion-y-aprobacion.html"><span class="n">11</span><b>Orquestación y tasa de aprobación: no perder ventas por rechazos</b><p>Por qué se rechazan compras buenas, cómo se enruta entre varios adquirentes, qué ganan las ventas transfronterizas con adquirencia local y qué indicadores mirar.</p></a>
   </div>
 </details>
 

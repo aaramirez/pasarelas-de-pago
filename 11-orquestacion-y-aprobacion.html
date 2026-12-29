@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orquestación y aprobación · Pasarelas de pago · Pasarelas de pago</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El pago en línea de punta a punta, contado para cualquier área: pasarelas, PSP y agregadores, el *checkout* y la API de pagos, los pagos recurrentes, los otros medios de pago, la tokenización, 3-D Secure, la conciliación del comercio, los *marketplaces* y la orquestación entre varios adquirentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="orquestacion-y-aprobacion">
+<header class="topbar"><a class="brand" href="index.html">Pasarelas de <b>pago</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 11</span><h1>Orquestación y tasa de aprobación: no perder ventas por rechazos</h1><p class="lede">Jueves 15 de junio de 2028. Desde Madrid, Agustín Rojas compra un juego de tazas de 96,00 en Barro y Telar Mercado. Una semana antes su banco había rechazado el mismo pago. Lo único que cambió fue el camino.</p><p class="descargas"><a href="11-orquestacion-y-aprobacion.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p><b>Jueves 15 de junio de 2028.</b> <b>Agustín Rojas</b>, el hermano de Patricia que vive en Madrid, compra un juego de tazas por <b>96,00</b> en <code>barroytelar.example</code>. El pago pasa. El <b>jueves 8</b>, una semana antes, había intentado lo mismo y su banco español contestó <code>05</code>, «no aprobar». No tenía menos saldo ni había escrito mal un número. Era una compra hecha desde España a un comercio de otro país, y al emisor le pareció arriesgada.</p><p><b>Jacinta</b> lo había visto venir en las cifras de mayo: las tarjetas extranjeras eran el <b>9 %</b> de los intentos y se aprobaban <b>71 %</b>, mientras las nacionales se aprobaban <b>94 %</b>. «No me interesa bajar la comisión medio punto», le dijo a Leandro. «Me interesa no perder a los que ya querían comprar». De eso trata este capítulo.</p></div></section>
+<section><h2>La tasa de aprobación: cuántas compras buenas se pierden y por qué</h2><div class="analogia"><b>Imagínalo así</b><p>Un portero que rechaza a la mitad de los invitados legítimos es tan malo como uno que deja entrar a todos. Los dos fallan, pero el segundo se nota en las noticias y el primero solo en la caja: nadie reclama una fiesta a la que no entró.</p></div><div class="prose"><p>La <b>tasa de aprobación</b> (<i>approval rate</i> o <i>authorization rate</i>) es la proporción de intentos de cobro que el emisor aprueba. No mide el fraude ni la satisfacción: mide cuántas veces la respuesta fue «sí».</p></div><figure class="fig fig-comparacion" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 640 270" role="img" aria-label="Mayo de 2028 en Barro y Telar: 800 intentos con tarjeta, 735 aprobados. Las nacionales aprueban 94 por ciento y las extranjeras 71 por ciento.">
+<defs><marker id="pp11-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp11-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp11-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp11-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp11-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp11-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp11-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" text-anchor="start" class="t t-b" style="font-size:13px">Intentos (contorno) y aprobados (relleno), mayo de 2028</text>
+<text x="20" y="70" text-anchor="start" class="t t-b" style="font-size:12px">Todas</text>
+<rect x="140" y="46" width="420" height="32" rx="4" class="caja"/>
+<rect x="140" y="46" width="385.9" height="32" rx="4" class="c-tra"/>
+<text x="570" y="67" text-anchor="start" class="t t-b" style="font-size:13px">91,9 %</text>
+<text x="140" y="94" text-anchor="start" class="t t-m" style="font-size:11.5px">735 de 800 aprobados</text>
+<text x="20" y="142" text-anchor="start" class="t t-b" style="font-size:12px">Nacionales</text>
+<rect x="140" y="118" width="382.2" height="32" rx="4" class="caja"/>
+<rect x="140" y="118" width="359.1" height="32" rx="4" class="c-enl"/>
+<text x="532.2" y="139" text-anchor="start" class="t t-b" style="font-size:13px">94 %</text>
+<text x="140" y="166" text-anchor="start" class="t t-m" style="font-size:11.5px">684 de 728 aprobados</text>
+<text x="20" y="214" text-anchor="start" class="t t-b" style="font-size:12px">Extranjeras</text>
+<rect x="140" y="190" width="37.8" height="32" rx="4" class="caja"/>
+<rect x="140" y="190" width="26.8" height="32" rx="4" class="c-apl"/>
+<text x="187.8" y="211" text-anchor="start" class="t t-b" style="font-size:13px">71 %</text>
+<text x="140" y="238" text-anchor="start" class="t t-m" style="font-size:11.5px">51 de 72 aprobados</text>
+</svg></div><figcaption><b>Mayo de 2028 en Barro y Telar.</b> 800 intentos con tarjeta, 735 aprobados. El contorno de cada barra es el total de intentos y el relleno, los aprobados. Las extranjeras son pocas, pero pierden mucho más.</figcaption></figure><div class="prose"><p>Un rechazo puede ser <b>bueno</b> (la tarjeta era robada) o <b>malo</b> (el cliente era legítimo): los rechazos malos se llaman <b>falsos positivos</b> (<i>false declines</i>) y solo se ven comparando lo que pasó después: ¿el cliente volvió a intentarlo? ¿Pagó con otro medio? Para medir bien hay que contar también cuántas veces se reintentó la misma compra: tres intentos fallidos de una persona no son tres ventas perdidas.</p></div></section>
+<section><h2>Los códigos de rechazo agrupados: del emisor, de fraude, técnicos y de datos</h2><div class="prose"><p>Cuando un cobro falla, la respuesta trae un <b>código</b> (<i>response code</i>). La pasarela lo traduce a un motivo legible. Los códigos que usa este curso son los del <a href="https://aaramirez.github.io/procesadores-de-tarjetas/07-la-autorizacion-paso-a-paso.html" target="_blank" rel="noopener">Procesadores de tarjetas</a>, los que viajan en <b>ISO 8583</b> (la norma de la <i>International Organization for Standardization</i>, Organización Internacional de Normalización, para los mensajes de tarjetas). Conviene agruparlos por quién dijo que no.</p></div><figure class="fig fig-esquema" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 640 330" role="img" aria-label="Los códigos de rechazo se agrupan en cinco familias: del emisor, de fraude, de datos de la tarjeta, técnicos y de autenticación.">
+<defs><marker id="pp11-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp11-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp11-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp11-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp11-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp11-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp11-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="220" y="8" width="200" height="40" rx="8" class="caja"/>
+<text x="320.0" y="32.7" text-anchor="middle" class="t t-b" style="font-size:13px">Cobro rechazado</text>
+<path d="M320 50 L320 66 L66 66 L66 86" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp11-2-g)"/>
+<rect x="6" y="88" width="120" height="36" rx="8" class="c-apl"/>
+<text x="66.0" y="110.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Del emisor</text>
+<rect x="8" y="134" width="116" height="30" rx="8" class="caja"/>
+<text x="66.0" y="134.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">51 fondos</text>
+<rect x="8" y="170" width="116" height="30" rx="8" class="caja"/>
+<text x="66.0" y="170.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">61 límite</text>
+<rect x="8" y="206" width="116" height="30" rx="8" class="caja"/>
+<text x="66.0" y="206.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">65 frecuencia</text>
+<rect x="8" y="242" width="116" height="30" rx="8" class="caja"/>
+<text x="66.0" y="242.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">05 no aprobar</text>
+<rect x="8" y="278" width="116" height="30" rx="8" class="caja"/>
+<text x="66.0" y="278.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">57 control</text>
+<path d="M320 50 L320 66 L193 66 L193 86" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp11-2-g)"/>
+<rect x="133" y="88" width="120" height="36" rx="8" class="c-fis"/>
+<text x="193.0" y="110.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">De fraude</text>
+<rect x="135" y="134" width="116" height="30" rx="8" class="caja"/>
+<text x="193.0" y="134.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">41 perdida</text>
+<rect x="135" y="170" width="116" height="30" rx="8" class="caja"/>
+<text x="193.0" y="170.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">43 robada</text>
+<rect x="135" y="206" width="116" height="30" rx="8" class="caja"/>
+<text x="193.0" y="206.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">59 sospecha</text>
+<rect x="135" y="242" width="116" height="30" rx="8" class="caja"/>
+<text x="193.0" y="242.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">filtro antifraude</text>
+<path d="M320 50 L320 66 L320 66 L320 86" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp11-2-g)"/>
+<rect x="260" y="88" width="120" height="36" rx="8" class="c-enl"/>
+<text x="320.0" y="110.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">De datos</text>
+<rect x="262" y="134" width="116" height="30" rx="8" class="caja"/>
+<text x="320.0" y="134.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">14 inexistente</text>
+<rect x="262" y="170" width="116" height="30" rx="8" class="caja"/>
+<text x="320.0" y="170.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">54 vencida</text>
+<rect x="262" y="206" width="116" height="30" rx="8" class="caja"/>
+<text x="320.0" y="206.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">CVC erróneo</text>
+<path d="M320 50 L320 66 L447 66 L447 86" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp11-2-g)"/>
+<rect x="387" y="88" width="120" height="36" rx="8" class="c-tra"/>
+<text x="447.0" y="110.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Técnicos</text>
+<rect x="389" y="134" width="116" height="30" rx="8" class="caja"/>
+<text x="447.0" y="134.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">91 no disponible</text>
+<rect x="389" y="170" width="116" height="30" rx="8" class="caja"/>
+<text x="447.0" y="170.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">96 falla</text>
+<rect x="389" y="206" width="116" height="30" rx="8" class="caja"/>
+<text x="447.0" y="206.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">sin respuesta</text>
+<path d="M320 50 L320 66 L574 66 L574 86" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp11-2-g)"/>
+<rect x="514" y="88" width="120" height="36" rx="8" class="c-red"/>
+<text x="574.0" y="110.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Autenticación</text>
+<rect x="516" y="134" width="116" height="30" rx="8" class="caja"/>
+<text x="574.0" y="134.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">3DS no superada</text>
+<rect x="516" y="170" width="116" height="30" rx="8" class="caja"/>
+<text x="574.0" y="170.0" dy="19.1" text-anchor="middle" class="t" style="font-size:11.5px">3DS rechazada</text>
+<text x="320" y="322" text-anchor="middle" class="t t-m" style="font-size:12px">El código dice quién dijo que no: eso decide qué se puede hacer</text>
+</svg></div><figcaption><b>Cinco familias.</b> Del emisor (fondos, límites, una decisión sin explicación), de fraude (tarjeta perdida <code>41</code> o robada <code>43</code>, sospecha <code>59</code> o el filtro antifraude de la pasarela), de datos (la tarjeta que se escribió, su <b>CVC</b>, <i>Card Verification Code</i> o código de verificación, o que ya venció), técnicos (alguien no contestó) y de autenticación (3-D Secure no terminó bien).</figcaption></figure><div class="prose"><p>Tres advertencias antes de actuar:</p><ul><li>El código <code>05</code> («no aprobar») es de los más frecuentes y el que menos dice: el emisor no explica su razón.</li><li>Las redes prohíben o limitan el reintento de ciertos códigos (una tarjeta perdida o robada, por ejemplo) y cobran a quien insiste. Las reglas de reintento se ven en <a href="05-pagos-recurrentes.html">el capítulo 5</a>.</li><li>El mismo código puede venir de causas distintas: un <code>05</code> en una tarjeta nacional y en una extranjera pueden pedir remedios distintos.</li></ul></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Lee los rechazos</h3></div><p class="hint">Mira los 65 rechazos de mayo agrupados por código. Para cada grupo decide qué harías y comprueba cuántas ventas recuperarías.</p><style>
+[id="11-lab-2"] .pp11b-g{display:grid;gap:8px}
+[id="11-lab-2"] .pp11b-r{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.9rem}
+[id="11-lab-2"] .pp11b-r.ok{border-color:var(--good)}
+[id="11-lab-2"] .pp11b-r.mal{border-color:var(--warm)}
+[id="11-lab-2"] select{max-width:100%;width:100%}
+</style>
+<p class="hint">Mayo de 2028 en Barro y Telar: <b>65 rechazos</b> de 800 intentos con tarjeta (datos simulados). Para cada grupo elige qué harías. Luego comprueba.</p>
+<div class="pp11b-g" id="pp11b-g"></div>
+<div class="btns"><button type="button" class="primary" id="pp11b-go">Comprobar</button><button type="button" id="pp11b-re">Borrar</button></div>
+<div class="readout texto" id="pp11b-o" aria-live="polite"></div></div><div class="prose"><p>En general, se recupera cuando se ataca <b>la causa</b>: un dato malo se corrige, una tarjeta que cambió se actualiza, una falla se reintenta por otro lado. Se pierde cuando se repite la misma petición esperando otra respuesta.</p></div></section>
+<section><h2>Varios adquirentes: enrutamiento por costo, por país y por tasa de aprobación</h2><div class="prose"><p>Hasta aquí había un solo camino: la pasarela mandaba cada cobro a Adquirencia Ejemplo. Un <b>orquestador</b> (<i>payment orchestrator</i>) o un enrutador dentro de la pasarela elige, para cada cobro, a qué adquirente mandarlo. Barro y Telar no escribe las reglas: Pasarela Ejemplo las aplica por sus comercios (como ejemplo del mercado, hay orquestadores como Spreedly o Primer).</p></div><figure class="fig fig-arquitectura" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 640 340" role="img" aria-label="El enrutador recibe el cobro, aplica reglas por país de la tarjeta, monto y disponibilidad y lo manda a uno de tres adquirentes.">
+<defs><marker id="pp11-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp11-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp11-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp11-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp11-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp11-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp11-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="140" width="120" height="52" rx="8" class="c-fis"/>
+<text x="70.0" y="162.3" text-anchor="middle" class="t t-b" style="font-size:12px">Cobro</text>
+<text x="70.0" y="178.3" text-anchor="middle" class="t" style="font-size:12px">de la tienda</text>
+<rect x="170" y="110" width="180" height="112" rx="8" class="c-apl"/>
+<text x="260.0" y="146.3" text-anchor="middle" class="t t-b" style="font-size:12px">Enrutador</text>
+<text x="260.0" y="162.3" text-anchor="middle" class="t" style="font-size:12px">¿país de la tarjeta?</text>
+<text x="260.0" y="178.3" text-anchor="middle" class="t" style="font-size:12px">¿monto?</text>
+<text x="260.0" y="194.3" text-anchor="middle" class="t" style="font-size:12px">¿está disponible?</text>
+<path d="M132 166 L168 166" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp11-3-apl)"/>
+<rect x="420" y="30" width="200" height="56" rx="8" class="c-enl"/>
+<text x="520.0" y="54.3" text-anchor="middle" class="t t-b" style="font-size:12px">Adquirencia Ejemplo</text>
+<text x="520.0" y="70.3" text-anchor="middle" class="t" style="font-size:12px">local · principal</text>
+<path d="M352 166 C390 166 380 58 418 58" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp11-3-enl)"/>
+<rect x="420" y="140" width="200" height="56" rx="8" class="c-tra"/>
+<text x="520.0" y="164.3" text-anchor="middle" class="t t-b" style="font-size:12px">Adquirencia Cordillera</text>
+<text x="520.0" y="180.3" text-anchor="middle" class="t" style="font-size:12px">local · respaldo</text>
+<path d="M352 166 C390 166 380 168 418 168" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp11-3-tra)"/>
+<rect x="420" y="250" width="200" height="56" rx="8" class="c-red"/>
+<text x="520.0" y="274.3" text-anchor="middle" class="t t-b" style="font-size:12px">Adquirencia Atlántica</text>
+<text x="520.0" y="290.3" text-anchor="middle" class="t" style="font-size:12px">España</text>
+<path d="M352 166 C390 166 380 278 418 278" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp11-3-red)"/>
+<text x="260" y="262" text-anchor="middle" class="t t-m" style="font-size:12px">las reglas las cambia</text>
+<text x="260" y="280" text-anchor="middle" class="t t-m" style="font-size:12px">la pasarela, no la tienda</text>
+</svg></div><figcaption><b>El enrutador.</b> Tres adquirentes: <b>Adquirencia Ejemplo</b> (local, el de siempre), <b>Adquirencia Cordillera</b> (local, de respaldo) y <b>Adquirencia Atlántica</b> (en España, socia de Pasarela Ejemplo). Cada cobro entra con sus datos y sale por un solo camino.</figcaption></figure><div class="prose"><p>Las reglas suelen mirar tres cosas:</p><ul><li><b>País de la tarjeta.</b> El <b>BIN</b> (<i>Bank Identification Number</i>, los primeros dígitos que identifican al emisor) dice dónde se emitió.</li><li><b>Monto.</b> En compras grandes pesa el porcentaje; en las chicas, el cargo fijo.</li><li><b>Aprobación y disponibilidad recientes.</b> Si un adquirente viene rechazando más de lo normal, se le manda menos tráfico.</li></ul></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Enrutador</h3></div><p class="hint">Reparte mil compras entre tres adquirentes, mira la tasa de aprobación y el costo total; luego apaga uno y observa qué pasa con y sin conmutación por falla.</p><style>
+[id="11-lab-1"] table{width:100%;border-collapse:collapse;font-size:.82rem}
+[id="11-lab-1"] td,[id="11-lab-1"] th{border-bottom:1px solid var(--line);padding:4px 3px;text-align:right}
+[id="11-lab-1"] td:first-child,[id="11-lab-1"] th:first-child{text-align:left}
+[id="11-lab-1"] select{max-width:100%;width:100%;font-size:.82rem}
+[id="11-lab-1"] .pp11a-off{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem}
+[id="11-lab-1"] .pp11a-bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+[id="11-lab-1"] .pp11a-bar i{display:block;height:100%;background:var(--good)}
+</style>
+<p class="hint">Mil compras simuladas: 910 con tarjeta nacional (700 de menos de 100 y 210 de 100 o más), 50 emitidas en España y 40 de otros países. Elige a qué adquirente va cada grupo, apaga uno y compara. Las tasas y costos son inventados; el costo es el de la pasarela, no la tarifa de la tienda.</p>
+<div class="tbl"><table aria-label="Reglas de enrutamiento por grupo"><thead><tr><th>Grupo</th><th>Va a</th></tr></thead><tbody id="pp11a-r"></tbody></table></div>
+<div class="pp11a-off" role="group" aria-label="Apagar adquirentes"><label><input type="checkbox" id="pp11a-x0"> Apagar Ejemplo</label><label><input type="checkbox" id="pp11a-x1"> Apagar Cordillera</label><label><input type="checkbox" id="pp11a-x2"> Apagar Atlántica</label><label><input type="checkbox" id="pp11a-f" checked> Conmutación por falla</label></div>
+<div class="btns"><button type="button" id="pp11a-base">Todo a Adquirencia Ejemplo</button></div>
+<div class="readout texto" id="pp11a-o" aria-live="polite"></div>
+<div class="pp11a-bar" aria-hidden="true"><i id="pp11a-b"></i></div></div><div class="prose"><p>El <b>enrutamiento por costo</b> elige el más barato; el <b>enrutamiento por aprobación</b>, el que más dice que sí. No siempre coinciden: si un adquirente cuesta 0,3 puntos menos pero aprueba 2 puntos menos, hay que comparar cuánto se ahorra con cuánta venta se pierde.</p></div></section>
+<section><h2>Conmutación por falla: si un adquirente se cae, el siguiente</h2><div class="prose"><p>La <b>conmutación por falla</b> (<i>failover</i>) manda el cobro a otro adquirente cuando el primero no responde. Parece simple y tiene una trampa: <b>«no respondió» no es «no aprobó»</b>. Puede que la autorización sí haya ocurrido y solo se haya perdido la respuesta.</p></div><figure class="fig fig-flujo" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 640 378" role="img" aria-label="Conmutación por falla: el primer adquirente no responde a tiempo, la pasarela manda la reversa, repite el cobro por el segundo con otra clave de intento y solo un cobro queda vivo.">
+<defs><marker id="pp11-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp11-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp11-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp11-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp11-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp11-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp11-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="4.0" y="6" width="152.0" height="46" rx="8" class="c-fis"/>
+<text x="80.0" y="33.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Tienda</text>
+<line x1="80.0" y1="52" x2="80.0" y2="372" class="vida"/>
+<rect x="164.0" y="6" width="152.0" height="46" rx="8" class="c-apl"/>
+<text x="240.0" y="25.4" text-anchor="middle" class="t t-b" style="font-size:11.5px">Pasarela</text>
+<text x="240.0" y="40.9" text-anchor="middle" class="t" style="font-size:11.5px">Ejemplo</text>
+<line x1="240.0" y1="52" x2="240.0" y2="372" class="vida"/>
+<rect x="324.0" y="6" width="152.0" height="46" rx="8" class="c-enl"/>
+<text x="400.0" y="25.4" text-anchor="middle" class="t t-b" style="font-size:11.5px">Adquirente A</text>
+<text x="400.0" y="40.9" text-anchor="middle" class="t" style="font-size:11.5px">(principal)</text>
+<line x1="400.0" y1="52" x2="400.0" y2="372" class="vida"/>
+<rect x="484.0" y="6" width="152.0" height="46" rx="8" class="c-tra"/>
+<text x="560.0" y="25.4" text-anchor="middle" class="t t-b" style="font-size:11.5px">Adquirente B</text>
+<text x="560.0" y="40.9" text-anchor="middle" class="t" style="font-size:11.5px">(respaldo)</text>
+<line x1="560.0" y1="52" x2="560.0" y2="372" class="vida"/>
+<text x="160.0" y="85" text-anchor="middle" class="t" style="font-size:11.5px">① cobrar (clave k)</text>
+<path d="M84.0 92 L236.0 92" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp11-4-fis)"/>
+<text x="320.0" y="127" text-anchor="middle" class="t" style="font-size:11.5px">② autorizar</text>
+<path d="M244.0 134 L396.0 134" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp11-4-enl)"/>
+<rect x="300.6" y="159" width="198.7" height="24" rx="8" class="caja"/>
+<text x="400.0" y="176" text-anchor="middle" class="t" style="font-size:11.5px">③ no llega respuesta a tiempo</text>
+<text x="320.0" y="211" text-anchor="middle" class="t" style="font-size:11.5px">④ reversa de ②</text>
+<path d="M244.0 218 L396.0 218" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp11-4-warm)"/>
+<text x="400.0" y="253" text-anchor="middle" class="t" style="font-size:11.5px">⑤ autorizar (mismo pedido)</text>
+<path d="M244.0 260 L556.0 260" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp11-4-tra)"/>
+<text x="400.0" y="295" text-anchor="middle" class="t" style="font-size:11.5px">⑥ 00 aprobada</text>
+<path d="M556.0 302 L244.0 302" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp11-4-g)"/>
+<text x="160.0" y="337" text-anchor="middle" class="t" style="font-size:11.5px">⑦ un solo cobro</text>
+<path d="M236.0 344 L84.0 344" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp11-4-apl)"/>
+</svg></div><figcaption><b>Cambiar de adquirente sin cobrar dos veces.</b> ① La tienda pide cobrar; ② la pasarela autoriza por A; ③ no llega respuesta; ④ manda la <b>reversa</b> a A para anular lo que pudo haber pasado; ⑤ y ⑥ repite por B; ⑦ la tienda ve un solo cobro.</figcaption></figure><div class="prose"><p>Las reglas que evitan problemas:</p><ol class="steps"><li><span>Se conmuta solo ante <b>fallas técnicas</b> (sin respuesta, <code>91</code>, <code>96</code>), nunca ante una decisión del emisor como <code>51</code> o <code>05</code>: insistir por otro camino ante una decisión del emisor cuenta como reintento, y las redes lo limitan y lo cobran; no es conmutación por falla.</span></li><li><span>Siempre una <b>reversa</b> (<i>reversal</i>) del intento que quedó en duda, y un reintento de la reversa hasta que se confirme. Los tiempos y reversos de un <i>switch</i> se ven en <a href="https://aaramirez.github.io/switch-transaccional/03-tiempos-y-reversos.html" target="_blank" rel="noopener">Switch transaccional, cap. 3</a>.</span></li><li><span>La tienda sigue con su <b>clave de idempotencia</b>: repetir la petición no crea dos cobros (<a href="04-la-api-de-pagos.html">capítulo 4</a>).</span></li><li><span>El adquirente de respaldo debe estar <b>probado con tráfico</b> antes de necesitarlo.</span></li></ol></div></section>
+<section><h2>Ventas al exterior: adquirencia local frente a transfronteriza</h2><div class="prose"><p>Una venta es <b>transfronteriza</b> (<i>cross-border</i>) cuando el adquirente y el emisor están en países distintos. El emisor la mira con más sospecha, suele haber cargos extra y a veces pide más autenticación. La <b>adquirencia local</b> (<i>local acquiring</i>) procesa la tarjeta con un adquirente del país del emisor, y para él es una compra de casa.</p></div><figure class="fig fig-comparacion" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 640 320" role="img" aria-label="Transfronteriza frente a local: con adquirente fuera de España el emisor español ve un comercio extranjero; con un adquirente en España la compra es local.">
+<defs><marker id="pp11-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp11-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp11-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp11-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp11-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp11-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp11-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="24" text-anchor="start" class="t t-b" style="font-size:13px">Transfronteriza (antes)</text>
+<rect x="20" y="42" width="150" height="52" rx="8" class="c-fis"/>
+<text x="95.0" y="64.3" text-anchor="middle" class="t t-b" style="font-size:12px">Tarjeta de</text>
+<text x="95.0" y="80.3" text-anchor="middle" class="t" style="font-size:12px">España</text>
+<rect x="230" y="42" width="200" height="52" rx="8" class="c-apl"/>
+<text x="330.0" y="72.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Adquirencia Ejemplo (país ZZ)</text>
+<rect x="490" y="42" width="130" height="52" rx="8" class="c-red"/>
+<text x="555.0" y="72.3" text-anchor="middle" class="t t-b" style="font-size:12px">Banco español</text>
+<path d="M172 68 L228 68" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp11-5-fis)"/>
+<path d="M432 68 L488 68" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp11-5-red)"/>
+<text x="320" y="118" text-anchor="middle" class="t t-m" style="font-size:12px">riesgo alto: más rechazos 05</text>
+<text x="20" y="174" text-anchor="start" class="t t-b" style="font-size:13px">Local (desde el 12-6-2028)</text>
+<rect x="20" y="192" width="150" height="52" rx="8" class="c-fis"/>
+<text x="95.0" y="214.3" text-anchor="middle" class="t t-b" style="font-size:12px">Tarjeta de</text>
+<text x="95.0" y="230.3" text-anchor="middle" class="t" style="font-size:12px">España</text>
+<rect x="230" y="192" width="200" height="52" rx="8" class="c-enl"/>
+<text x="330.0" y="222.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Adquirencia Atlántica (España)</text>
+<rect x="490" y="192" width="130" height="52" rx="8" class="c-red"/>
+<text x="555.0" y="222.3" text-anchor="middle" class="t t-b" style="font-size:12px">Banco español</text>
+<path d="M172 218 L228 218" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp11-5-fis)"/>
+<path d="M432 218 L488 218" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp11-5-red)"/>
+<text x="320" y="268" text-anchor="middle" class="t t-m" style="font-size:12px">riesgo menor: 88 % aprobado</text>
+</svg></div><figcaption><b>El mismo pago, dos caminos.</b> Arriba, una tarjeta española procesada desde el país ZZ. Abajo, procesada en España. El cliente, el precio y la tienda son los mismos.</figcaption></figure><div class="prose"><p>Desde el <b>lunes 12 de junio de 2028</b>, Pasarela Ejemplo manda las tarjetas emitidas en España a <b>Adquirencia Atlántica</b>. En las semanas siguientes su aprobación subió a <b>88 %</b>. En mayo se habían aprobado 28 de 40 intentos españoles (70 %); con 88 % serían unos 35, siete ventas más al mes, sin traer un cliente nuevo.</p><p>Una advertencia: las reglas de las redes exigen que el vendedor tenga presencia en el país o la región del adquirente, así que no se «apunta» a un adquirente extranjero sin más. Las pasarelas lo resuelven con una entidad propia o con un socio que figura como <b>vendedor registrado</b> (<i>merchant of record</i>, la empresa que consta legalmente como la que vende). Aquí <b>Adquirencia Atlántica</b> es solo el adquirente, y el vendedor registrado de las ventas con tarjetas españolas es una filial de Pasarela Ejemplo registrada en España: su nombre figura en el estado de cuenta de Agustín, responde por los contracargos e impuestos de esas ventas y le paga a Barro y Telar. Es una simplificación del caso. Además, al quedar el emisor y el adquirente en el Espacio Económico Europeo, se aplica la autenticación reforzada de la <b>PSD2</b> (<i>Second Payment Services Directive</i>, segunda directiva de servicios de pago de la Unión Europea; <a href="08-3-d-secure.html">capítulo 8</a>): Agustín aprobó en la app de su banco.</p><p>El <b>jueves 15</b> el pago de Agustín pasó: 96,00 dólares, que su banco convierte a euros (a 1,1000 dólares por euro, unos 87,27, más lo que cobre su banco).</p></div></section>
+<section><h2>El tablero del comercio: aprobación, costo por venta, contracargos y tiempo de respuesta</h2><div class="prose"><p>Lo que no se mide no se mejora. Un tablero mínimo tiene cuatro indicadores, siempre <b>por separado</b> por país, medio de pago y adquirente. Las cifras de mayo son simuladas:</p><div class="tbl"><table><thead><tr><th>Indicador</th><th>Cómo se calcula</th><th>Mayo 2028</th></tr></thead><tbody><tr><td><b>Aprobación</b> (<i>approval rate</i>)</td><td>Aprobados / intentos</td><td>91,9 %</td></tr><tr><td><b>Costo por venta</b> (<i>cost per sale</i>)</td><td>Comisiones / monto aprobado</td><td>3,7 %</td></tr><tr><td><b>Contracargos</b> (<i>chargeback ratio</i>)</td><td>Contracargos / ventas</td><td>0,4 %</td></tr><tr><td><b>Tiempo de respuesta</b> (<i>latency</i>), percentil 95</td><td>95 de cada 100 cobros responden antes de</td><td>2,1 s</td></tr></tbody></table></div><p>Un promedio esconde problemas: 91,9 % global puede ocultar un 71 % en un grupo pequeño. Las redes tienen programas que vigilan la proporción de contracargos y de fraude de cada comercio: conviene mirarlos antes de que lo hagan ellas. El análisis de fraude en tiempo real es de <a href="https://aaramirez.github.io/antifraude/temario.html" target="_blank" rel="noopener">Motores antifraude</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un enrutador con conmutación por falla</h3></div><p>En la carpeta <code>pasarelas-de-pago</code> del <a href="01-el-mapa-del-pago-en-linea.html">cap. 1</a>, activa el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>pp11_enrutador.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Enrutador con conmutación por falla (adquirentes simulados).</span>
+<span class="ln">from collections import Counter</span>
+<span class="ln">import random</span>
+<span class="ln"></span>
+<span class="ln">APRUEBA = {"Ejemplo": 0.94, "Cordillera": 0.92, "Atlantica": 0.88}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def autorizar(adquirente, caido):</span>
+<span class="ln">    if adquirente == caido:</span>
+<span class="ln">        return None                      # sin respuesta</span>
+<span class="ln">    return "00" if azar.random() &lt; APRUEBA[adquirente] else "05"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def cobrar(pais, caido=None, respaldo=True):</span>
+<span class="ln">    principal = "Atlantica" if pais == "ES" else "Ejemplo"</span>
+<span class="ln">    codigo = autorizar(principal, caido)</span>
+<span class="ln">    if codigo is None:</span>
+<span class="ln">        reversas.append(principal)       # anular lo que pudo haber pasado</span>
+<span class="ln">        if not respaldo:</span>
+<span class="ln">            return "sin respuesta"</span>
+<span class="ln">        codigo = autorizar("Cordillera", caido)</span>
+<span class="ln">    return codigo                        # un 05 NO se reintenta</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def simular(caido, respaldo):</span>
+<span class="ln">    global azar, reversas</span>
+<span class="ln">    azar, reversas = random.Random(2028), []</span>
+<span class="ln">    resultados = Counter(cobrar("ES" if i % 20 == 0 else "ZZ", caido, respaldo) for i in range(2000))</span>
+<span class="ln">    print(f"caido={caido!s:9} respaldo={respaldo!s:5} aprobadas={resultados['00']:4}  "</span>
+<span class="ln">          f"sin respuesta={resultados['sin respuesta']:4}  reversas={len(reversas)}")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">simular(None, True)</span>
+<span class="ln">simular("Ejemplo", True)</span>
+<span class="ln">simular("Ejemplo", False)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 35 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python pp11_enrutador.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Agrega un cuarto escenario con la Atlántica caída.</span></li><li><span>Cambia el código para que un <code>05</code> también se reintente por Cordillera y mira cuánto «sube» la aprobación.</span></li><li><span>Explica por qué el paso 2 no se hace en la vida real.</span></li></ol><p><b>Qué observar:</b> con el adquirente principal caído y sin respaldo se pierde casi toda la venta; con respaldo baja poco. Cada intento sin respuesta deja una reversa anotada. Reintentar un <code>05</code> mejora el número, pero las redes lo restringen y cobran por hacerlo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Lee un catálogo de códigos de rechazo</h3></div><p>Abre como ejemplos del mercado la lista de <a href="https://docs.stripe.com/declines/codes" target="_blank" rel="noopener">códigos de rechazo de Stripe</a> y la de <a href="https://docs.adyen.com/development-resources/refusal-reasons" target="_blank" rel="noopener">motivos de rechazo de Adyen</a>. No necesitas cuenta.</p><ol class="steps"><li><span>Busca cómo llaman a «fondos insuficientes» y a «tarjeta vencida».</span></li><li><span>Elige tres motivos genéricos (parecidos al <code>05</code>) y mira qué recomienda cada documentación al comercio.</span></li><li><span>Anota cuáles dicen explícitamente que no se reintente.</span></li></ol><p><b>Qué observar:</b> dos pasarelas describen los mismos códigos de red con palabras distintas; un tablero necesita traducirlos a una sola lista propia antes de compararlos.</p></div><div class="caso"><b>Un caso real</b><p>Una tienda de la región vendía a clientes de varios países y creía que sus rechazos eran «fraude». Al separar por país del emisor descubrió que casi todo se concentraba en uno solo, donde los bancos desconfiaban de comercios extranjeros. Sumó un adquirente local y recuperó una parte importante de esas ventas sin cambiar ni el precio ni la página.</p></div><div class="ml"><b>En la práctica</b><p>Si atiendes comercios, pide el rechazo <b>con código y país</b>, no «me rechazan mucho». Si eres de producto, separa en el tablero los rechazos del emisor de las fallas técnicas. Si eres de finanzas, compara el costo de un adquirente con la venta que recupera, no solo su comisión.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Cada compra rechazada sin motivo es una venta perdida: medir la aprobación y enrutar bien gana más que bajar la comisión.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre un rechazo y un falso positivo?</summary><p>Un falso positivo es el rechazo de un cliente legítimo; el rechazo, en general, también incluye los que sí eran fraude.</p></details><details><summary>¿Ante qué respuestas se puede conmutar a otro adquirente?</summary><p>Ante fallas técnicas como sin respuesta, 91 o 96; no ante una decisión del emisor.</p></details><details><summary>¿Por qué hace falta una reversa al conmutar por falla?</summary><p>Porque la primera autorización pudo ocurrir y perderse la respuesta: sin reversa el cliente podría tener dos reservas.</p></details><details><summary>¿Qué gana el comercio con adquirencia local?</summary><p>El emisor ve una compra de su país y aprueba más.</p></details><details><summary>¿Cuánto subió la aprobación de las tarjetas españolas?</summary><p>De alrededor de 70 % a 88 % en las semanas siguientes al 12 de junio de 2028.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué diferencia hay entre el percentil 95 (p95) y el 99 (p99) y cuándo importa?<small>Pista: busca «latency percentiles p95».</small></li><li>¿Qué es el <b>intercambio</b> transfronterizo y en qué se diferencia del nacional?<small>Pista: busca «interregional interchange fee».</small></li><li>¿Qué programas de las redes vigilan la proporción de contracargos de un comercio?<small>Pista: busca «card network chargeback monitoring program».</small></li><li>¿Qué es un <b>cortacircuitos</b> (<i>circuit breaker</i>) en una arquitectura de servicios?<small>Pista: busca «circuit breaker pattern».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.stripe.com/declines" target="_blank" rel="noopener">Stripe: rechazos de pagos (en inglés) <small>documentación</small></a><a class="vid" href="https://docs.adyen.com/development-resources/refusal-reasons" target="_blank" rel="noopener">Adyen: motivos de rechazo (en inglés) <small>documentación</small></a><a class="vid" href="https://eur-lex.europa.eu/eli/dir/2015/2366/oj" target="_blank" rel="noopener">Directiva (UE) 2015/2366 (PSD2) <small>norma</small></a><a class="vid" href="https://eur-lex.europa.eu/eli/reg_del/2018/389/oj" target="_blank" rel="noopener">Reglamento Delegado (UE) 2018/389, autenticación reforzada <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const OP=['— ¿qué harías? —','Reintentar ya por otro adquirente','Pedir que corrija los datos','Actualizar la tarjeta (actualizador o token de red)','Ofrecer otro medio de pago o reintentar más tarde','Enviar por adquirencia local','Pedir que vuelva a autenticar','No hacer nada y dar la venta por perdida','Ofrecer otro medio de pago, sin reintentar'];
+  // [etiqueta, casos, acción, recuperables, por qué]
+  const G=[['51 · fondos insuficientes',20,4,4,'El emisor dijo que no hay saldo: repetir al instante no cambia nada. Otro medio u otro día puede servir.'],
+    ['54 · tarjeta vencida',5,3,4,'La tarjeta cambió: un actualizador o un token de red trae el dato nuevo.'],
+    ['14 · tarjeta inexistente',3,2,2,'Casi siempre es un número mal escrito.'],
+    ['05 · no aprobar (tarjeta nacional)',8,4,2,'El emisor no explica. Insistir empeora la reputación; ofrecer otra forma de pagar recupera algunas.'],
+    ['05 · no aprobar (tarjeta extranjera)',11,5,6,'El comercio es extranjero para ese emisor: procesarla en su país baja el riesgo.'],
+    ['57 · transacción no permitida al titular',5,8,1,'El banco tiene un control sobre esa tarjeta: no se fuerza. En Visa el 57 está entre los rechazos que no se reintentan; solo queda ofrecer otro medio.'],
+    ['61 y 65 · límite de monto o frecuencia',3,4,1,'El límite se libera con el tiempo, o se usa otro medio.'],
+    ['91 y 96 · emisor no disponible o falla',4,1,3,'No es una decisión sobre el cliente: otro camino puede funcionar.'],
+    ['3-D Secure no superada',6,6,2,'El cliente puede no haber visto el aviso: se le invita a intentarlo de nuevo.']];
+  $('#pp11b-g').innerHTML=G.map((g,i)=>'<div class="pp11b-r" id="pp11b-r'+i+'"><label for="pp11b-s'+i+'"><b>'+g[0]+'</b> · '+g[1]+'</label><select id="pp11b-s'+i+'">'+OP.map((o,j)=>'<option value="'+j+'">'+o+'</option>').join('')+'</select><span id="pp11b-f'+i+'" aria-live="polite" style="grid-column:1/-1"></span></div>').join('');
+  function limpiar(){G.forEach((_,i)=>{$('#pp11b-r'+i).classList.remove('ok','mal');$('#pp11b-f'+i).textContent='';});$('#pp11b-o').innerHTML='<span>Sin comprobar.</span>';}
+  $('#pp11b-go').addEventListener('click',()=>{let rec=0,bien=0,n=0;
+    G.forEach((g,i)=>{const v=+$('#pp11b-s'+i).value,r=$('#pp11b-r'+i),f=$('#pp11b-f'+i);r.classList.remove('ok','mal');f.textContent='';
+      if(!v)return;n++;
+      if(v===g[2]){r.classList.add('ok');bien++;rec+=g[3];f.textContent=g[4]+' Recuperables: '+g[3]+' de '+g[1]+'.';}
+      else{r.classList.add('mal');f.textContent=(v===4&&g[2]===8)?'Ofrecer otro medio sí, pero en Visa el 57 está entre los rechazos que no se reintentan.':v===7?'Si no se intenta nada, esas ventas se pierden seguro.':'No ataca la causa de este código.';}});
+    $('#pp11b-o').innerHTML='<span class="big">'+rec+' de 65 rechazos recuperables con tus decisiones</span><span>'+bien+' de '+G.length+' grupos bien resueltos'+(n<G.length?' ('+(G.length-n)+' sin responder)':'')+'.</span>';});
+  $('#pp11b-re').addEventListener('click',()=>{G.forEach((_,i)=>$('#pp11b-s'+i).value='0');limpiar();});
+  G.forEach((_,i)=>$('#pp11b-s'+i).addEventListener('change',limpiar));
+  limpiar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const A=['Ejemplo','Cordillera','Atlántica'];
+  // [compras, monto medio en centavos, aprobación %, costo [pct en centésimas de %, fijo en centavos]]
+  const S=[['Nacional, menos de 100',700,4500,[94,92,82],[[190,10],[160,15],[300,10]]],
+    ['Nacional, 100 o más',210,18000,[94,92,82],[[190,10],[160,15],[300,10]]],
+    ['España',50,9600,[70,66,88],[[310,10],[290,15],[140,10]]],
+    ['Otros países',40,7000,[72,69,74],[[310,10],[290,15],[270,10]]]];
+  const RESPALDO=[1,0,0];
+  const M=c=>{const e=String(Math.floor(c/100)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');return e+','+String(c%100).padStart(2,'0');};
+  const pc=x=>x.toFixed(1).replace('.',',')+' %';
+  $('#pp11a-r').innerHTML=S.map((s,i)=>'<tr><td>'+s[0]+' ('+s[1]+')</td><td><select id="pp11a-s'+i+'" aria-label="Adquirente para '+s[0]+'">'+A.map((a,j)=>'<option value="'+j+'">'+a+'</option>').join('')+'</select></td></tr>').join('');
+  function ver(){
+    const off=[0,1,2].map(j=>$('#pp11a-x'+j).checked),fo=$('#pp11a-f').checked;
+    let ap=0,costo=0,vol=0,tot=0,notas=[];
+    S.forEach((s,i)=>{let j=+$('#pp11a-s'+i).value;tot+=s[1];
+      if(off[j]){const r=RESPALDO[j];if(fo&&!off[r]){notas.push(s[0]+': pasa a '+A[r]);j=r;}else{notas.push(s[0]+': se pierden las '+s[1]+' compras');return;}}
+      const n=s[1]*s[3][j]/100;ap+=n;vol+=n*s[2];costo+=n*(s[2]*s[4][j][0]/10000+s[4][j][1]);});
+    const t=Math.round(ap);
+    $('#pp11a-b').style.width=(ap/tot*100)+'%';
+    $('#pp11a-o').innerHTML='<span class="big">Aprobadas '+t+' de '+tot+' ('+pc(ap/tot*100)+')</span><span>Venta aprobada: '+M(Math.round(vol))+' · costo de procesar: '+M(Math.round(costo))+(vol?' ('+pc(costo/vol*100)+' de lo aprobado)':'')+'</span>'+(notas.length?'<span class="warn">'+notas.join('. ')+'.</span>':'');
+  }
+  function base(){S.forEach((_,i)=>$('#pp11a-s'+i).value='0');[0,1,2].forEach(j=>$('#pp11a-x'+j).checked=false);$('#pp11a-f').checked=true;ver();}
+  S.forEach((_,i)=>$('#pp11a-s'+i).addEventListener('change',ver));
+  ['x0','x1','x2','f'].forEach(k=>$('#pp11a-'+k).addEventListener('change',ver));
+  $('#pp11a-base').addEventListener('click',base);
+  base();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Otros medios de pago · Pasarelas de pago · Pasarelas de pago</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El pago en línea de punta a punta, contado para cualquier área: pasarelas, PSP y agregadores, el *checkout* y la API de pagos, los pagos recurrentes, los otros medios de pago, la tokenización, 3-D Secure, la conciliación del comercio, los *marketplaces* y la orquestación entre varios adquirentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="otros-medios-de-pago">
+<header class="topbar"><a class="brand" href="index.html">Pasarelas de <b>pago</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 11</span><h1>Otros medios de pago: billeteras, transferencias, QR y compra ahora, paga después</h1><p class="lede">Lunes 8 de noviembre de 2027. Viene diciembre y Jacinta quiere que nadie abandone la compra porque no encontró cómo pagar. Agrega billeteras del teléfono, PagoAhora, efectivo en Farmacias Ejemplo y Paga Luego. Cada uno tiene su costo, su plazo y su riesgo.</p><p class="descargas"><a href="06-otros-medios-de-pago.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Lunes 8 de noviembre de 2027. Barro y Telar vendió 64 pedidos en octubre y Jacinta sabe por experiencia que en diciembre vendrá mucho más. Se sienta con la lista de medios que ofrece Pasarela Ejemplo y pregunta: «¿Los pongo todos? ¿Cuánto me cuesta cada uno? ¿Cuándo sé que de verdad me pagaron?».</p><p>Desde hoy el <i>checkout</i> muestra cinco caminos: tarjeta, billetera del teléfono, PagoAhora, efectivo con referencia y Paga Luego.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una tienda física que solo acepta billetes pierde a quien no lleva efectivo; la que acepta todo necesita una caja con varios compartimientos y alguien que cuadre cada uno. Los medios de pago en línea son esos compartimientos: cada uno llena la venta por un lado distinto y se cuenta aparte.</p></div><figure class="fig fig-arquitectura" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 700 340" role="img" aria-label="Los medios de pago del checkout de Barro y Telar y el camino de cada uno hasta la pasarela: tarjeta y billetera por la red de tarjetas, PagoAhora por el banco central, efectivo por Farmacias Ejemplo y Paga Luego por su propio crédito.">
+<defs><marker id="pp06-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp06-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp06-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp06-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp06-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp06-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp06-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="12" width="190" height="46" rx="8" class="c-red"/>
+<text x="105" y="39.32" text-anchor="middle" class="t t-b " style="font-size:12px">Tarjeta</text>
+<rect x="250" y="12" width="240" height="46" rx="8" class="caja"/>
+<text x="370" y="39.32" text-anchor="middle" class="t " style="font-size:12px">red de tarjetas → banco</text>
+<path d="M200 35 L246 35" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp06-1-g)"/>
+<path d="M490 35 C530 35 520 165 556 165" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp06-1-g)"/>
+<rect x="10" y="76" width="190" height="46" rx="8" class="c-tra"/>
+<text x="105" y="103.32" text-anchor="middle" class="t t-b " style="font-size:12px">Billetera del teléfono</text>
+<rect x="250" y="76" width="240" height="46" rx="8" class="caja"/>
+<text x="370" y="103.32" text-anchor="middle" class="t " style="font-size:12px">token → red de tarjetas</text>
+<path d="M200 99 L246 99" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp06-1-g)"/>
+<path d="M490 99 C530 99 520 165 556 165" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp06-1-g)"/>
+<rect x="10" y="140" width="190" height="46" rx="8" class="c-enl"/>
+<text x="105" y="167.32" text-anchor="middle" class="t t-b " style="font-size:12px">PagoAhora (botón o QR)</text>
+<rect x="250" y="140" width="240" height="46" rx="8" class="caja"/>
+<text x="370" y="167.32" text-anchor="middle" class="t " style="font-size:12px">banco central, al instante</text>
+<path d="M200 163 L246 163" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp06-1-g)"/>
+<path d="M490 163 C530 163 520 165 556 165" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp06-1-g)"/>
+<rect x="10" y="204" width="190" height="46" rx="8" class="c-fis"/>
+<text x="105" y="231.32" text-anchor="middle" class="t t-b " style="font-size:12px">Efectivo con referencia</text>
+<rect x="250" y="204" width="240" height="46" rx="8" class="caja"/>
+<text x="370" y="231.32" text-anchor="middle" class="t " style="font-size:12px">caja de Farmacias Ejemplo</text>
+<path d="M200 227 L246 227" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp06-1-g)"/>
+<path d="M490 227 C530 227 520 165 556 165" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp06-1-g)"/>
+<rect x="10" y="268" width="190" height="46" rx="8" class="c-apl"/>
+<text x="105" y="295.32" text-anchor="middle" class="t t-b " style="font-size:12px">Paga Luego</text>
+<rect x="250" y="268" width="240" height="46" rx="8" class="caja"/>
+<text x="370" y="295.32" text-anchor="middle" class="t " style="font-size:12px">Paga Luego presta y cobra cuotas</text>
+<path d="M200 291 L246 291" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp06-1-g)"/>
+<path d="M490 291 C530 291 520 165 556 165" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp06-1-g)"/>
+<rect x="560" y="130" width="130" height="70" rx="8" class="c-tra"/>
+<text x="625" y="153.32" text-anchor="middle" class="t t-b " style="font-size:12px">Pasarela</text>
+<text x="625" y="169.32" text-anchor="middle" class="t " style="font-size:12px">Ejemplo</text>
+<text x="625" y="185.32" text-anchor="middle" class="t " style="font-size:12px">un solo informe</text>
+</svg></div><figcaption><b>Cinco caminos, un solo informe.</b> A la izquierda, lo que elige la clienta; al centro, la red que mueve el dinero en cada caso; a la derecha, la pasarela, que los presenta a la tienda con la misma <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación, la forma en que un programa le pide cosas a otro) y un solo archivo de cuadre.</figcaption></figure><div class="prose"><div class="tbl"><table><thead><tr><th>Medio</th><th>Comisión en Barro y Telar (venta nacional)</th></tr></thead><tbody><tr><td>Tarjeta y billetera del teléfono</td><td>3,40 % + 0,30</td></tr><tr><td>PagoAhora</td><td>0,90 % (0,60 % de PagoAhora y 0,30 % de la pasarela)</td></tr><tr><td>Efectivo con referencia</td><td>1,20 por pago</td></tr><tr><td>Paga Luego</td><td>5,00 %</td></tr></tbody></table></div><p>En los cuatro casos el abono a la cuenta de la tienda sigue el calendario de la pasarela: dos días hábiles después.</p><p>Antes de ver cómo funciona cada medio, prueba con lo que sabes de la tarjeta: para cada uno, decide cuándo puede despachar la tienda y si el pago se puede revertir con un <b>contracargo</b> (<i>chargeback</i>, la devolución forzada que el banco de la clienta pide a la tienda).</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un pago, cinco caminos</h3></div><p class="hint">La misma compra de 42,00 por cinco medios. En cada uno, decide en qué momento la tienda puede despachar y si el pago se puede revertir, y luego recorre los pasos.</p><style>
+[id="06-lab-2"] .pp06b-s{display:grid;gap:6px}
+[id="06-lab-2"] .pp06b-s div{border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;font:500 .84rem var(--f-body)}
+[id="06-lab-2"] .pp06b-s div.on{border-color:var(--accent);background:var(--accent-soft)}
+</style>
+<div class="opciones">
+<label>Medio<select id="pp06b-m"><option value="tar">Tarjeta</option><option value="bil">Billetera del teléfono</option><option value="pa">PagoAhora (salto a la app)</option><option value="qr">QR de PagoAhora (computadora)</option><option value="ef">Efectivo con referencia</option></select></label>
+<label>¿Cuándo puede despachar la tienda?<select id="pp06b-d"><option value="">—</option><option value="elige">cuando la clienta elige el medio</option><option value="aut">cuando el cobro queda autorizado</option><option value="cap">cuando llega el aviso de pago hecho</option></select></label>
+<label>¿Se puede revertir sin que la tienda quiera?<select id="pp06b-r"><option value="">—</option><option value="si">sí, con un contracargo</option><option value="no">no: solo si la tienda devuelve</option></select></label>
+</div>
+<div class="btns"><button type="button" id="pp06b-go">Siguiente paso</button><button type="button" id="pp06b-x">Reiniciar</button></div>
+<div class="pp06b-s" id="pp06b-s" aria-live="polite"></div>
+<div class="readout texto" id="pp06b-out" aria-live="polite"></div></div></section>
+<section><h2>Billeteras en la web y en la app: pagar con un toque</h2><div class="prose"><p>Una <b>billetera digital</b> (<i>digital wallet</i>) guarda la tarjeta en el teléfono o en el navegador y permite pagar con un toque y la huella, sin escribir nada. Apple Pay y Google Pay son ejemplos públicos. En el fondo sigue siendo un pago con tarjeta: viaja por la red de tarjetas y la tienda paga la misma tarifa. La diferencia está en lo que se envía:</p><ul><li>En lugar del número real va un <b>token del dispositivo</b> y un código que cambia en cada compra (<a href="07-tokenizacion.html">cap. 7</a>).</li><li>La autenticación la hace el propio teléfono (huella, rostro o código), así que casi siempre hay menos pasos.</li><li>En la web, la página pide el botón a través de una interfaz del navegador, como la <b>Payment Request API</b> (<i>API de solicitud de pago</i>) del consorcio W3C (<i>World Wide Web Consortium</i>, el que fija las normas de la web), o de la biblioteca de cada billetera; en una app, del sistema operativo.</li></ul><p>Para Barro y Telar, la ganancia es que desaparece el formulario en el teléfono, donde escribir 16 dígitos es incómodo. La billetera en el mostrador, acercando el teléfono al terminal, es otro tema: <a href="https://aaramirez.github.io/puntos-de-venta/09-billeteras-y-softpos.html" target="_blank" rel="noopener">Puntos de venta, cap. 9</a>.</p></div></section>
+<section><h2>Transferencias y pagos inmediatos desde el <i>checkout</i></h2><div class="prose"><p><b>PagoAhora</b> es el sistema de pagos inmediatos del banco central del país: el dinero pasa de la cuenta del cliente a la del receptor en segundos. Desde el <i>checkout</i> hay dos formas:</p><ul><li>En la <b>computadora</b>, la página muestra un código <b>QR</b> (<i>Quick Response</i>, respuesta rápida) que la clienta escanea con la app de su banco.</li><li>En el <b>teléfono</b>, la página salta a la app del banco (<i>app switch</i>), que ya trae monto y comercio, y vuelve a la tienda al terminar.</li></ul></div><figure class="fig fig-flujo" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 700 442" role="img" aria-label="Secuencia de un pago por PagoAhora desde el checkout: la clienta confirma en la app de su banco, PagoAhora acredita al momento la cuenta de Pasarela Ejemplo y la tienda recibe el aviso.">
+<defs><marker id="pp06-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp06-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp06-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp06-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp06-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp06-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp06-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="4" y="6" width="167" height="46" rx="8" class="c-apl"/>
+<text x="87.5" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Clienta en</text>
+<text x="87.5" y="41.32" text-anchor="middle" class="t " style="font-size:12px">su teléfono</text>
+<line x1="87.5" y1="52" x2="87.5" y2="438" class="vida"/>
+<rect x="179" y="6" width="167" height="46" rx="8" class="c-tra"/>
+<text x="262.5" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Tienda y</text>
+<text x="262.5" y="41.32" text-anchor="middle" class="t " style="font-size:12px">Pasarela</text>
+<line x1="262.5" y1="52" x2="262.5" y2="438" class="vida"/>
+<rect x="354" y="6" width="167" height="46" rx="8" class="c-enl"/>
+<text x="437.5" y="33.32" text-anchor="middle" class="t t-b " style="font-size:12px">Su banco</text>
+<line x1="437.5" y1="52" x2="437.5" y2="438" class="vida"/>
+<rect x="529" y="6" width="167" height="46" rx="8" class="c-red"/>
+<text x="612.5" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">PagoAhora</text>
+<text x="612.5" y="41.32" text-anchor="middle" class="t " style="font-size:12px">banco central</text>
+<line x1="612.5" y1="52" x2="612.5" y2="438" class="vida"/>
+<path d="M91.5 80 L258.5 80" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp06-2-apl)"/>
+<text x="175" y="72" text-anchor="middle" class="t " style="font-size:11.5px">① elige PagoAhora</text>
+<path d="M258.5 124 L91.5 124" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp06-2-tra)"/>
+<text x="175" y="116" text-anchor="middle" class="t " style="font-size:11.5px">② salto a la app (o QR)</text>
+<path d="M91.5 168 L433.5 168" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp06-2-apl)"/>
+<text x="262.5" y="160" text-anchor="middle" class="t " style="font-size:11.5px">③ revisa monto y confirma</text>
+<path d="M441.5 212 L608.5 212" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp06-2-enl)"/>
+<text x="525" y="204" text-anchor="middle" class="t " style="font-size:11.5px">④ orden de pago</text>
+<path d="M608.5 256 L266.5 256" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp06-2-red)"/>
+<text x="437.5" y="248" text-anchor="middle" class="t " style="font-size:11.5px">⑤ acreditado en la pasarela</text>
+<text x="272.5" y="294" text-anchor="start" class="t " style="font-size:11.5px">⑥ aviso cobro.capturado</text>
+<path d="M262.5 298 h30 v14 h-26" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp06-2-tra)"/>
+<path d="M258.5 344 L91.5 344" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp06-2-g)"/>
+<text x="175" y="336" text-anchor="middle" class="t " style="font-size:11.5px">⑦ «pago recibido»</text>
+<rect x="14" y="371" width="672" height="28" rx="8" class="c-fis"/>
+<text x="350" y="389.14" text-anchor="middle" class="t " style="font-size:11.5px">Sin contracargo: para devolver, la tienda ordena otro pago</text>
+</svg></div><figcaption><b>Un pago con PagoAhora.</b> La tienda no recibe datos de la cuenta de la clienta: solo la confirmación. El aviso <code>cobro.capturado</code> es la señal para despachar.</figcaption></figure><div class="prose"><p>Una venta de 42,00 por PagoAhora cuesta 0,38 y le llegan 41,62. No existe «autorizar y capturar después»: el dinero ya salió, así que el cobro va directo a <code>capturado</code>. Y aunque es barato, <b>no tiene contracargo</b> como la tarjeta: si algo sale mal, la devolución la decide la tienda y es un pago nuevo en sentido contrario. La clienta gana velocidad y pierde esa protección.</p><p>Los rieles de fondo (quién liquida, el alias por celular, los límites) están en <a href="https://aaramirez.github.io/switch-transaccional/07-pagos-inmediatos.html" target="_blank" rel="noopener">Switch transaccional, cap. 7</a>. Por ejemplo, PagoAhora limita a las personas a 5 000 de día y 1 000 entre las 20:00 y las 06:00, lo que casi nunca toca una venta de artesanías.</p></div></section>
+<section><h2>Pago con QR y efectivo con referencia en un comercio cercano</h2><div class="prose"><p>El QR es una <b>forma de mostrar</b> una orden de pago, no un medio por sí mismo: detrás puede haber una transferencia inmediata, una billetera o una tarjeta. Lo que lo hace útil es que evita copiar números. El formato y los QR de comercios en el país se explican en <a href="https://aaramirez.github.io/switch-transaccional/08-pagos-moviles.html" target="_blank" rel="noopener">Switch transaccional, cap. 8</a>.</p><p><b>Efectivo con referencia</b> sirve a quien no tiene cuenta, desconfía de la tarjeta o cobra en billetes. La tienda entrega un número y la clienta paga en una caja: en este caso, las de <b>Farmacias Ejemplo</b>, corresponsal no bancario del país.</p></div><figure class="fig fig-flujo" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 620 442" role="img" aria-label="Secuencia de un pago en efectivo con referencia: la tienda entrega un número válido 48 horas, la clienta paga en Farmacias Ejemplo y recién entonces la pasarela confirma el cobro.">
+<defs><marker id="pp06-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp06-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp06-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp06-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp06-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp06-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp06-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="4" y="6" width="198.667" height="46" rx="8" class="c-apl"/>
+<text x="103.333" y="33.32" text-anchor="middle" class="t t-b " style="font-size:12px">Clienta</text>
+<line x1="103.333" y1="52" x2="103.333" y2="438" class="vida"/>
+<rect x="210.667" y="6" width="198.667" height="46" rx="8" class="c-tra"/>
+<text x="310" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Tienda y</text>
+<text x="310" y="41.32" text-anchor="middle" class="t " style="font-size:12px">Pasarela</text>
+<line x1="310" y1="52" x2="310" y2="438" class="vida"/>
+<rect x="417.333" y="6" width="198.667" height="46" rx="8" class="c-fis"/>
+<text x="516.667" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Farmacias</text>
+<text x="516.667" y="41.32" text-anchor="middle" class="t " style="font-size:12px">Ejemplo</text>
+<line x1="516.667" y1="52" x2="516.667" y2="438" class="vida"/>
+<path d="M107.333 80 L306 80" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp06-3-apl)"/>
+<text x="206.667" y="72" text-anchor="middle" class="t " style="font-size:11.5px">① elige efectivo</text>
+<path d="M306 124 L107.333 124" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp06-3-tra)"/>
+<text x="206.667" y="116" text-anchor="middle" class="t " style="font-size:11.5px">② referencia válida 48 h</text>
+<rect x="16.5333" y="151" width="586.933" height="28" rx="8" class="d-casa"/>
+<text x="310" y="169.14" text-anchor="middle" class="t " style="font-size:11.5px">El cobro queda «creado»: todavía no hay dinero</text>
+<path d="M107.333 212 L512.667 212" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp06-3-apl)"/>
+<text x="310" y="204" text-anchor="middle" class="t " style="font-size:11.5px">③ paga en la caja</text>
+<path d="M512.667 256 L314 256" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp06-3-fis)"/>
+<text x="413.333" y="248" text-anchor="middle" class="t " style="font-size:11.5px">④ avisa el pago de la referencia</text>
+<text x="320" y="294" text-anchor="start" class="t " style="font-size:11.5px">⑤ estado capturado</text>
+<path d="M310 298 h30 v14 h-26" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp06-3-tra)"/>
+<path d="M306 344 L107.333 344" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp06-3-g)"/>
+<text x="206.667" y="336" text-anchor="middle" class="t " style="font-size:11.5px">⑥ «pago recibido, despachamos»</text>
+<rect x="16.5333" y="371" width="586.933" height="28" rx="8" class="c-apl"/>
+<text x="310" y="389.14" text-anchor="middle" class="t " style="font-size:11.5px">Si no paga en 48 h: estado fallido</text>
+</svg></div><figcaption><b>Pago en efectivo.</b> El cobro nace <code>creado</code> y sin dinero. Solo cuando Farmacias Ejemplo informa el pago pasa a <code>capturado</code>. Si nadie paga en 48 horas, queda <code>fallido</code>.</figcaption></figure><div class="prose"><p>Tres cosas que Jacinta debe saber:</p><ol class="steps"><li><span>La venta <b>no está hecha</b> cuando la clienta elige efectivo. No se despacha hasta el aviso de pago.</span></li><li><span>Las piezas reservadas quedan bloqueadas 48 horas. Con pocas unidades, conviene decidir si se reservan.</span></li><li><span>La devolución es incómoda: no hay tarjeta a la que abonar, así que hay que pedir una cuenta o devolver en la farmacia, según el acuerdo.</span></li></ol><p>El número lleva un <b>dígito de control</b> (<i>check digit</i>), calculado de los demás, para que un error de tecleo en la caja se detecte antes de cobrar.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Una referencia de efectivo con dígito de control</h3></div><p>En la carpeta <code>pasarelas-de-pago</code> del <a href="01-el-mapa-del-pago-en-linea.html">cap. 1</a>, activa el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda esto como <code>pp06_referencia.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Una referencia de pago en efectivo: número con dígito de control y plazo de 48 horas.</span>
+<span class="ln">from datetime import datetime, timedelta</span>
+<span class="ln">import secrets</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def digito(numero):</span>
+<span class="ln">    """Dígito de control de Luhn para un número dado sin él."""</span>
+<span class="ln">    total = 0</span>
+<span class="ln">    for i, c in enumerate(reversed(numero)):</span>
+<span class="ln">        n = int(c) * (2 if i % 2 == 0 else 1)</span>
+<span class="ln">        total += n - 9 if n &gt; 9 else n</span>
+<span class="ln">    return str((10 - total % 10) % 10)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def crear(pedido, centavos, ahora):</span>
+<span class="ln">    base = "77" + "".join(str(secrets.randbelow(10)) for _ in range(9))</span>
+<span class="ln">    return {"referencia": base + digito(base), "pedido": pedido, "centavos": centavos,</span>
+<span class="ln">            "vence": ahora + timedelta(hours=48), "estado": "creado"}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def pagar(cobro, referencia, centavos, cuando):</span>
+<span class="ln">    if len(referencia) != 12 or digito(referencia[:-1]) != referencia[-1]:</span>
+<span class="ln">        return "referencia mal escrita"</span>
+<span class="ln">    if referencia != cobro["referencia"]:</span>
+<span class="ln">        return "referencia desconocida"</span>
+<span class="ln">    if cobro["estado"] == "capturado":</span>
+<span class="ln">        return "ya estaba pagada: no se cobra otra vez"</span>
+<span class="ln">    if cuando &gt; cobro["vence"]:</span>
+<span class="ln">        cobro["estado"] = "fallido"</span>
+<span class="ln">        return "vencida"</span>
+<span class="ln">    if centavos != cobro["centavos"]:</span>
+<span class="ln">        return "el monto no coincide"</span>
+<span class="ln">    cobro["estado"] = "capturado"</span>
+<span class="ln">    return "pago aceptado"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">inicio = datetime(2027, 11, 8, 18, 0)</span>
+<span class="ln">cobro = crear("BT-1084", 4200, inicio)</span>
+<span class="ln">r = cobro["referencia"]</span>
+<span class="ln">print("Referencia:", r, " vence:", cobro["vence"].strftime("%d-%m %H:%M"))</span>
+<span class="ln">mal = r[:5] + str((int(r[5]) + 1) % 10) + r[6:]</span>
+<span class="ln">print("Un dígito mal   :", pagar(cobro, mal, 4200, inicio))</span>
+<span class="ln">print("Paga menos      :", pagar(cobro, r, 4000, inicio + timedelta(hours=5)))</span>
+<span class="ln">print("Paga a las 20 h :", pagar(cobro, r, 4200, inicio + timedelta(hours=20)))</span>
+<span class="ln">print("Vuelve a pagar  :", pagar(cobro, r, 4200, inicio + timedelta(hours=21)))</span>
+<span class="ln">print("Estado final    :", cobro["estado"])</span>
+<span class="ln">otro = crear("BT-1086", 4200, inicio)</span>
+<span class="ln">print("Paga a las 50 h :", pagar(otro, otro["referencia"], 4200, inicio + timedelta(hours=50)), "-&gt;", otro["estado"])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 48 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Antes de correrlo, anota qué esperas al pagar a las 50 horas. Luego ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python pp06_referencia.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Compara con lo que anotaste.</span></li><li><span>Intercambia dos dígitos vecinos en la referencia (modifica la variable <code>mal</code>) y vuelve a probar.</span></li></ol><p><b>Qué observar:</b> un dígito mal escrito se rechaza sin consultar ningún cobro; pagar dos veces no duplica; vencido el plazo, el cobro queda <code>fallido</code>. El dígito de control detecta los errores de una cifra y la mayoría de los intercambios de vecinas, no todos.</p></div></section>
+<section><h2>Compra ahora, paga después (BNPL): quién presta y quién asume el riesgo</h2><div class="prose"><p><b>BNPL</b> (<i>Buy Now, Pay Later</i>, compra ahora y paga después) es un préstamo corto en el momento de la compra. En el país ficticio del curso lo ofrece <b>Paga Luego</b>: cuatro cuotas quincenales sin interés para la clienta. Para una compra de 42,00, paga 10,50 al comprar y otras tres veces cada quince días (8-11, 22-11, 6-12 y 20-12).</p></div><figure class="fig fig-flujo" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 700 300" role="img" aria-label="Compra ahora, paga después: Paga Luego paga a la tienda 39,90 en dos días hábiles y la clienta le devuelve cuatro cuotas quincenales de 10,50; si no paga, el riesgo es de Paga Luego.">
+<defs><marker id="pp06-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp06-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp06-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp06-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp06-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp06-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp06-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="20" width="150" height="56" rx="8" class="c-apl"/>
+<text x="85" y="44.32" text-anchor="middle" class="t t-b " style="font-size:12px">Clienta</text>
+<text x="85" y="60.32" text-anchor="middle" class="t " style="font-size:12px">compra de 42,00</text>
+<rect x="275" y="20" width="150" height="56" rx="8" class="c-tra"/>
+<text x="350" y="44.32" text-anchor="middle" class="t t-b " style="font-size:12px">Paga Luego</text>
+<text x="350" y="60.32" text-anchor="middle" class="t " style="font-size:12px">evalúa y presta</text>
+<rect x="540" y="20" width="150" height="56" rx="8" class="c-enl"/>
+<text x="615" y="44.32" text-anchor="middle" class="t t-b " style="font-size:12px">Barro y Telar</text>
+<text x="615" y="60.32" text-anchor="middle" class="t " style="font-size:12px">cobra una vez</text>
+<path d="M160 48 L271 48" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp06-4-apl)"/>
+<text x="215" y="40" text-anchor="middle" class="t " style="font-size:11px">solicita</text>
+<path d="M425 48 L536 48" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp06-4-tra)"/>
+<text x="481" y="40" text-anchor="middle" class="t " style="font-size:11px">39,90 en D+2</text>
+<text x="481" y="66" text-anchor="middle" class="t " style="font-size:11px">(42,00 − 5 %)</text>
+<text x="20" y="122" text-anchor="start" class="t t-b " style="font-size:12.5px">Lo que la clienta paga a Paga Luego, sin interés:</text>
+<rect x="20" y="140" width="150" height="60" rx="8" class="caja"/>
+<text x="95" y="158.32" text-anchor="middle" class="t t-b " style="font-size:12px">1.ª cuota</text>
+<text x="95" y="174.32" text-anchor="middle" class="t " style="font-size:12px">10,50</text>
+<text x="95" y="190.32" text-anchor="middle" class="t " style="font-size:12px">8-11</text>
+<path d="M170 170 L188 170" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp06-4-g)"/>
+<rect x="190" y="140" width="150" height="60" rx="8" class="caja"/>
+<text x="265" y="158.32" text-anchor="middle" class="t t-b " style="font-size:12px">2.ª cuota</text>
+<text x="265" y="174.32" text-anchor="middle" class="t " style="font-size:12px">10,50</text>
+<text x="265" y="190.32" text-anchor="middle" class="t " style="font-size:12px">22-11</text>
+<path d="M340 170 L358 170" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp06-4-g)"/>
+<rect x="360" y="140" width="150" height="60" rx="8" class="caja"/>
+<text x="435" y="158.32" text-anchor="middle" class="t t-b " style="font-size:12px">3.ª cuota</text>
+<text x="435" y="174.32" text-anchor="middle" class="t " style="font-size:12px">10,50</text>
+<text x="435" y="190.32" text-anchor="middle" class="t " style="font-size:12px">6-12</text>
+<path d="M510 170 L528 170" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp06-4-g)"/>
+<rect x="530" y="140" width="150" height="60" rx="8" class="caja"/>
+<text x="605" y="158.32" text-anchor="middle" class="t t-b " style="font-size:12px">4.ª cuota</text>
+<text x="605" y="174.32" text-anchor="middle" class="t " style="font-size:12px">10,50</text>
+<text x="605" y="190.32" text-anchor="middle" class="t " style="font-size:12px">20-12</text>
+<rect x="80" y="230" width="540" height="46" rx="8" class="d-casa"/>
+<text x="350" y="257.32" text-anchor="middle" class="t t-b " style="font-size:12px">Si la clienta deja de pagar, la pérdida es de Paga Luego, no de la tienda</text>
+</svg></div><figcaption><b>Quién presta y quién cobra.</b> Paga Luego le paga a la tienda una sola vez, con su comisión descontada, y le cobra a la clienta en cuatro partes. Si la clienta deja de pagar, la pérdida no es de la tienda.</figcaption></figure><div class="prose"><p>La tienda paga 5,00 % (2,10 sobre 42,00) y recibe 39,90 en dos días hábiles. A cambio, Paga Luego <b>asume el riesgo de impago</b>. Es más caro que la tarjeta: se justifica si la clienta compra más o compra algo que de otro modo no compraría, y eso hay que medirlo.</p><p>Del lado de la clienta, es <b>crédito</b>, aunque no lo parezca. Hay que mostrar cuánto y cuándo, qué pasa si se atrasa y quién atiende un reclamo. Las reglas se están endureciendo: en el Reino Unido, la autoridad financiera (FCA, <i>Financial Conduct Authority</i>) regula estos créditos desde el 15 de julio de 2026, y en la Unión Europea la directiva de crédito al consumo (2023/2225) se aplica desde el 20 de noviembre de 2026. Las devoluciones también se complican: si la clienta devuelve el collar, hay que avisar a Paga Luego para que ajuste o cancele las cuotas.</p></div></section>
+<section><h2>Débito directo y domiciliación</h2><div class="prose"><p>El <b>débito directo</b> (<i>direct debit</i>), o <b>domiciliación</b>, es una autorización para que un tercero retire dinero de la cuenta del cliente en fechas pactadas: típico en servicios públicos, seguros y gimnasios. No usa tarjeta, así que no hay vencimiento que rompa el cobro, pero tiene sus propias reglas de devolución. En la zona <b>SEPA</b> (<i>Single Euro Payments Area</i>, zona única de pagos en euros) de Europa, como referencia, la directiva de servicios de pago da al pagador <b>8 semanas</b> para pedir el reembolso de un débito autorizado y hasta <b>13 meses</b> para reclamar uno no autorizado. Eso es un plazo mucho más largo que la inmediatez de una transferencia, y la tienda debe planear para él.</p></div><figure class="fig fig-flujo" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 700 396" role="img" aria-label="Secuencia de un débito directo: la clienta firma el mandato, la tienda presenta el cobro a través de su banco, el banco de la clienta debita su cuenta y, si ella pide el reembolso dentro del plazo, el dinero vuelve.">
+<defs><marker id="pp06-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp06-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp06-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp06-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp06-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp06-6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="5" y="6" width="165" height="46" rx="8" class="c-fis"/>
+<text x="87.5" y="33.3" text-anchor="middle" class="t t-b" style="font-size:12px">Clienta</text>
+<line x1="87.5" y1="52" x2="87.5" y2="392" class="vida"/>
+<rect x="180" y="6" width="165" height="46" rx="8" class="c-apl"/>
+<text x="262.5" y="33.3" text-anchor="middle" class="t t-b" style="font-size:12px">Tienda</text>
+<line x1="262.5" y1="52" x2="262.5" y2="392" class="vida"/>
+<rect x="355" y="6" width="165" height="46" rx="8" class="c-tra"/>
+<text x="437.5" y="25.3" text-anchor="middle" class="t t-b" style="font-size:12px">Banco de</text>
+<text x="437.5" y="41.3" text-anchor="middle" class="t" style="font-size:12px">la tienda</text>
+<line x1="437.5" y1="52" x2="437.5" y2="392" class="vida"/>
+<rect x="530" y="6" width="165" height="46" rx="8" class="c-enl"/>
+<text x="612.5" y="25.3" text-anchor="middle" class="t t-b" style="font-size:12px">Banco de</text>
+<text x="612.5" y="41.3" text-anchor="middle" class="t" style="font-size:12px">la clienta</text>
+<line x1="612.5" y1="52" x2="612.5" y2="392" class="vida"/>
+<path d="M91.5 82 L258.5 82" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp06-6-fis)"/>
+<text x="175" y="74" text-anchor="middle" class="t" style="font-size:11.5px">① firma el mandato</text>
+<rect x="14" y="98" width="672" height="28" rx="8" class="d-casa"/>
+<text x="350" y="116.1" text-anchor="middle" class="t" style="font-size:11.5px">En la fecha pactada, sin que la clienta haga nada</text>
+<path d="M266.5 160 L433.5 160" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp06-6-apl)"/>
+<text x="350" y="152" text-anchor="middle" class="t" style="font-size:11.5px">② presenta el cobro</text>
+<path d="M441.5 200 L608.5 200" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp06-6-tra)"/>
+<text x="525" y="192" text-anchor="middle" class="t" style="font-size:11.5px">③ pide el débito</text>
+<path d="M608.5 240 L441.5 240" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp06-6-g)"/>
+<text x="525" y="232" text-anchor="middle" class="t" style="font-size:11.5px">④ entrega el dinero</text>
+<rect x="14" y="256" width="672" height="28" rx="8" class="c-fis"/>
+<text x="350" y="274.1" text-anchor="middle" class="t" style="font-size:11.5px">Dentro del plazo (en SEPA, 8 semanas si el débito fue autorizado)</text>
+<path d="M91.5 320 L608.5 320" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp06-6-fis)"/>
+<text x="350" y="312" text-anchor="middle" class="t" style="font-size:11.5px">⑤ pide el reembolso</text>
+<path d="M608.5 366 L441.5 366" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp06-6-enl)"/>
+<text x="525" y="358" text-anchor="middle" class="t" style="font-size:11.5px">⑥ recupera el dinero</text>
+</svg></div><figcaption><b>Un débito directo, de la firma al reembolso.</b> ① La clienta firma el <b>mandato</b> (<i>mandate</i>, su permiso escrito). ② a ④ En la fecha pactada la tienda presenta el cobro y el dinero pasa de un banco al otro. ⑤ y ⑥ Si la clienta pide el reembolso dentro del plazo, su banco le devuelve el dinero y lo recupera del banco de la tienda.</figcaption></figure><div class="prose"><p>Barro y Telar no lo ofrece: su suscripción va con tarjeta (<a href="05-pagos-recurrentes.html">cap. 5</a>), que se activa en el momento y no exige mandato bancario.</p></div></section>
+<section><h2>Medios locales: por qué en cada país gana uno distinto</h2><div class="prose"><p>No hay un medio de pago universal. Gana el que la gente ya usa, que depende de cuántos tienen cuenta o tarjeta, de qué impulsó el banco central y de las costumbres. Ejemplos públicos:</p><div class="tbl"><table><thead><tr><th>País</th><th>Medio</th><th>Qué es</th></tr></thead><tbody><tr><td>Brasil</td><td><b>Pix</b> (noviembre de 2020)</td><td>pago inmediato del banco central; muchos comercios cobran con QR</td></tr><tr><td>Brasil</td><td><b>boleto</b></td><td>comprobante que se paga en banco o comercio</td></tr><tr><td>India</td><td><b>UPI</b> (<i>Unified Payments Interface</i>, abril de 2016)</td><td>interfaz de pagos inmediatos con alias</td></tr><tr><td>Países Bajos</td><td><b>iDEAL</b> (2005)</td><td>pago en línea desde la banca del cliente</td></tr><tr><td>Kenia</td><td><b>M-Pesa</b> (2007)</td><td>dinero en el teléfono, sin cuenta bancaria</td></tr><tr><td>México</td><td><b>OXXO</b></td><td>efectivo con referencia en tiendas</td></tr></tbody></table></div><p>Para vender fuera, la regla práctica es preguntar qué usa el cliente de allí antes de abrir la venta. Pasarelas como dLocal, Adyen, Checkout.com o Mercado Pago, mencionadas solo como ejemplos públicos, ofrecen conectores a medios locales; cada uno llega con su plazo, su moneda y su forma de devolver.</p><p>Elige ahora cuáles activar.</p></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Elige tus medios</h3></div><p class="hint">Activa y desactiva medios en el <i>checkout</i> de Barro y Telar. Antes de calcular, apuesta cuál es el medio que más aporta. Mira conversión, costo, plazo y riesgo de reversión para mil visitantes simulados.</p><style>
+[id="06-lab-1"] .pp06a-m{display:flex;flex-wrap:wrap;gap:8px 16px;font:600 .86rem var(--f-display)}
+[id="06-lab-1"] .pp06a-t{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+[id="06-lab-1"] .pp06a-t div{border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:2px;font:500 .78rem var(--f-display);color:var(--muted)}
+[id="06-lab-1"] .pp06a-t b{font:700 1.15rem var(--f-mono);color:var(--ink)}
+</style>
+<div class="pp06a-m" role="group" aria-label="Medios activos en el checkout">
+<label><input type="checkbox" data-m="tar" checked> Tarjeta</label><label><input type="checkbox" data-m="bil"> Billetera</label><label><input type="checkbox" data-m="pa"> PagoAhora</label><label><input type="checkbox" data-m="ef"> Efectivo</label><label><input type="checkbox" data-m="pl"> Paga Luego</label>
+</div>
+<div class="opciones"><label>Apuesta: además de la tarjeta, ¿cuál aporta más ventas?<select id="pp06a-a"><option value="">—</option><option value="bil">Billetera</option><option value="pa">PagoAhora</option><option value="ef">Efectivo</option><option value="pl">Paga Luego</option></select></label></div>
+<div class="btns"><button type="button" id="pp06a-go">Calcular mil visitantes</button></div>
+<div class="pp06a-t" id="pp06a-t" aria-live="polite"></div>
+<div class="readout texto" id="pp06a-out" aria-live="polite"><span>Marca los medios, apuesta y calcula.</span></div></div><figure class="fig fig-comparacion" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 700 330" role="img" aria-label="Cuándo sabe la tienda que cobró y cuándo recibe el dinero en cada medio de pago.">
+<defs><marker id="pp06-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp06-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp06-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp06-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp06-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp06-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp06-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="10" y="20" text-anchor="start" class="t t-b " style="font-size:12.5px">Medio</text>
+<text x="235" y="20" text-anchor="start" class="t t-b " style="font-size:12.5px">Sabe que cobró</text>
+<text x="420" y="20" text-anchor="start" class="t t-b " style="font-size:12.5px">¿Se puede revertir?</text>
+<rect x="10" y="34" width="205" height="42" rx="8" class="c-red"/>
+<text x="112.5" y="59.32" text-anchor="middle" class="t t-b " style="font-size:12px">Tarjeta</text>
+<text x="235" y="60" text-anchor="start" class="t " style="font-size:12px">en segundos (autorizado)</text>
+<text x="420" y="60" text-anchor="start" class="t " style="font-size:12px">sí: contracargo</text>
+<line x1="10" y1="82" x2="690" y2="82" class="vida"/>
+<rect x="10" y="88" width="205" height="42" rx="8" class="c-tra"/>
+<text x="112.5" y="113.32" text-anchor="middle" class="t t-b " style="font-size:12px">Billetera</text>
+<text x="235" y="114" text-anchor="start" class="t " style="font-size:12px">en segundos (autorizado)</text>
+<text x="420" y="114" text-anchor="start" class="t " style="font-size:12px">sí: contracargo</text>
+<line x1="10" y1="136" x2="690" y2="136" class="vida"/>
+<rect x="10" y="142" width="205" height="42" rx="8" class="c-enl"/>
+<text x="112.5" y="167.32" text-anchor="middle" class="t t-b " style="font-size:12px">PagoAhora</text>
+<text x="235" y="168" text-anchor="start" class="t " style="font-size:12px">al instante, pago hecho</text>
+<text x="420" y="168" text-anchor="start" class="t " style="font-size:12px">no hay contracargo</text>
+<line x1="10" y1="190" x2="690" y2="190" class="vida"/>
+<rect x="10" y="196" width="205" height="42" rx="8" class="c-fis"/>
+<text x="112.5" y="221.32" text-anchor="middle" class="t t-b " style="font-size:12px">Efectivo con referencia</text>
+<text x="235" y="222" text-anchor="start" class="t " style="font-size:12px">cuando paga (hasta 48 h)</text>
+<text x="420" y="222" text-anchor="start" class="t " style="font-size:12px">no hay contracargo</text>
+<line x1="10" y1="244" x2="690" y2="244" class="vida"/>
+<rect x="10" y="250" width="205" height="42" rx="8" class="c-apl"/>
+<text x="112.5" y="275.32" text-anchor="middle" class="t t-b " style="font-size:12px">Paga Luego</text>
+<text x="235" y="276" text-anchor="start" class="t " style="font-size:12px">en segundos (aprobado)</text>
+<text x="420" y="276" text-anchor="start" class="t " style="font-size:12px">disputa con Paga Luego</text>
+<line x1="10" y1="298" x2="690" y2="298" class="vida"/>
+<text x="350" y="322" text-anchor="middle" class="t " style="font-size:11.5px">Sin contracargo no significa sin reclamos: la tienda sigue debiendo cumplir.</text>
+</svg></div><figcaption><b>Cuándo sabe la tienda que cobró.</b> La columna del medio es el momento en que puede contar con la venta; la de la derecha, qué se puede reclamar después.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cuánto cuesta cada medio</h3></div><p>En la carpeta <code>pasarelas-de-pago</code>, con el entorno activado, guarda esto como <code>pp06_medios.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Qué le cuesta a la tienda cada medio de pago y cuándo llega el dinero.</span>
+<span class="ln">from datetime import date, timedelta</span>
+<span class="ln">from decimal import Decimal, ROUND_HALF_UP</span>
+<span class="ln"></span>
+<span class="ln">C = Decimal("0.01")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def redondear(x):</span>
+<span class="ln">    return x.quantize(C, rounding=ROUND_HALF_UP)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">MEDIOS = {  # nombre: (porcentaje, fijo por pago, puede haber contracargo)</span>
+<span class="ln">    "tarjeta": ("3.40", "0.30", True),</span>
+<span class="ln">    "billetera": ("3.40", "0.30", True),</span>
+<span class="ln">    "PagoAhora": ("0.90", "0.00", False),</span>
+<span class="ln">    "efectivo": ("0.00", "1.20", False),</span>
+<span class="ln">    "Paga Luego": ("5.00", "0.00", False),</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def dias_habiles(desde, n):</span>
+<span class="ln">    d = desde</span>
+<span class="ln">    while n:</span>
+<span class="ln">        d += timedelta(days=1)</span>
+<span class="ln">        if d.weekday() &lt; 5:                    # sin feriados en este ejemplo</span>
+<span class="ln">            n -= 1</span>
+<span class="ln">    return d</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def resumen(monto, fecha):</span>
+<span class="ln">    print(f"Venta de {monto} el {fecha:%d-%m-%Y}")</span>
+<span class="ln">    print(f"{'medio':&lt;11}{'comisión':&gt;9}{'neto':&gt;8}  abono       contracargo")</span>
+<span class="ln">    for nombre, (pct, fijo, contra) in MEDIOS.items():</span>
+<span class="ln">        com = redondear(monto * Decimal(pct) / 100) + Decimal(fijo)</span>
+<span class="ln">        abono = dias_habiles(fecha, 2)</span>
+<span class="ln">        print(f"{nombre:&lt;11}{com:&gt;9}{monto - com:&gt;8}  {abono:%d-%m-%Y}  {'sí' if contra else 'no'}")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">resumen(Decimal("42.00"), date(2027, 11, 8))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 39 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python pp06_medios.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia la venta a <code>Decimal("8.00")</code> y compara los netos.</span></li><li><span>Cambia la fecha a un viernes y mira cuándo llega el dinero.</span></li></ol><p><b>Qué observar:</b> con ventas chicas, el fijo de 1,20 del efectivo pesa más que un porcentaje; con ventas grandes, pesa menos que la tarjeta. El contracargo aparece solo en tarjeta y billetera, y el día de abono salta los fines de semana (el programa no conoce los feriados).</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>¿Qué sabe tu navegador de pagos?</h3></div><p>Sin registro y solo lectura. Con la documentación de <a href="https://developer.mozilla.org/en-US/docs/Web/API/Payment_Request_API" target="_blank" rel="noopener">Payment Request API</a> abierta en una pestaña, abre la consola del navegador (F12) en esta misma página y escribe, una línea a la vez:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>window.isSecureContext</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>typeof window.PaymentRequest</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>typeof window.ApplePaySession</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Anota el resultado y repítelo en el navegador del teléfono o en otro navegador.</span></li><li><span>No pulses ningún botón de pago ni escribas tarjetas.</span></li></ol><p><b>Qué observar:</b> las billeteras exigen un <b>contexto seguro</b> (HTTPS) y no están en todos los navegadores: por eso la pasarela decide qué botón mostrar según quién visita.</p></div><div class="caso"><b>Un caso real</b><p>Pix, el sistema de pagos inmediatos del banco central de Brasil, se lanzó en noviembre de 2020 y en pocos años pasó a ser uno de los medios más usados del país, también en las compras en línea. Muestra que un medio nuevo gana cuando es barato para el comercio y simple para el cliente.</p></div><div class="ml"><b>En la práctica</b><p>Antes de activar un medio, pregunta cuánto cuesta, cuándo llega el dinero, cómo se devuelve y cómo aparece en el reporte. Si atiendes reclamos, pregunta primero con qué medio se pagó: de eso depende qué puede hacer el cliente y quién responde.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Cada medio de pago trae su propio riesgo, costo y plazo: ofrecer los que usa el cliente sube la venta, pero cada uno se cuadra distinto.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuándo puede despachar la tienda una venta en efectivo con referencia?</summary><p>Cuando llega el aviso de pago (estado <code>capturado</code>), no cuando la clienta elige efectivo.</p></details><details><summary>¿Cuánto recibe Barro y Telar de una venta de 42,00 con Paga Luego y quién pierde si no paga?</summary><p>39,90; la pérdida es de Paga Luego.</p></details><details><summary>¿Por qué PagoAhora no tiene «anulación»?</summary><p>Porque el dinero ya se movió; para devolver se ordena un pago nuevo.</p></details><details><summary>¿Qué diferencia una billetera de una tarjeta escrita a mano?</summary><p>Viaja un token del dispositivo y la autenticación la hace el teléfono.</p></details><details><summary>¿Por qué conviene mostrar solo los medios que sirven al visitante?</summary><p>Para no alargar el formulario ni ofrecer opciones que no puede usar.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el <b>alias</b> en un sistema de pagos inmediatos y qué datos esconde?<small>Pista: busca «alias pagos instantáneos».</small></li><li>¿Qué es un <b>mandato</b> de débito directo y cómo se cancela?<small>Pista: busca «SEPA mandate».</small></li><li>¿Cómo calcula una entidad de BNPL si presta o no en un segundo?<small>Pista: busca «scoring buy now pay later».</small></li><li>¿Qué es un código <b>EMV QR</b> y qué campos lleva?<small>Pista: busca «EMV QR code specification».</small></li><li>¿Qué moneda y tipo de cambio aplican a una venta hecha con un medio local de otro país?<small>Pista: busca «local payment methods settlement currency».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.w3.org/TR/payment-request/" target="_blank" rel="noopener">W3C: Payment Request API (en inglés) <small>norma</small></a><a class="vid" href="https://developers.google.com/pay/api" target="_blank" rel="noopener">Google Pay API (en inglés) <small>referencia</small></a><a class="vid" href="https://developer.apple.com/apple-pay/" target="_blank" rel="noopener">Apple Pay para desarrolladores (en inglés) <small>referencia</small></a><a class="vid" href="https://docs.stripe.com/payments/payment-methods/overview" target="_blank" rel="noopener">Stripe: medios de pago (en inglés) <small>referencia</small></a><a class="vid" href="https://www.fca.org.uk/firms/regulating-buy-now-pay-later" target="_blank" rel="noopener">FCA: regulación de compra ahora, paga después (en inglés) <small>norma</small></a><a class="vid" href="https://eur-lex.europa.eu/eli/dir/2023/2225/oj" target="_blank" rel="noopener">Directiva (UE) 2023/2225 de crédito al consumo <small>norma</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Pix_(payment_system)" target="_blank" rel="noopener">Pix (en inglés, Wikipedia) <small>introducción</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const C={
+   tar:{d:'aut',r:'si',p:['La clienta escribe la tarjeta en los campos de la pasarela.','La pasarela pide la autenticación y la autorización al banco.','Estado autorizado: el monto queda reservado. Ya se puede preparar el envío.','Al despachar, la tienda captura.','Dos días hábiles después llega 40,27 a la cuenta. La clienta puede iniciar un contracargo semanas después.']},
+   bil:{d:'aut',r:'si',p:['La clienta toca el botón de la billetera y confirma con la huella.','El teléfono entrega un token del dispositivo, no el número.','La pasarela pide la autorización: estado autorizado.','La tienda captura al despachar.','Llega 40,27 en dos días hábiles; el contracargo sigue posible, como en la tarjeta.']},
+   pa:{d:'cap',r:'no',p:['La clienta elige PagoAhora en el teléfono.','La página salta a la app del banco con monto y comercio.','La clienta confirma en su banco.','PagoAhora acredita la pasarela al momento y llega el aviso cobro.capturado. Recién ahora se despacha.','Llegan 41,62 en dos días hábiles. No hay contracargo.']},
+   qr:{d:'cap',r:'no',p:['En la computadora la tienda muestra un QR.','La clienta lo escanea con la app de su banco y revisa monto y comercio.','Confirma; la tienda todavía espera.','Llega el aviso cobro.capturado. Recién ahora se despacha.','Llegan 41,62 en dos días hábiles. No hay contracargo.']},
+   ef:{d:'cap',r:'no',p:['La clienta elige efectivo: el cobro nace «creado».','La tienda le muestra un número válido 48 horas.','La clienta paga 42,00 en la caja de Farmacias Ejemplo.','Farmacias Ejemplo informa el pago y llega cobro.capturado. Recién ahora se despacha.','Llegan 40,80 en dos días hábiles. No hay contracargo; una devolución requiere una cuenta.']}};
+  let i=0;
+  function draw(){
+    const m=C[$('#pp06b-m').value];
+    $('#pp06b-s').innerHTML=m.p.slice(0,i).map((t,k)=>'<div'+(k===i-1?' class="on"':'')+'>'+(k+1)+'. '+t+'</div>').join('');
+    if(i<m.p.length){$('#pp06b-out').innerHTML='<span>Contesta las dos preguntas y avanza paso a paso ('+i+' de '+m.p.length+').</span>';return;}
+    const d=$('#pp06b-d').value,r=$('#pp06b-r').value;
+    const txt={elige:'cuando la clienta elige el medio',aut:'cuando el cobro queda autorizado',cap:'cuando llega el aviso de pago hecho'};
+    const l=(ok,v,good)=>'<span class="'+(v===''?'':ok?'ok':'warn')+'">'+(v===''?'Sin respuesta. ':ok?'Correcto. ':'No. ')+good+'</span>';
+    $('#pp06b-out').innerHTML=l(d===m.d,d,'Se puede despachar '+txt[m.d]+'.')+l(r===m.r,r,m.r==='si'?'Puede revertirse con un contracargo.':'Solo se revierte si la tienda devuelve.');
+  }
+  $('#pp06b-go').addEventListener('click',()=>{if(i<5)i++;draw();});
+  $('#pp06b-x').addEventListener('click',()=>{i=0;$('#pp06b-d').value='';$('#pp06b-r').value='';draw();});
+  $('#pp06b-m').addEventListener('change',()=>{i=0;draw();});
+  ['#pp06b-d','#pp06b-r'].forEach(s=>$(s).addEventListener('change',draw));
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // Modelo simulado: medio preferido de cada visitante, probabilidad de pagar con él y de conformarse con la tarjeta
+  const P={tar:{n:520,paga:0.70,pct:3.4,fijo:30,rev:1,nom:'Tarjeta'},bil:{n:180,paga:0.80,pct:3.4,fijo:30,rev:1,nom:'Billetera',alt:0.60},pa:{n:140,paga:0.68,pct:0.9,fijo:0,rev:0,nom:'PagoAhora',alt:0.30},ef:{n:90,paga:0.50,pct:0,fijo:120,rev:0,nom:'Efectivo',alt:0.12},pl:{n:70,paga:0.75,pct:5,fijo:0,rev:0,nom:'Paga Luego',alt:0.35}};
+  const activos=()=>new Set([...document.querySelectorAll('[id="06-lab-1"] [data-m]:checked')].map(e=>e.dataset.m));
+  function calc(set){
+    const v={};Object.keys(P).forEach(k=>v[k]=0);
+    Object.entries(P).forEach(([k,p])=>{
+      if(set.has(k))v[k]+=p.n*p.paga;
+      else if(k!=='tar'&&set.has('tar'))v.tar+=p.n*p.alt*P.tar.paga;
+    });
+    let ventas=0,costo=0,rev=0,monto=0;
+    Object.entries(v).forEach(([k,q])=>{q=Math.round(q);ventas+=q;monto+=q*4200;costo+=q*(Math.round(4200*P[k].pct/100)+P[k].fijo);rev+=q*P[k].rev;});
+    return {ventas,costo,rev,monto};
+  }
+  const f=v=>(v/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  $('#pp06a-go').addEventListener('click',()=>{
+    const s=activos(),r=calc(s);
+    const conv=(r.ventas/10).toFixed(1).replace('.',',');
+    const plazo=!s.size?'—':s.has('ef')?'D+2; efectivo, tras el pago (hasta 48 h)':'D+2 hábil';
+    $('#pp06a-t').innerHTML=[['Conversión',conv+' %'],['Ventas (USD)',f(r.monto)],['Costo de cobrar',f(r.costo)],['Costo por venta',r.ventas?f(Math.round(r.costo/r.ventas)):'—'],['Con contracargo posible',r.ventas?Math.round(r.rev/r.ventas*100)+' %':'—']].map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('');
+    const a=$('#pp06a-a').value;let out='<span>Plazo de abono: '+plazo+'.</span>';
+    if(!s.size){out='<span class="warn">Sin medios no hay ventas: nadie puede pagar.</span>';}
+    const base=calc(new Set(['tar'])).ventas;
+    const ap=['bil','pa','ef','pl'].map(k=>[k,calc(new Set(['tar',k])).ventas-base]).sort((x,y)=>y[1]-x[1]);
+    if(a)out+='<span class="'+(a===ap[0][0]?'ok':'warn')+'">'+(a===ap[0][0]?'Acertaste. ':'No. ')+'Sumado solo a la tarjeta: '+ap.map(([k,d])=>P[k].nom+' +'+d+' ventas').join(', ')+'.</span>';
+    else out+='<span>Apuesta un medio para comparar lo que suma cada uno.</span>';
+    $('#pp06a-out').innerHTML=out;
+  });
+  document.querySelectorAll('[id="06-lab-1"] [data-m],[id="06-lab-1"] #pp06a-a').forEach(e=>e.addEventListener('change',()=>{$('#pp06a-t').innerHTML='';$('#pp06a-out').innerHTML='<span>Cambiaste algo: calcula otra vez.</span>';}));
+})();
+</script>
+</body>
+</html>

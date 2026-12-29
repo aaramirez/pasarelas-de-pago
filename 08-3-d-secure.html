@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3-D Secure · Pasarelas de pago · Pasarelas de pago</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El pago en línea de punta a punta, contado para cualquier área: pasarelas, PSP y agregadores, el *checkout* y la API de pagos, los pagos recurrentes, los otros medios de pago, la tokenización, 3-D Secure, la conciliación del comercio, los *marketplaces* y la orquestación entre varios adquirentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="3-d-secure">
+<header class="topbar"><a class="brand" href="index.html">Pasarelas de <b>pago</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 11</span><h1>3-D Secure: probar que quien paga es el dueño</h1><p class="lede">Domingo, 02:14. Un programa empieza a probar mil tarjetas robadas con pagos de 1,00 en Barro y Telar. Para frenarlo, y para vender con tranquilidad al resto, hay que saber preguntarle al banco quién está al otro lado.</p><p class="descargas"><a href="08-3-d-secure.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Domingo 12 de diciembre de 2027, 02:14. Nadie mira la tienda. Barro y Telar tiene entre sus productos una «donación» de <b>1,00</b> para el taller. Un <b>robot</b> (<i>bot</i>, un programa que actúa como si fuera un cliente) la encontró y empieza a comprarla una y otra vez, cada vez con una tarjeta distinta. No quiere donar: quiere saber <b>qué tarjetas robadas todavía sirven</b>. A las 02:31, después de 41 pagos aprobados, las reglas de Pasarela Ejemplo lo cortan.</p><p><b>Casilda Ochoa</b>, gerenta de riesgo y afiliación de Pasarela Ejemplo, lo explica el lunes a Jacinta: «La defensa más fuerte es preguntarle al banco de la tarjeta si conoce a quien está pagando. Se llama 3-D Secure». Este capítulo abre ese protocolo con una compra normal, la primera venta de la tienda, y al final vuelve al ataque.</p></div></section>
+<section><h2>La analogía del portero que llama al dueño del apartamento antes de dejar pasar</h2><div class="analogia"><b>Imagínalo así</b><p>Llega un visitante a un edificio. El portero reconoce a la vecina del tercero y la deja pasar sin más. A un desconocido, llama al apartamento: «¿Lo esperas?». Si la dueña dice que sí, entra; si dice que no, no. Y si el dueño del apartamento no contesta, el portero decide qué hacer y asume las consecuencias.</p></div><div class="prose"><p>El portero es la tienda con su pasarela; el dueño del apartamento es el <b>emisor</b> (<i>issuer</i>), el banco que entregó la tarjeta. <b>3-D Secure</b> (<b>3DS</b>) es el protocolo con el que el comercio le pregunta al emisor, antes de cobrar, si quien compra es el titular. Lo publica <b>EMVCo</b> (la organización de las redes que mantiene las especificaciones EMV) y cada red lo ofrece con su nombre comercial.</p><p>Un poco de historia, verificable en los anuncios de EMVCo:</p><div class="tbl"><table><thead><tr><th>Versión</th><th>Publicada</th><th>Qué trajo</th></tr></thead><tbody><tr><td>3-D Secure 1</td><td>antes de 2016</td><td>una página del banco con contraseña, casi siempre olvidada; las grandes redes la apagaron en octubre de 2022</td></tr><tr><td>EMV 3DS 2.0</td><td>octubre de 2016</td><td>datos del dispositivo, pensada también para aplicaciones móviles</td></tr><tr><td>EMV 3DS 2.1.0</td><td>31 de octubre de 2017</td><td>las redes dejaron de admitirla en septiembre de 2024</td></tr><tr><td>EMV 3DS 2.2.0</td><td>14 de diciembre de 2018</td><td>exenciones de la norma europea, autenticación iniciada por el comercio y desacoplada</td></tr><tr><td>EMV 3DS 2.3.1</td><td>29 de septiembre de 2022</td><td>más datos, verificación fuera de banda y confirmación segura de pago</td></tr></tbody></table></div><p><a href="https://aaramirez.github.io/banca/16-pasarelas-de-pago.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 16</a> resume las piezas y los estados; aquí se ven los mensajes, los datos y las decisiones por dentro.</p></div></section>
+<section><h2>Los tres dominios: comercio y adquirente, red, y emisor</h2><div class="prose"><p>El «3-D» son <b>tres dominios</b> (<i>three domains</i>): tres territorios con responsable y reglas propios, que se hablan solo por mensajes definidos.</p></div><figure class="fig fig-arquitectura" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 640 300" role="img" aria-label="Los tres dominios de 3-D Secure: el del adquirente y el comercio, con la tienda y el servidor 3DS; el de interoperabilidad, con el directorio de la red; y el del emisor, con el servidor de control de acceso y el titular.">
+<defs><marker id="pp08-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp08-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp08-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp08-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp08-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp08-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp08-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="8" y="8" width="184" height="282" rx="10" class="d-sis"/>
+<text x="100" y="30" text-anchor="middle" class="t t-b" style="font-size:12px">Dominio del adquirente</text>
+<rect x="228" y="8" width="184" height="282" rx="10" class="d-inet"/>
+<text x="320" y="30" text-anchor="middle" class="t t-b" style="font-size:12px">Dominio de la red</text>
+<rect x="448" y="8" width="184" height="282" rx="10" class="d-oper"/>
+<text x="540" y="30" text-anchor="middle" class="t t-b" style="font-size:12px">Dominio del emisor</text>
+<rect x="24" y="52" width="152" height="50" rx="8" class="c-apl"/>
+<text x="100.0" y="73.2" text-anchor="middle" class="t t-b" style="font-size:12px">Comercio</text>
+<text x="100.0" y="89.2" text-anchor="middle" class="t" style="font-size:12px">Barro y Telar</text>
+<rect x="24" y="140" width="152" height="50" rx="8" class="c-tra"/>
+<text x="100.0" y="161.2" text-anchor="middle" class="t t-b" style="font-size:12px">Servidor 3DS</text>
+<text x="100.0" y="177.2" text-anchor="middle" class="t" style="font-size:12px">Pasarela Ejemplo</text>
+<rect x="244" y="140" width="152" height="50" rx="8" class="c-red"/>
+<text x="320.0" y="161.2" text-anchor="middle" class="t t-b" style="font-size:12px">Directorio (DS)</text>
+<text x="320.0" y="177.2" text-anchor="middle" class="t" style="font-size:12px">de la red</text>
+<rect x="464" y="140" width="152" height="50" rx="8" class="c-enl"/>
+<text x="540.0" y="161.2" text-anchor="middle" class="t t-b" style="font-size:12px">ACS del emisor</text>
+<text x="540.0" y="177.2" text-anchor="middle" class="t" style="font-size:12px">Procesadora Ejemplo</text>
+<rect x="464" y="226" width="152" height="50" rx="8" class="c-fis"/>
+<text x="540.0" y="247.2" text-anchor="middle" class="t t-b" style="font-size:12px">Titular</text>
+<text x="540.0" y="263.2" text-anchor="middle" class="t" style="font-size:12px">Patricia</text>
+<path d="M100 104 L100 136" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp08-1-g)"/>
+<path d="M178 165 L240 165" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp08-1-tra)"/>
+<path d="M398 165 L460 165" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp08-1-red)"/>
+<path d="M540 224 L540 194" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp08-1-enl)"/>
+<text x="320" y="214" text-anchor="middle" class="t" style="font-size:11.5px">Cada dominio tiene su</text>
+<text x="320" y="230" text-anchor="middle" class="t" style="font-size:11.5px">responsable y sus reglas</text>
+</svg></div><figcaption><b>Quién vive en cada dominio.</b> El comercio y su pasarela (dominio del adquirente), el directorio de la red (dominio de interoperabilidad) y el emisor con su titular (dominio del emisor). Ninguno necesita ver los sistemas del otro: solo intercambian mensajes.</figcaption></figure><div class="prose"><p>Esta separación importa por una razón práctica: la tienda no decide si la clienta es quien dice ser y el emisor no ve las páginas de la tienda. Cada uno responde por lo suyo, y eso permite decir quién paga cuando algo falla.</p></div></section>
+<section><h2>Las piezas: servidor 3DS, servidor de directorio y servidor de control de acceso (ACS) del emisor</h2><div class="prose"><div class="tbl"><table><thead><tr><th>Pieza</th><th>En inglés</th><th>Quién la opera</th><th>Qué hace</th></tr></thead><tbody><tr><td><b>Servidor 3DS</b></td><td><i>3DS Server</i></td><td>la pasarela o el comercio</td><td>arma la petición, la envía y entrega el resultado a la tienda</td></tr><tr><td><b>Servidor de directorio</b></td><td><i>Directory Server</i>, DS</td><td>la red de tarjetas</td><td>sabe qué emisor y qué ACS atienden cada rango de números</td></tr><tr><td><b>Servidor de control de acceso</b></td><td><i>Access Control Server</i>, ACS</td><td>el emisor o su procesador</td><td>puntúa el riesgo, decide y, si hace falta, muestra el desafío</td></tr></tbody></table></div><p>En el caso, Procesadora Ejemplo opera el ACS de Banco Ejemplo, y el servidor 3DS es de Pasarela Ejemplo. El servidor 3DS pregunta de antemano al directorio qué rangos participan y qué versión admiten, con mensajes de <b>preparación</b> (<b>PReq</b> y <b>PRes</b>, <i>Preparation Request</i> y <i>Response</i>), para no preguntar en cada compra.</p></div></section>
+<section><h2>Sin fricción y con desafío: los datos del dispositivo y la decisión del emisor</h2><div class="prose"><p>El mensaje central es la <b>AReq</b> (<i>Authentication Request</i>, petición de autenticación). La idea de 3DS 2 es enviar mucho contexto para que el emisor decida sin molestar. Un primer paso es el <b>método 3DS</b> (<i>3DS Method</i>): antes de la AReq, el ACS carga una página en un marco oculto que lee datos del equipo.</p><p>Parte de lo que viaja en la AReq de la primera venta, la de Patricia el 1 de octubre (formato simplificado, identificadores ficticios):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "messageType": "AReq",  "messageVersion": "2.2.0",</span>
+<span class="ln">  "threeDSServerTransID": "8f3c2a10-5b7e-4d91-a6c4-2e9d0b17c5a8",</span>
+<span class="ln">  "deviceChannel": "02",                        (02 = navegador)</span>
+<span class="ln">  "purchaseAmount": "4200", "purchaseCurrency": "840", "purchaseExponent": "2",</span>
+<span class="ln">  "purchaseDate": "20271002014000",             (UTC: 21:40 local del día 1)</span>
+<span class="ln">  "merchantName": "Barro y Telar", "mcc": "5970",</span>
+<span class="ln">  "browserLanguage": "es", "browserScreenWidth": "393", "browserScreenHeight": "852",</span>
+<span class="ln">  "browserColorDepth": "24", "browserTZ": "240",</span>
+<span class="ln">  "browserUserAgent": "Mozilla/5.0 (…)", "browserIP": "203.0.113.45",</span>
+<span class="ln">  "shipIndicator": "01"                         (envío a la dirección del titular)</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El <b>MCC</b> (<i>Merchant Category Code</i>, código de categoría del comercio) 5970 es el de las tiendas de arte y artesanías. La respuesta es la <b>ARes</b> (<i>Authentication Response</i>, respuesta de autenticación), con el campo <code>transStatus</code>:</p><div class="tbl"><table><thead><tr><th><code>transStatus</code></th><th>Significa</th><th>Qué pasa</th></tr></thead><tbody><tr><td><code>Y</code></td><td>autenticado</td><td>se autoriza</td></tr><tr><td><code>N</code></td><td>no autenticado</td><td>no se autoriza</td></tr><tr><td><code>U</code></td><td>no se pudo (por ejemplo, el ACS no responde)</td><td>decide el comercio: la pasarela puede pedir la autorización sin autenticar</td></tr><tr><td><code>A</code></td><td>intento: hubo prueba de que se intentó, sin participación del emisor</td><td>se puede autorizar</td></tr><tr><td><code>C</code></td><td>se requiere desafío</td><td>se abre la ventana del ACS</td></tr><tr><td><code>D</code></td><td>desafío por un canal aparte (<b>desacoplado</b>, <i>decoupled</i>), desde la versión 2.2</td><td>se espera el resultado</td></tr><tr><td><code>R</code></td><td>rechazado por el emisor</td><td>no autorizar ni reintentar</td></tr><tr><td><code>I</code></td><td>solo informativo: el emisor acepta la preferencia pedida por el comercio, desde la 2.2</td><td>se sigue sin desafío</td></tr></tbody></table></div></div><figure class="fig fig-flujo" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 600 412" role="img" aria-label="Secuencia de 3-D Secure sin fricción de la primera venta: el navegador carga la página de método del ACS, el servidor 3DS envía la AReq al directorio, este la reenvía al ACS, que responde ARes con estado Y, y la pasarela pide la autorización con el CAVV y el ECI.">
+<defs><marker id="pp08-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp08-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp08-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp08-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp08-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp08-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp08-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10.0" y="8" width="130" height="48" rx="8" class="c-fis"/>
+<text x="75.0" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">Teléfono</text>
+<text x="75.0" y="44.2" text-anchor="middle" class="t" style="font-size:12px">de Patricia</text>
+<line x1="75.0" y1="56" x2="75.0" y2="406" class="vida"/>
+<rect x="160.0" y="8" width="130" height="48" rx="8" class="c-tra"/>
+<text x="225.0" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">Servidor 3DS</text>
+<line x1="225.0" y1="56" x2="225.0" y2="406" class="vida"/>
+<rect x="310.0" y="8" width="130" height="48" rx="8" class="c-red"/>
+<text x="375.0" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">Directorio</text>
+<line x1="375.0" y1="56" x2="375.0" y2="406" class="vida"/>
+<rect x="460.0" y="8" width="130" height="48" rx="8" class="c-enl"/>
+<text x="525.0" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">ACS del</text>
+<text x="525.0" y="44.2" text-anchor="middle" class="t" style="font-size:12px">emisor</text>
+<line x1="525.0" y1="56" x2="525.0" y2="406" class="vida"/>
+<text x="300" y="87" text-anchor="middle" class="t" style="font-size:11.5px">① método 3DS (marco oculto)</text>
+<path d="M79.0 94 L521.0 94" style="fill:none;stroke:var(--c-fis);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp08-2-fis)"/>
+<text x="150" y="133" text-anchor="middle" class="t" style="font-size:11.5px">② datos del navegador</text>
+<path d="M79.0 140 L221.0 140" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp08-2-fis)"/>
+<text x="300" y="179" text-anchor="middle" class="t" style="font-size:11.5px">③ AReq</text>
+<path d="M229.0 186 L371.0 186" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp08-2-tra)"/>
+<text x="450" y="225" text-anchor="middle" class="t" style="font-size:11.5px">④ AReq</text>
+<path d="M379.0 232 L521.0 232" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp08-2-red)"/>
+<text x="450" y="271" text-anchor="middle" class="t" style="font-size:11.5px">⑤ ARes: Y, CAVV, ECI 05</text>
+<path d="M521.0 278 L379.0 278" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp08-2-g)"/>
+<text x="300" y="317" text-anchor="middle" class="t" style="font-size:11.5px">⑥ ARes</text>
+<path d="M371.0 324 L229.0 324" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp08-2-g)"/>
+<rect x="165" y="350" width="420" height="28" rx="6" class="caja"/>
+<text x="375" y="368.5" text-anchor="middle" class="t" style="font-size:11.5px">⑦ autorización con CAVV y ECI</text>
+</svg></div><figcaption><b>Sin fricción.</b> El emisor contesta <code>Y</code> de inmediato con un código de prueba. La titular no escribe nada: solo ve una rueda girando un instante. ① corre oculto, ③ y ④ son la misma pregunta que atraviesa la red, y ⑦ va por el camino normal de la autorización.</figcaption></figure><div class="prose"><p>Mientras dura esta consulta, el cobro aparece en la <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación) de Pasarela Ejemplo como <code>requiere_autenticacion</code> (<a href="04-la-api-de-pagos.html">cap. 4</a>), aunque después resulte sin fricción. Si el ACS no responde (<code>U</code>), la pasarela puede pedir la autorización sin autenticar: la venta sigue, pero el fraude queda del lado del comercio.</p><p>Cuando hay éxito, la ARes trae dos pruebas que viajan en la autorización:</p><ul><li>el <b>valor de autenticación</b> (<i>authentication value</i>), 28 caracteres que ligan la prueba a esa compra; Visa lo llama <b>CAVV</b> (<i>Cardholder Authentication Verification Value</i>, valor de verificación de la autenticación del titular) y Mastercard, AAV (<i>Accountholder Authentication Value</i>);</li><li>el <b>ECI</b> (<i>Electronic Commerce Indicator</i>, indicador de comercio electrónico), dos dígitos que resumen el resultado: en Visa <code>05</code> autenticado, <code>06</code> intento y <code>07</code> sin autenticar; en Mastercard <code>02</code>, <code>01</code> y <code>00</code>.</li></ul><p>La primera venta: Patricia ya era clienta conocida del ACS de su banco y el monto es bajo, así que la respuesta fue <code>Y</code> con ECI <code>05</code>. El cobro <code>PE-9C2D10</code> se autorizó con la prueba adjunta (autorización <code>615093</code>). El 15-10, al guardar la tarjeta para la suscripción, el mismo banco sí pidió el desafío (<a href="05-pagos-recurrentes.html">cap. 5</a>).</p><p>La tienda también puede <b>opinar</b>. En la AReq va un indicador de preferencia (<code>threeDSRequestorChallengeInd</code>): sin preferencia, sin desafío, pido desafío o el desafío es obligatorio. El emisor la escucha, pero <b>decide él</b>.</p><p>Juega a ser el emisor: cambia el equipo, la dirección o la hora y mira cuándo deja pasar y cuándo pregunta.</p></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El flujo 3DS</h3></div><p class="hint">Configura la compra y el dispositivo, predice si habrá desafío y sigue cada mensaje entre servidor 3DS, directorio y ACS. Cuando haya desafío, decides también qué hace quien está al otro lado.</p><style>
+[id="08-lab-1"] .pp08a-op{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+[id="08-lab-1"] .pp08a-op label{display:grid;gap:4px;font:500 .86rem var(--f-display)}
+[id="08-lab-1"] select{font:500 .9rem var(--f-display);padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);max-width:100%}
+[id="08-lab-1"] .pp08a-m{border-left:4px solid var(--line);padding:4px 10px;font:500 .86rem var(--f-display)}
+[id="08-lab-1"] .pp08a-m b{font-family:var(--f-mono)}
+[id="08-lab-1"] .pp08a-m.tra{border-color:var(--c-tra)}
+[id="08-lab-1"] .pp08a-m.red{border-color:var(--c-red)}
+[id="08-lab-1"] .pp08a-m.enl{border-color:var(--c-enl)}
+[id="08-lab-1"] .pp08a-m.fis{border-color:var(--c-fis)}
+[id="08-lab-1"] .pp08a-l{display:grid;gap:6px}
+</style>
+<div class="pp08a-op">
+<label>Monto de la compra<select id="pp08a-mo"><option value="42">42,00</option><option value="185">185,00</option><option value="640">640,00</option></select></label>
+<label>Dispositivo<select id="pp08a-di"><option value="0">El teléfono de siempre</option><option value="1">Un equipo que el emisor no conoce</option></select></label>
+<label>Dirección de entrega<select id="pp08a-dr"><option value="0">La habitual</option><option value="1">Nueva</option></select></label>
+<label>Hora y lugar de conexión<select id="pp08a-ho"><option value="0">21:40, donde suele estar</option><option value="1">03:10, desde otro país</option></select></label>
+<label>Cuenta del cliente en la tienda<select id="pp08a-cu"><option value="0">Antigua, con compras</option><option value="1">Creada hoy</option></select></label>
+<label>El emisor<select id="pp08a-em"><option value="ok">Participa y responde</option><option value="sin">No participa en 3DS</option><option value="cae">No responde (caído)</option></select></label>
+</div>
+<p class="hint">Predice qué decidirá el emisor antes de avanzar.</p>
+<div class="btns" id="pp08a-pr"><button type="button" data-p="Y">Sin fricción</button><button type="button" data-p="C">Desafío</button><button type="button" data-p="O">Otra cosa</button></div>
+<div class="pp08a-l" id="pp08a-l" aria-live="polite"></div>
+<div class="btns" id="pp08a-b"></div>
+<div class="readout texto" id="pp08a-r" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un ACS de juguete</h3></div><p>En la carpeta <code>pasarelas-de-pago</code> del <a href="01-el-mapa-del-pago-en-linea.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda como <code>acs08.py</code>. Las reglas y los pesos son inventados; un emisor real usa modelos mucho más ricos, con historial de la tarjeta y del equipo.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Un ACS de juguete: puntúa el riesgo y contesta un estado de 3-D Secure.</span>
+<span class="ln"></span>
+<span class="ln">def puntaje(compra):</span>
+<span class="ln">    p = 0</span>
+<span class="ln">    if compra["monto"] &gt;= 640:</span>
+<span class="ln">        p += 30</span>
+<span class="ln">    elif compra["monto"] &gt;= 185:</span>
+<span class="ln">        p += 15</span>
+<span class="ln">    p += 35 * compra["equipo_nuevo"]</span>
+<span class="ln">    p += 20 * compra["direccion_nueva"]</span>
+<span class="ln">    p += 25 * compra["hora_o_pais_raro"]</span>
+<span class="ln">    p += 15 * compra["cuenta_nueva"]</span>
+<span class="ln">    return p</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def decidir(compra, emisor="responde"):</span>
+<span class="ln">    if emisor == "no participa":</span>
+<span class="ln">        return "A", "06", "intento: la tienda puede autorizar"</span>
+<span class="ln">    if emisor == "no responde":</span>
+<span class="ln">        return "U", "07", "no se pudo: decide el comercio"</span>
+<span class="ln">    p = puntaje(compra)</span>
+<span class="ln">    if p &gt;= 90:</span>
+<span class="ln">        return "R", "-", "rechazada: no autorizar ni reintentar"</span>
+<span class="ln">    if p &gt;= 30:</span>
+<span class="ln">        return "C", "-", "desafío"</span>
+<span class="ln">    return "Y", "05", "sin fricción"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def compra(monto, equipo=0, direccion=0, hora=0, cuenta=0):</span>
+<span class="ln">    return {"monto": monto, "equipo_nuevo": equipo, "direccion_nueva": direccion,</span>
+<span class="ln">            "hora_o_pais_raro": hora, "cuenta_nueva": cuenta}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">casos = [("Patricia, 1-10, collar", compra(42)),</span>
+<span class="ln">         ("Equipo nuevo, 185", compra(185, equipo=1)),</span>
+<span class="ln">         ("Dirección nueva y cuenta de hoy", compra(42, direccion=1, cuenta=1)),</span>
+<span class="ln">         ("Todo raro, 640", compra(640, 1, 1, 1, 1))]</span>
+<span class="ln"></span>
+<span class="ln">for nombre, c in casos:</span>
+<span class="ln">    estado, eci, texto = decidir(c)</span>
+<span class="ln">    print(f"{nombre:32} puntos={puntaje(c):3}  transStatus={estado}  ECI={eci:2}  {texto}")</span>
+<span class="ln"></span>
+<span class="ln">for emisor in ("no participa", "no responde"):</span>
+<span class="ln">    estado, eci, texto = decidir(compra(42), emisor)</span>
+<span class="ln">    print(f"Emisor que {emisor:21} transStatus={estado}  ECI={eci}  {texto}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 45 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python acs08.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Sube el umbral del desafío de 30 a 40 (en <code>decidir</code>) y predice qué casos cambian.</span></li><li><span>Agrega una regla para una compra de 1,00 repetida y decide cuántos puntos vale.</span></li></ol><p><b>Qué observar:</b> salen <code>Y</code> para Patricia, <code>C</code> para el equipo nuevo y para la dirección nueva con cuenta del día, y <code>R</code> cuando todo es raro. Con el umbral en 40, la dirección nueva con cuenta del día (35 puntos) pasa a <code>Y</code>. Cambiar un umbral mueve dinero: desafiar más frena fraude y también ventas.</p></div></section>
+<section><h2>El desafío: clave de un solo uso, aprobación en la app o biometría</h2><div class="prose"><p>Si la ARes dice <code>C</code>, la pasarela recibe la dirección del ACS y el navegador abre una ventana (un marco) contra él. La petición es la <b>CReq</b> (<i>Challenge Request</i>) y la respuesta final, la <b>CRes</b> (<i>Challenge Response</i>). El emisor comunica el resultado al servidor 3DS por el directorio con la <b>RReq</b> (<i>Results Request</i>), que se contesta con la <b>RRes</b> (<i>Results Response</i>).</p></div><figure class="fig fig-flujo" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 600 550" role="img" aria-label="Secuencia de 3-D Secure con desafío: la AReq obtiene una ARes con estado C; el navegador envía la CReq directo al ACS, el titular responde, el ACS manda la RReq por el directorio, el servidor 3DS confirma con RRes y el ACS devuelve la CRes al navegador.">
+<defs><marker id="pp08-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp08-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp08-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp08-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp08-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp08-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp08-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10.0" y="8" width="130" height="48" rx="8" class="c-fis"/>
+<text x="75.0" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">Teléfono</text>
+<line x1="75.0" y1="56" x2="75.0" y2="544" class="vida"/>
+<rect x="160.0" y="8" width="130" height="48" rx="8" class="c-tra"/>
+<text x="225.0" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">Servidor 3DS</text>
+<line x1="225.0" y1="56" x2="225.0" y2="544" class="vida"/>
+<rect x="310.0" y="8" width="130" height="48" rx="8" class="c-red"/>
+<text x="375.0" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">Directorio</text>
+<line x1="375.0" y1="56" x2="375.0" y2="544" class="vida"/>
+<rect x="460.0" y="8" width="130" height="48" rx="8" class="c-enl"/>
+<text x="525.0" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">ACS</text>
+<line x1="525.0" y1="56" x2="525.0" y2="544" class="vida"/>
+<text x="375" y="87" text-anchor="middle" class="t" style="font-size:11.5px">① AReq (por el directorio)</text>
+<path d="M229.0 94 L521.0 94" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp08-3-tra)"/>
+<text x="375" y="133" text-anchor="middle" class="t" style="font-size:11.5px">② ARes: C y dirección del ACS</text>
+<path d="M521.0 140 L229.0 140" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp08-3-g)"/>
+<text x="150" y="179" text-anchor="middle" class="t" style="font-size:11.5px">③ abre el desafío</text>
+<path d="M221.0 186 L79.0 186" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp08-3-g)"/>
+<text x="300" y="225" text-anchor="middle" class="t" style="font-size:11.5px">④ CReq</text>
+<path d="M79.0 232 L521.0 232" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp08-3-fis)"/>
+<rect x="15" y="258" width="570" height="28" rx="6" class="caja"/>
+<text x="300" y="276.5" text-anchor="middle" class="t" style="font-size:11.5px">⑤ el titular prueba quién es</text>
+<text x="450" y="317" text-anchor="middle" class="t" style="font-size:11.5px">⑥ RReq: resultado</text>
+<path d="M521.0 324 L379.0 324" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp08-3-enl)"/>
+<text x="300" y="363" text-anchor="middle" class="t" style="font-size:11.5px">⑦ RReq</text>
+<path d="M371.0 370 L229.0 370" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp08-3-red)"/>
+<text x="375" y="409" text-anchor="middle" class="t" style="font-size:11.5px">⑧ RRes (por el directorio)</text>
+<path d="M229.0 416 L521.0 416" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp08-3-g)"/>
+<text x="300" y="455" text-anchor="middle" class="t" style="font-size:11.5px">⑨ CRes: cerrado</text>
+<path d="M521.0 462 L79.0 462" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp08-3-g)"/>
+<rect x="165" y="488" width="120" height="28" rx="6" class="caja"/>
+<text x="225" y="506.5" text-anchor="middle" class="t" style="font-size:11.5px">autoriza o no</text>
+</svg></div><figcaption><b>Con desafío.</b> ④ y ⑨ van directo entre el teléfono y el ACS; la tienda no ve qué escribe la titular. El resultado oficial no es el que dice el navegador, sino la RReq que llega por el directorio (⑥ y ⑦).</figcaption></figure><div class="prose"><p>Lo que el emisor puede pedir:</p><div class="tbl"><table><thead><tr><th>Prueba</th><th>Qué es</th><th>Punto débil</th></tr></thead><tbody><tr><td><b>Clave de un solo uso</b> (<i>one-time password</i>, <b>OTP</b>) por mensaje de texto</td><td>un código que se escribe en la ventana</td><td>se puede pedir por engaño o desviar con un cambio de SIM (<i>Subscriber Identity Module</i>, el chip de la línea del teléfono)</td></tr><tr><td><b>Aprobación en la app</b> del banco (fuera de banda, <i>out-of-band</i>)</td><td>una notificación muestra monto y comercio y se aprueba</td><td>cansancio: aprobar sin leer</td></tr><tr><td><b>Biometría</b> del teléfono</td><td>huella o rostro que desbloquea la aprobación</td><td>el banco no recibe tu cara; confía en el equipo</td></tr><tr><td><b>Llave de acceso</b> (<i>passkey</i>) y confirmación segura de pago (<i>Secure Payment Confirmation</i>, desde 2.3.1)</td><td>el navegador confirma con una clave ligada al sitio</td><td>requiere equipo y emisor que la admitan</td></tr></tbody></table></div><p>Cómo se compara cada prueba, con sus engaños, está en <a href="https://aaramirez.github.io/banca-digital/04-autenticacion-fuerte.html" target="_blank" rel="noopener">Banca digital, cap. 4</a>. El desafío debe mostrar <b>cuánto</b> y <b>a quién</b> se paga, para que la titular sepa qué aprueba.</p><p>Si la titular cierra la ventana, el estado no llega a <code>Y</code>: la compra se pierde. Cada desafío cuesta algunas ventas, y ahí está el equilibrio que se juega abajo.</p></div></section>
+<section><h2>Exenciones y autenticación reforzada (SCA) de PSD2 como referencia pública</h2><div class="prose"><p>El país del caso no está en la Unión Europea, pero su norma es la referencia más citada. La <b>PSD2</b> (<i>Second Payment Services Directive</i>, segunda directiva de servicios de pago, Directiva (UE) 2015/2366) exige la <b>autenticación reforzada del cliente</b> (<i>Strong Customer Authentication</i>, <b>SCA</b>), es decir, dos factores de familias distintas, en los pagos electrónicos que inicia el pagador. El detalle está en el <b>Reglamento Delegado (UE) 2018/389</b>, aplicable desde el 14 de septiembre de 2019. Sus exenciones más usadas en línea:</p><div class="tbl"><table><thead><tr><th>Exención (artículo)</th><th>Condición, resumida</th></tr></thead><tbody><tr><td>Beneficiario de confianza (13)</td><td>la titular añadió al comercio a su lista, con autenticación al hacerlo</td></tr><tr><td>Pagos recurrentes (14)</td><td>serie del mismo monto y mismo beneficiario; se autentica al crearla</td></tr><tr><td>Monto bajo (16)</td><td>hasta 30 euros, mientras la suma desde la última autenticación no pase de 100 euros o no haya más de cinco seguidas</td></tr><tr><td>Pagos corporativos (17)</td><td>procesos dedicados solo a empresas, aceptados por el supervisor</td></tr><tr><td>Análisis de riesgo (18)</td><td>hasta 100, 250 o 500 euros si la tasa de fraude del proveedor no supera 0,13 %, 0,06 % o 0,01 % en tarjetas, y el análisis en tiempo real no ve señales raras</td></tr></tbody></table></div><p>Además, algunos pagos quedan <b>fuera del ámbito</b>: los que inicia el comercio sin la titular presente (<b>MIT</b>, <i>Merchant-Initiated Transaction</i>, operación iniciada por el comercio; <a href="05-pagos-recurrentes.html">cap. 5</a>) y los de correo o teléfono. Una exención la puede <b>pedir</b> el proveedor de pagos del comercio; el emisor puede no concederla y desafiar igual. Las exenciones reducen fricción y también trasladan riesgo, como se ve a continuación.</p></div></section>
+<section><h2>El cambio de responsabilidad: quién paga el fraude después de autenticar</h2><div class="prose"><p><b>Cambio de responsabilidad</b> (<i>liability shift</i>) significa que, si la compra se autenticó y luego resulta fraudulenta, la pérdida pasa del comercio al emisor. En la PSD2, por ejemplo, si el comercio o su proveedor no aceptan la autenticación reforzada, deben resarcir el daño (artículo 74). En el resto del mundo lo fijan las reglas de cada red.</p></div><figure class="fig fig-comparacion" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 640 250" role="img" aria-label="Quién paga un fraude según lo que pasó con 3-D Secure: autenticada o intentada, el emisor; sin autenticar, con exención pedida por el comercio o el adquirente, o cobro iniciado por el comercio, el lado del comercio.">
+<defs><marker id="pp08-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp08-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp08-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp08-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp08-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp08-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp08-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="8" y="8" width="200" height="34" rx="8" class="caja"/>
+<text x="108.0" y="29.2" text-anchor="middle" class="t t-b" style="font-size:12px">Qué pasó</text>
+<rect x="224" y="8" width="110" height="34" rx="8" class="caja"/>
+<text x="279.0" y="29.2" text-anchor="middle" class="t t-b" style="font-size:12px">ECI típico</text>
+<rect x="350" y="8" width="282" height="34" rx="8" class="caja"/>
+<text x="491.0" y="29.2" text-anchor="middle" class="t t-b" style="font-size:12px">Fraude: quién suele pagarlo</text>
+<rect x="8" y="52" width="200" height="34" rx="6" class="caja"/>
+<text x="108" y="73" text-anchor="middle" class="t" style="font-size:11.5px">Autenticada (Y)</text>
+<rect x="224" y="52" width="110" height="34" rx="6" class="caja"/>
+<text x="279" y="73" text-anchor="middle" class="t t-mono" style="font-size:11.5px">05 / 02</text>
+<rect x="350" y="52" width="282" height="34" rx="6" class="c-enl"/>
+<text x="491" y="73" text-anchor="middle" class="t t-b" style="font-size:11.5px">Emisor</text>
+<rect x="8" y="90" width="200" height="34" rx="6" class="caja"/>
+<text x="108" y="111" text-anchor="middle" class="t" style="font-size:11.5px">Intento (A)</text>
+<rect x="224" y="90" width="110" height="34" rx="6" class="caja"/>
+<text x="279" y="111" text-anchor="middle" class="t t-mono" style="font-size:11.5px">06 / 01</text>
+<rect x="350" y="90" width="282" height="34" rx="6" class="c-enl"/>
+<text x="491" y="111" text-anchor="middle" class="t t-b" style="font-size:11.5px">Emisor, según la red</text>
+<rect x="8" y="128" width="200" height="34" rx="6" class="caja"/>
+<text x="108" y="149" text-anchor="middle" class="t" style="font-size:11.5px">Sin autenticar (U)</text>
+<rect x="224" y="128" width="110" height="34" rx="6" class="caja"/>
+<text x="279" y="149" text-anchor="middle" class="t t-mono" style="font-size:11.5px">07 / 00</text>
+<rect x="350" y="128" width="282" height="34" rx="6" class="c-fis"/>
+<text x="491" y="149" text-anchor="middle" class="t t-b" style="font-size:11.5px">Comercio, por su adquirente</text>
+<rect x="8" y="166" width="200" height="34" rx="6" class="caja"/>
+<text x="108" y="180" text-anchor="middle" class="t" style="font-size:11px">Exención pedida por el lado</text>
+<text x="108" y="194" text-anchor="middle" class="t" style="font-size:11px">del comercio</text>
+<rect x="224" y="166" width="110" height="34" rx="6" class="caja"/>
+<text x="279" y="187" text-anchor="middle" class="t t-mono" style="font-size:11.5px">07</text>
+<rect x="350" y="166" width="282" height="34" rx="6" class="c-fis"/>
+<text x="491" y="187" text-anchor="middle" class="t t-b" style="font-size:11.5px">Comercio o adquirente</text>
+<rect x="8" y="204" width="200" height="34" rx="6" class="caja"/>
+<text x="108" y="218" text-anchor="middle" class="t" style="font-size:11px">Cobro iniciado por el</text>
+<text x="108" y="232" text-anchor="middle" class="t" style="font-size:11px">comercio (MIT)</text>
+<rect x="224" y="204" width="110" height="34" rx="6" class="caja"/>
+<text x="279" y="225" text-anchor="middle" class="t t-mono" style="font-size:11.5px">varía</text>
+<rect x="350" y="204" width="282" height="34" rx="6" class="c-fis"/>
+<text x="491" y="225" text-anchor="middle" class="t t-b" style="font-size:11.5px">Comercio, salvo regla de la red</text>
+</svg></div><figcaption><b>El patrón habitual.</b> Las dos primeras filas trasladan el fraude al emisor; las tres últimas lo dejan del lado del comercio. Las reglas cambian por red, país y tipo de tarjeta.</figcaption></figure><div class="prose"><p>Lo que <b>no</b> cubre: un reclamo porque el producto no llegó, llegó dañado o el cargo se duplicó. La autenticación prueba quién pagó, no que la tienda cumplió. Las disputas y sus plazos están en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/12-contracargos.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 12</a>.</p></div><figure class="fig fig-flujo" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 660 282" role="img" aria-label="Qué hace la tienda según el estado que devuelve 3-D Secure: Y y A continúan a la autorización; C y D abren o esperan un desafío; N y R detienen la compra; U es una falla que el comercio decide; I indica que el emisor aceptó la preferencia sin desafiar.">
+<defs><marker id="pp08-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp08-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp08-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp08-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp08-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp08-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp08-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="240" y="6" width="180" height="40" rx="8" class="c-tra"/>
+<text x="330.0" y="30.2" text-anchor="middle" class="t t-b" style="font-size:12px">transStatus</text>
+<path d="M330 48 C330 100 70 90 70 140" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp08-4-g)"/>
+<rect x="8" y="144" width="124" height="72" rx="8" class="c-enl"/>
+<text x="70.0" y="168.2" text-anchor="middle" class="t t-b" style="font-size:12px">Y o A</text>
+<text x="70.0" y="184.2" text-anchor="middle" class="t" style="font-size:12px">autorizar con</text>
+<text x="70.0" y="200.2" text-anchor="middle" class="t" style="font-size:12px">CAVV y ECI</text>
+<path d="M330 48 C330 100 200 90 200 140" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp08-4-g)"/>
+<rect x="138" y="144" width="124" height="72" rx="8" class="c-apl"/>
+<text x="200.0" y="168.2" text-anchor="middle" class="t t-b" style="font-size:12px">C o D</text>
+<text x="200.0" y="184.2" text-anchor="middle" class="t" style="font-size:12px">desafío en</text>
+<text x="200.0" y="200.2" text-anchor="middle" class="t" style="font-size:12px">pantalla o aparte</text>
+<path d="M330 48 C330 100 330 90 330 140" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp08-4-g)"/>
+<rect x="268" y="144" width="124" height="72" rx="8" class="caja"/>
+<text x="330.0" y="168.2" text-anchor="middle" class="t t-b" style="font-size:12px">I</text>
+<text x="330.0" y="184.2" text-anchor="middle" class="t" style="font-size:12px">sigue sin</text>
+<text x="330.0" y="200.2" text-anchor="middle" class="t" style="font-size:12px">desafío</text>
+<path d="M330 48 C330 100 460 90 460 140" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp08-4-g)"/>
+<rect x="398" y="144" width="124" height="72" rx="8" class="c-fis"/>
+<text x="460.0" y="168.2" text-anchor="middle" class="t t-b" style="font-size:12px">U</text>
+<text x="460.0" y="184.2" text-anchor="middle" class="t" style="font-size:12px">no se pudo:</text>
+<text x="460.0" y="200.2" text-anchor="middle" class="t" style="font-size:12px">decide el comercio</text>
+<path d="M330 48 C330 100 590 90 590 140" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp08-4-g)"/>
+<rect x="528" y="144" width="124" height="72" rx="8" class="c-red"/>
+<text x="590.0" y="168.2" text-anchor="middle" class="t t-b" style="font-size:12px">N o R</text>
+<text x="590.0" y="184.2" text-anchor="middle" class="t" style="font-size:12px">no autorizar;</text>
+<text x="590.0" y="200.2" text-anchor="middle" class="t" style="font-size:12px">R: no insistir</text>
+<path d="M70 218 L70 248" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp08-4-g)"/>
+<text x="70" y="268" text-anchor="middle" class="t t-b" style="font-size:13px">autorizar</text>
+<path d="M200 218 L200 248" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp08-4-g)"/>
+<text x="200" y="268" text-anchor="middle" class="t t-b" style="font-size:13px">esperar</text>
+<path d="M330 218 L330 248" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp08-4-g)"/>
+<text x="330" y="268" text-anchor="middle" class="t t-b" style="font-size:13px">autorizar</text>
+<path d="M460 218 L460 248" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp08-4-g)"/>
+<text x="460" y="268" text-anchor="middle" class="t t-b" style="font-size:13px">decidir</text>
+<path d="M590 218 L590 248" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp08-4-g)"/>
+<text x="590" y="268" text-anchor="middle" class="t t-b" style="font-size:13px">detener</text>
+</svg></div><figcaption><b>Qué hace la tienda con cada estado.</b> <code>Y</code> y <code>A</code> siguen a la autorización; <code>C</code> y <code>D</code> esperan la respuesta del desafío; <code>N</code> y <code>R</code> la detienen; con <code>U</code> el comercio decide y asume el riesgo.</figcaption></figure><div class="prose"><p>Mueve ahora la palanca que más discuten los comercios: cuántas compras desafiar.</p></div><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fricción contra fraude</h3></div><p class="hint">Mil compras de 45,00. Elige qué fracción se desafía, cuántos intentos son fraudulentos y cuántos clientes abandonan; apuesta primero cuántos se pierden si desafías todo y compara quién paga cada fraude.</p><style>
+[id="08-lab-2"] .pp08b-bar{display:grid;gap:8px}
+[id="08-lab-2"] .pp08b-f{display:grid;grid-template-columns:minmax(0,11rem) 1fr auto;gap:8px;align-items:center;font:500 .82rem var(--f-display)}
+[id="08-lab-2"] .pp08b-t{height:14px;background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+[id="08-lab-2"] .pp08b-t i{display:block;height:100%}
+[id="08-lab-2"] .pp08b-f span:last-child{font-family:var(--f-mono)}
+[id="08-lab-2"] label.pp08b-c{font:500 .86rem var(--f-display)}
+[id="08-lab-2"] input[type=number]{width:6rem;font:600 1rem var(--f-mono);padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+@media(max-width:480px){[id="08-lab-2"] .pp08b-f{grid-template-columns:1fr auto}[id="08-lab-2"] .pp08b-t{grid-column:1/-1;order:3}}
+</style>
+<div class="ctls">
+<label class="ctl">Compras que se desafían<output id="pp08b-x-o"></output><input type="range" id="pp08b-x" min="0" max="100" step="1" value="10"></label>
+<label class="ctl">Intentos fraudulentos<output id="pp08b-f-o"></output><input type="range" id="pp08b-f" min="0" max="50" step="1" value="10"></label>
+<label class="ctl">Clientes que abandonan el desafío<output id="pp08b-a-o"></output><input type="range" id="pp08b-a" min="0" max="50" step="1" value="12"></label>
+</div>
+<label class="pp08b-c"><input type="checkbox" id="pp08b-e"> Las no desafiadas piden exención (la tienda o su adquirente asume el riesgo)</label>
+<p class="hint">Son 1 000 compras de 45,00. Antes de simular, apuesta: ¿cuántos clientes legítimos se pierden si desafías las 1 000?</p>
+<div class="btns"><input type="number" id="pp08b-g" min="0" max="1000" aria-label="Tu apuesta de clientes perdidos" placeholder="apuesta"><button type="button" class="primary" id="pp08b-go">Simular el mes</button></div>
+<div class="pp08b-bar" id="pp08b-v" aria-live="polite"></div>
+<div class="readout texto" id="pp08b-r" aria-live="polite"><span>Los resultados aparecen al simular.</span></div></div></section>
+<section><h2>Ataques de prueba de tarjetas (<i>card testing</i>): bots, límites y cuándo exigir 3-D Secure (los motores antifraude están en Motores antifraude)</h2><div class="prose"><p>Un <b>ataque de prueba de tarjetas</b> (<i>card testing</i>) usa una tienda como banco de pruebas: el atacante tiene miles de tarjetas robadas y quiere saber cuáles viven. Prefiere montos pequeños, que pasan sin llamar la atención. OWASP, una fundación de seguridad de aplicaciones, lo cataloga como la amenaza automatizada <b>OAT-001</b> (<i>carding</i>).</p><p>La noche del 12 de diciembre en Barro y Telar:</p></div><figure class="fig fig-flujo" id="08-diagrama-6"><div class="lienzo"><svg viewBox="0 0 640 250" role="img" aria-label="Línea de tiempo del ataque del 12 de diciembre: de 02:14 a 02:31 un robot hace 460 intentos de 1,00 y 41 se aprueban; a las 02:31 se activan las reglas; de 02:31 a 02:51 hace 540 intentos más y ninguno pasa; el lunes a las 09:00 se anulan las 41 autorizaciones.">
+<defs><marker id="pp08-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp08-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp08-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp08-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp08-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp08-6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp08-6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<line x1="20" y1="140" x2="620" y2="140" class="ln"/>
+<rect x="40.0" y="70.8" width="11" height="67.2" class="c-tra"/>
+<rect x="54.1" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="68.1" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="82.2" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="96.2" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="110.3" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="124.3" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="138.4" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="152.4" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="166.5" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="180.5" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="194.6" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="208.6" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="222.7" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="236.8" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="250.8" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="264.9" y="73.2" width="11" height="64.8" class="c-tra"/>
+<rect x="278.9" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="293.0" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="307.0" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="321.1" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="335.1" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="349.2" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="363.2" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="377.3" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="391.4" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="405.4" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="419.5" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="433.5" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="447.6" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="461.6" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="475.7" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="489.7" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="503.8" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="517.8" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="531.9" y="73.2" width="11" height="64.8" class="caja"/>
+<rect x="545.9" y="73.2" width="11" height="64.8" class="caja"/>
+<line x1="40.0" y1="46" x2="40.0" y2="148" class="ln ln-d"/>
+<text x="40" y="164" text-anchor="middle" class="t t-mono" style="font-size:12px">02:14</text>
+<line x1="278.9" y1="46" x2="278.9" y2="148" class="ln ln-d"/>
+<text x="279" y="164" text-anchor="middle" class="t t-mono" style="font-size:12px">02:31</text>
+<line x1="560.0" y1="46" x2="560.0" y2="148" class="ln ln-d"/>
+<text x="560" y="164" text-anchor="middle" class="t t-mono" style="font-size:12px">02:51</text>
+<text x="159" y="30" text-anchor="middle" class="t t-b" style="font-size:12px">460 intentos, 41 aprobados</text>
+<text x="419" y="30" text-anchor="middle" class="t t-b" style="font-size:12px">540 intentos, 0 aprobados</text>
+<text x="279" y="184" text-anchor="middle" class="t t-b" style="font-size:12px">① 02:31: se activan las reglas</text>
+<text x="320" y="214" text-anchor="middle" class="t" style="font-size:12px">② lunes 13 a las 09:00: se anulan las 41 autorizaciones (41,00)</text>
+<text x="320" y="236" text-anchor="middle" class="t t-m" style="font-size:11.5px">Altura: intentos por minuto</text>
+</svg></div><figcaption><b>El ataque en el reloj.</b> Entre las 02:14 y las 02:31 el robot hizo 460 intentos y 41 se aprobaron. Desde las 02:31 siguió con otros 540 y no pasó ninguno. Las 41 autorizaciones se anularon el lunes a las 09:00; nunca se capturaron.</figcaption></figure><div class="prose"><p>Las señales que había: muchos pagos de 1,00 seguidos, una tasa de rechazo muy por encima de lo normal (41 aprobados de 460), compradores sin historia y una hora rara. Las reglas que Pasarela Ejemplo activó a las 02:31 fueron tres:</p><ol class="steps"><li><span><b>Cerrar el producto</b> de 1,00 (desde entonces Barro y Telar no tiene productos de menos de 10,00).</span></li><li><span><b>Limitar a 5 intentos por dispositivo por hora.</b></span></li><li><span><b>Exigir 3-D Secure</b> en todo pago: el robot no puede aprobar en la app de la titular.</span></li></ol><p>Ninguna sola es perfecta. El límite por dispositivo se esquiva simulando más dispositivos; el producto cerrado, cambiando de producto; y algún emisor puede aprobar sin desafiar. Las defensas se suman, y por eso la documentación pública de pasarelas recomienda combinarlas con pruebas de que hay una persona (<b>CAPTCHA</b>, <i>Completely Automated Public Turing test to tell Computers and Humans Apart</i>, prueba automática para distinguir personas de programas), límites de velocidad y monitoreo. Los modelos que puntúan cada intento son otro tema: <a href="https://aaramirez.github.io/antifraude/temario.html" target="_blank" rel="noopener">Motores antifraude</a>. La defensa de la página contra programas y scripts está en <a href="https://aaramirez.github.io/seguridad-informatica/07-inyeccion-y-web.html" target="_blank" rel="noopener">Seguridad informática</a>.</p></div><div class="lab" id="08-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ataque de prueba de tarjetas</h3></div><p class="hint">Un robot lanza mil pagos de 1,00. Activa límites, desafíos y bloqueos, mueve el minuto en que reaccionas y el número de dispositivos del robot, predice cuántas tarjetas pasan y lanza el ataque.</p><style>
+[id="08-lab-3"] .pp08c-c{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 .86rem var(--f-display)}
+[id="08-lab-3"] input[type=number]{width:6rem;font:600 1rem var(--f-mono);padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="08-lab-3"] .pp08c-g{display:flex;align-items:flex-end;gap:2px;height:110px;border-bottom:1px solid var(--muted)}
+[id="08-lab-3"] .pp08c-g div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0}
+[id="08-lab-3"] .pp08c-g i{display:block;background:var(--line)}
+[id="08-lab-3"] .pp08c-g b{display:block;background:var(--warm)}
+[id="08-lab-3"] .pp08c-e{display:flex;justify-content:space-between;font:500 .74rem var(--f-mono);color:var(--muted)}
+</style>
+<div class="pp08c-c">
+<label><input type="checkbox" id="pp08c-pr"> Cerrar el producto de 1,00</label>
+<label><input type="checkbox" id="pp08c-d3"> Exigir 3-D Secure a todo pago</label>
+<label><input type="checkbox" id="pp08c-ad"> El robot se adapta y usa un producto de 10,00</label>
+</div>
+<div class="ctls">
+<label class="ctl">Intentos por dispositivo y hora<output id="pp08c-l-o"></output><input type="range" id="pp08c-l" min="0" max="50" step="1" value="0"></label>
+<label class="ctl">Dispositivos que simula el robot<output id="pp08c-n-o"></output><input type="range" id="pp08c-n" min="1" max="200" step="1" value="12"></label>
+<label class="ctl">Minuto en que activas las reglas<output id="pp08c-m-o"></output><input type="range" id="pp08c-m" min="0" max="37" step="1" value="0"></label>
+<label class="ctl">Emisores que aprueban sin desafiar<output id="pp08c-s-o"></output><input type="range" id="pp08c-s" min="0" max="50" step="1" value="5"></label>
+</div>
+<p class="hint">El robot lanza 1 000 pagos de 1,00 entre las 02:14 y las 02:51. Activa defensas, predice cuántas tarjetas robadas pasarán y lanza el ataque.</p>
+<div class="btns"><input type="number" id="pp08c-g" min="0" max="1000" aria-label="Tu predicción de pagos aprobados" placeholder="predigo"><button type="button" class="primary" id="pp08c-go">Lanzar el robot</button></div>
+<div class="pp08c-g" id="pp08c-ch" role="img" aria-label="Intentos y aprobados por minuto"></div>
+<div class="pp08c-e"><span>02:14</span><span>02:31</span><span>02:51</span></div>
+<div class="readout texto" id="pp08c-r" aria-live="polite"><span>Aún no hay ataque.</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Reconstruye el ataque y prueba defensas</h3></div><p>Con la misma carpeta y el entorno activado del <a href="01-el-mapa-del-pago-en-linea.html">cap. 1</a>, guarda como <code>ataque08.py</code>. Todo es simulado; no envía nada a la red.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Reconstruye el ataque del 12-12-2027 y prueba defensas.</span>
+<span class="ln">from collections import defaultdict</span>
+<span class="ln">from datetime import datetime, timedelta</span>
+<span class="ln"></span>
+<span class="ln">INICIO = datetime(2027, 12, 12, 2, 14)</span>
+<span class="ln">CORTE = datetime(2027, 12, 12, 2, 31)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def generar_intentos(dispositivos=12):</span>
+<span class="ln">    intentos = []</span>
+<span class="ln">    for i in range(1000):</span>
+<span class="ln">        if i &lt; 460:                      # 460 intentos de 02:14 a 02:31</span>
+<span class="ln">            cuando = INICIO + timedelta(seconds=i * 1020 / 460)</span>
+<span class="ln">        else:                            # 540 intentos de 02:31 a 02:51</span>
+<span class="ln">            cuando = CORTE + timedelta(seconds=(i - 460) * 1200 / 540)</span>
+<span class="ln">        # una tarjeta robada viva cada ~11 pruebas: 41 en las primeras 460</span>
+<span class="ln">        viva = (i * 41) // 460 != ((i + 1) * 41) // 460</span>
+<span class="ln">        intentos.append({"hora": cuando, "equipo": f"disp-{i % dispositivos:02d}",</span>
+<span class="ln">                         "monto": 1.00, "viva": viva})</span>
+<span class="ln">    return intentos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def correr(intentos, limite=None, cerrar_producto=False, exigir_3ds=False, desde=INICIO):</span>
+<span class="ln">    cuenta = defaultdict(int)            # (equipo, hora del reloj) -&gt; intentos</span>
+<span class="ln">    aprobados = frenados = 0</span>
+<span class="ln">    for it in intentos:</span>
+<span class="ln">        activa = it["hora"] &gt;= desde</span>
+<span class="ln">        if activa and cerrar_producto and it["monto"] &lt; 10:</span>
+<span class="ln">            frenados += 1</span>
+<span class="ln">            continue</span>
+<span class="ln">        if activa and limite:</span>
+<span class="ln">            clave = (it["equipo"], it["hora"].hour)</span>
+<span class="ln">            cuenta[clave] += 1</span>
+<span class="ln">            if cuenta[clave] &gt; limite:</span>
+<span class="ln">                frenados += 1</span>
+<span class="ln">                continue</span>
+<span class="ln">        if activa and exigir_3ds:</span>
+<span class="ln">            continue                     # el robot no puede resolver el desafío</span>
+<span class="ln">        aprobados += it["viva"]</span>
+<span class="ln">    return aprobados, frenados</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">intentos = generar_intentos()</span>
+<span class="ln">antes = sum(1 for i in intentos if i["hora"] &lt; CORTE)</span>
+<span class="ln">print(f"Intentos: {len(intentos)}  antes de 02:31: {antes}  después: {len(intentos) - antes}")</span>
+<span class="ln">for nombre, kw in [("Sin defensas", {}),</span>
+<span class="ln">                   ("Lo que pasó (reglas desde 02:31)",</span>
+<span class="ln">                    {"limite": 5, "cerrar_producto": True, "exigir_3ds": True, "desde": CORTE}),</span>
+<span class="ln">                   ("Solo límite de 5 por equipo y hora, desde el inicio", {"limite": 5}),</span>
+<span class="ln">                   ("Solo 3-D Secure desde el inicio", {"exigir_3ds": True})]:</span>
+<span class="ln">    ok, frenados = correr(intentos, **kw)</span>
+<span class="ln">    print(f"{nombre:52} aprobados={ok:3}  frenados={frenados}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 52 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Antes de correrlo, predice cuántos pagos aprueba el límite de 5 por sí solo. Luego ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python ataque08.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Compara con tu predicción.</span></li><li><span>Cambia <code>generar_intentos()</code> por <code>generar_intentos(dispositivos=200)</code> y compara.</span></li></ol><p><b>Qué observar:</b> sin defensas pasan 89 tarjetas; con las reglas desde las 02:31, las 41 de la historia; con solo el límite desde el inicio, 5 (12 dispositivos por 5 intentos son 60 pruebas). Con 200 dispositivos ese límite deja de servir. El 3-D Secure de la simulación es perfecto a propósito: en la realidad algún emisor podría aprobar sin desafiar.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Decide exenciones leyendo la norma</h3></div><p>Abre el <a href="https://eur-lex.europa.eu/eli/reg_del/2018/389/oj" target="_blank" rel="noopener">Reglamento Delegado (UE) 2018/389</a> en EUR-Lex (público y sin registro) y busca los artículos 16 y 18 y el anexo.</p><p>Para cada caso, escribe si la exención podría aplicar y por qué:</p><ol class="steps"><li><span>Una compra de 25 euros, la cuarta desde la última autenticación, que suma 80 euros.</span></li><li><span>Una compra de 25 euros que suma 120 euros desde la última autenticación y es la séptima.</span></li><li><span>Una compra de 200 euros de un proveedor con tasa de fraude de 0,05 % en tarjetas.</span></li></ol><p><b>Qué observar:</b> el caso 1 cumple el monto y la suma; el 2 falla la condición acumulada y la de cantidad; el 3 queda por debajo del umbral de 250 euros, que exige no superar 0,06 %, así que podría aplicar si además el análisis en tiempo real no ve señales raras. En todos, el emisor puede pedir el desafío igualmente.</p></div><div class="ml"><b>En la práctica</b><p>Un comercio pregunta «¿por qué rechazan mis ventas?». Antes de culpar al banco, mira el <code>transStatus</code>, el ECI y el código de respuesta: un <code>N</code> o <code>R</code> de autenticación no es lo mismo que un <code>05</code> de autorización. Para pruebas usa las tarjetas del <a href="04-la-api-de-pagos.html">cap. 4</a>: <code>4444 3333 2222 1111</code> se aprueba y <code>4444 3333 2222 3224</code> pide desafío.</p></div><div class="caso"><b>Un caso real</b><p>Una pasarela del mercado, como ejemplo, documenta en público cómo reconocer un ataque de prueba: un pico de pagos fallidos o bloqueados, muchas peticiones con errores y cobros de montos bajos con datos sin sentido. Su consejo es combinar defensas, porque una sola regla por dirección de red no alcanza. La lección para un comercio pequeño: un producto muy barato con pago abierto es una puerta que conviene vigilar.</p></div><div class="prose"><p><b>Lo que te llevas:</b> 3-D Secure le pregunta al emisor si conoce al cliente: autenticar traslada el fraude al emisor, desafiar de más espanta la venta.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué tres dominios dan nombre a 3-D Secure?</summary><p>El del comercio y adquirente, el de la red (interoperabilidad) y el del emisor.</p></details><details><summary>¿Qué mensaje lleva la pregunta del comercio al emisor y cuál trae la respuesta?</summary><p>AReq lleva el contexto de la compra y ARes trae el estado, con el valor de autenticación y el ECI si hubo éxito.</p></details><details><summary>¿Qué significa <code>transStatus</code> <code>A</code>?</summary><p>Que se intentó autenticar pero el emisor no participó; queda prueba del intento y la compra puede autorizarse.</p></details><details><summary>¿Quién recibe lo que escribe la titular en el desafío?</summary><p>El ACS del emisor, directamente; la tienda no lo ve.</p></details><details><summary>¿Por qué el comercio no debe confiar solo en lo que dice el navegador tras el desafío?</summary><p>El resultado oficial es la RReq que el ACS envía por el directorio.</p></details><details><summary>¿Protege 3-D Secure contra «no recibí el producto»?</summary><p>No: prueba quién pagó, no que el comercio entregó.</p></details><details><summary>¿Por qué un atacante elige pagos de 1,00?</summary><p>Para saber si la tarjeta vive sin levantar sospechas ni gastar el límite.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Por qué algunos CAPTCHA son invisibles para las personas?<small>Pista: busca «risk-based invisible captcha».</small></li><li>¿Cómo se identifica un <b>dispositivo</b> (su huella digital) y qué límites tiene por privacidad?<small>Pista: busca «browser fingerprinting privacy».</small></li><li>¿Qué es un <b>cambio de SIM</b> (<i>SIM swap</i>) y por qué debilita las claves por mensaje de texto?<small>Pista: busca «SIM swap fraud».</small></li><li>¿Cuánto tarda el emisor en contestar la AReq y qué pasa si se cumple el plazo?<small>Pista: busca los tiempos límite en la especificación EMV 3DS.</small></li><li>¿Qué productos de 3DS aprueba EMVCo y cómo se certifica un ACS?<small>Pista: mira la sección de productos aprobados de EMVCo.</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.emvco.com/emv-technologies/3-d-secure/" target="_blank" rel="noopener">EMVCo: 3-D Secure (inglés) <small>norma</small></a><a class="vid" href="https://emvco.com/wp-content/uploads/2022/11/EMV-3DS-2.3.1-press-release.pdf" target="_blank" rel="noopener">EMVCo: anuncio de la versión 2.3.1 (inglés, PDF) <small>lectura</small></a><a class="vid" href="https://docs.adyen.com/online-payments/3d-secure/api-reference/" target="_blank" rel="noopener">Adyen: estados y datos de 3-D Secure (inglés) <small>documentación de ejemplo</small></a><a class="vid" href="https://docs.stripe.com/disputes/prevention/card-testing" target="_blank" rel="noopener">Stripe: cómo protegerse de las pruebas de tarjetas (inglés) <small>guía de ejemplo</small></a><a class="vid" href="https://owasp.org/www-project-automated-threats-to-web-applications/assets/oats/EN/OAT-001_Carding.html" target="_blank" rel="noopener">OWASP: OAT-001 Carding (inglés) <small>referencia</small></a><a class="vid" href="https://eur-lex.europa.eu/eli/dir/2015/2366/oj" target="_blank" rel="noopener">Directiva (UE) 2015/2366, PSD2 <small>norma</small></a><a class="vid" href="https://eur-lex.europa.eu/eli/reg_del/2018/389/oj" target="_blank" rel="noopener">Reglamento Delegado (UE) 2018/389, autenticación reforzada <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let pred='',pasos=[],k=0,fin=null;
+  const v=x=>$('#pp08a-'+x).value;
+  function puntos(){return (+v('mo')>=640?30:+v('mo')>=185?15:0)+35*+v('di')+20*+v('dr')+25*+v('ho')+15*+v('cu');}
+  function decidir(){const e=v('em');if(e==='sin')return 'A';if(e==='cae')return 'U';const p=puntos();return p>=90?'R':p>=30?'C':'Y';}
+  const m=(c,t)=>({c,t});
+  function guion(st,resp){
+    const e=v('em');
+    const s=[m('fis','<b>Método 3DS</b>: '+(e==='sin'?'el emisor no participa, así que no hay página del ACS que cargar.':e==='cae'?'el ACS no responde y su página oculta no llega a cargar.':'el ACS carga una página oculta y lee datos del equipo.')),
+      m('tra','<b>AReq</b>: el servidor 3DS envía monto '+v('mo')+'00 (en centavos), moneda 840, dirección, datos del navegador y de la cuenta.'),
+      m('red','El <b>directorio</b> mira el rango del número'+(e==='sin'?': ese emisor no participa y no hay ACS al que reenviar.':e==='cae'?' e intenta reenviarla al ACS del emisor.':' y la reenvía al ACS del emisor.'))];
+    if(st==='A')s.push(m('red','El emisor no participa: el directorio o la red contesta <b>ARes: A</b> (intento), con prueba de que se intentó.'));
+    else if(st==='U')s.push(m('red','El ACS no contesta a tiempo: llega <b>ARes: U</b> (no se pudo).'));
+    else s.push(m('enl','El ACS puntúa el riesgo ('+puntos()+' de 125 en este simulador) y contesta <b>ARes: '+st+'</b>.'));
+    if(st==='C'&&resp){
+      s.push(m('fis','<b>CReq</b>: el teléfono abre la ventana del ACS.'),
+        m('enl',resp==='ok'?'El titular aprueba en su app con la huella.':resp==='mal'?'Falla la prueba de identidad (código equivocado).':'El titular cierra la ventana y no vuelve.'),
+        m('red','<b>RReq</b> y <b>RRes</b>: el ACS informa el resultado al servidor 3DS por el directorio.'),
+        m('fis','<b>CRes</b>: la ventana se cierra con el resultado <b>'+(resp==='ok'?'Y':'N')+'</b>.'));
+    }
+    return s;
+  }
+  function final(st){
+    const t={Y:['Autorizar con el CAVV y ECI 05','El fraude, si lo hubo, suele pagarlo el emisor.'],
+      A:['Autorizar con ECI 06 (intento)','Según las reglas de la red, el emisor suele asumir el fraude.'],
+      U:['La tienda decide si autoriza sin autenticar (ECI 07)','Si autoriza y era fraude, suele pagar el comercio.'],
+      N:['No autorizar: no autenticado','No hay venta ni pérdida por fraude.'],
+      R:['No autorizar ni reintentar: el emisor la rechazó','No hay venta.'],
+      X:['Compra abandonada: nada se autoriza','Se pierde la venta, sea quien sea el cliente.']}[st];
+    return '<span class="'+(st==='Y'||st==='A'?'ok':'warn')+'">'+t[0]+'.</span><span>'+t[1]+'</span>';
+  }
+  function reset(){pred='';pasos=[];k=0;fin=null;$('#pp08a-l').innerHTML='';$('#pp08a-r').innerHTML='<span>Sin decisión todavía.</span>';$('#pp08a-b').innerHTML='';document.querySelectorAll('#pp08a-pr button').forEach(b=>b.setAttribute('aria-pressed','false'));}
+  function pintar(){
+    $('#pp08a-l').innerHTML=pasos.slice(0,k).map((s,i)=>'<div class="pp08a-m '+s.c+'">'+(i+1)+'. '+s.t+'</div>').join('');
+    const st=fin;
+    if(k<pasos.length){$('#pp08a-b').innerHTML='<button type="button" class="primary" data-a="sig">Siguiente mensaje</button><button type="button" data-a="todo">Ver todos</button>';$('#pp08a-r').innerHTML='<span>Mensaje '+k+' de '+pasos.length+'.</span>';return;}
+    if(st==='C'&&!pasos.some(p=>p.t.includes('CReq'))){
+      $('#pp08a-b').innerHTML='<button type="button" data-a="ok">El titular aprueba</button><button type="button" data-a="mal">Falla la prueba</button><button type="button" data-a="ido">Abandona</button>';
+      $('#pp08a-r').innerHTML='<span class="warn">El emisor pide desafío: ¿qué hace quien está al otro lado?</span>';return;}
+    $('#pp08a-b').innerHTML='';
+    const real=decidir(),ok=pred===real||(pred==='O'&&real!=='Y'&&real!=='C');
+    const r=st==='C'?(pasos.some(p=>p.t.includes('no vuelve'))?'X':pasos.some(p=>p.t.includes('>Y<'))?'Y':'N'):st;
+    $('#pp08a-r').innerHTML='<span>'+(ok?'Acertaste: el emisor respondió '+real+'.':'No coincidió: el emisor respondió '+real+'.')+'</span>'+final(r);
+  }
+  $('#pp08a-pr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;reset();pred=b.dataset.p;b.setAttribute('aria-pressed','true');fin=decidir();pasos=guion(fin);k=1;pintar();});
+  $('#pp08a-b').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+    if(a==='sig')k++;else if(a==='todo')k=pasos.length;else{pasos=guion(fin,a);k++;}pintar();});
+  ['mo','di','dr','ho','cu','em'].forEach(x=>$('#pp08a-'+x).addEventListener('change',reset));
+  reset();
+})();
+</script>
+<script>
+(function(){
+  const {$,fmt}=window.Lab;
+  let visto=false;
+  const x=()=>+$('#pp08b-x').value/100,f=()=>+$('#pp08b-f').value/1000,a=()=>+$('#pp08b-a').value/100;
+  const din=n=>(n*45).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:true}).replace(/\./g,' ');
+  function calc(xx,ff,ab){
+    const N=1000,fraude=Math.round(N*ff),legit=N-fraude,des=Math.round(N*xx);
+    const fDes=Math.round(fraude*(1-Math.pow(1-xx,4)));
+    const fParado=Math.round(fDes*0.95),fPasa=fraude-fParado;
+    const legDes=Math.max(0,des-fDes),perdidos=Math.round(legDes*ab);
+    const fPasaSin=fraude-fDes,fPasaDes=fDes-fParado;
+    return {fraude,legit,fParado,fPasa,perdidos,fPasaSin,fPasaDes,vendidos:legit-perdidos};
+  }
+  function pinta(){
+    $('#pp08b-x-o').textContent=$('#pp08b-x').value+' %';$('#pp08b-f-o').textContent=fmt(f()*100,1).replace('.',',')+' %';$('#pp08b-a-o').textContent=$('#pp08b-a').value+' %';
+    if(!visto)return;
+    const c=calc(x(),f(),a()),ex=$('#pp08b-e').checked;
+    const comercio=ex?c.fPasaSin:0,emisor=c.fPasa-comercio;
+    const filas=[['Clientes legítimos que compran',c.vendidos,1000,'var(--good)'],['Clientes legítimos perdidos',c.perdidos,1000,'var(--warm)'],['Fraudes detenidos',c.fParado,Math.max(c.fraude,1),'var(--c-enl)'],['Fraude que paga el emisor',emisor,Math.max(c.fraude,1),'var(--c-apl)'],['Fraude que paga el comercio',comercio,Math.max(c.fraude,1),'var(--c-red)']];
+    $('#pp08b-v').innerHTML=filas.map(([n,v,m,col])=>'<div class="pp08b-f"><span>'+n+'</span><div class="pp08b-t"><i style="width:'+(100*v/m).toFixed(1)+'%;background:'+col+'"></i></div><span>'+v+'</span></div>').join('');
+    const g=$('#pp08b-g').value;
+    const todos=calc(1,f(),a()).perdidos;
+    $('#pp08b-r').innerHTML='<span>Ventas legítimas: '+din(c.vendidos)+' · ventas perdidas por abandono: '+din(c.perdidos)+'</span><span>Fraude pagado por el comercio: '+din(comercio)+' · por el emisor: '+din(emisor)+'</span>'+
+      '<span class="'+(g!==''&&Math.abs(+g-todos)<=10?'ok':'')+'">Si desafías todo se pierden '+todos+' clientes legítimos'+(g!==''?'; apostaste '+Math.trunc(+g)+'.':'.')+'</span>';
+  }
+  $('#pp08b-go').addEventListener('click',()=>{visto=true;pinta();});
+  ['x','f','a'].forEach(k=>$('#pp08b-'+k).addEventListener('input',pinta));
+  $('#pp08b-e').addEventListener('change',pinta);
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let visto=false;
+  const n=id=>+$('#pp08c-'+id).value;
+  const ck=id=>$('#pp08c-'+id).checked;
+  function sim(){
+    const M=n('m'),L=n('l'),D=n('n'),S=n('s')/100;
+    const porMin=m=>m<17?Math.floor(460/17)+(m<460%17?1:0):Math.floor(540/20)+(m-17<540%20?1:0);
+    const barras=[];let intento=0,permitidos=0,probados=0,aprob=0,acum=0,bProd=0,bLim=0,b3ds=0,sinFr=0;
+    for(let m=0;m<37;m++){
+      const t=porMin(m);let pasa=t;const activa=m>=M;
+      if(activa&&ck('pr')&&!ck('ad')){bProd+=pasa;pasa=0;}
+      if(activa&&L>0){const cabe=Math.max(0,D*L-permitidos),p=Math.min(pasa,cabe);bLim+=pasa-p;pasa=p;permitidos+=p;}
+      let ok=0;
+      const antes=Math.floor(probados*41/460);probados+=pasa;const validas=Math.floor(probados*41/460)-antes;
+      if(activa&&ck('d3')){acum+=validas*S;ok=Math.floor(acum);acum-=ok;b3ds+=validas-ok;}
+      else ok=validas;
+      aprob+=ok;intento+=t;barras.push([t,ok]);
+    }
+    return {intento,aprob,bProd,bLim,b3ds,barras};
+  }
+  function salidas(){
+    $('#pp08c-l-o').textContent=n('l')===0?'sin límite':n('l');$('#pp08c-n-o').textContent=n('n');
+    const h=2*60+14+n('m');$('#pp08c-m-o').textContent=n('m')===37?'nunca':'0'+Math.floor(h/60)+':'+String(h%60).padStart(2,'0');
+    $('#pp08c-s-o').textContent=n('s')+' %';
+  }
+  function pinta(){
+    salidas();if(!visto)return;
+    const r=sim(),g=$('#pp08c-g').value;
+    $('#pp08c-ch').innerHTML=r.barras.map(([t,ok])=>'<div><i style="height:'+((t-ok)*3)+'px"></i><b style="height:'+(ok*3)+'px"></b></div>').join('');
+    $('#pp08c-r').innerHTML='<span class="big">Aprobados: '+r.aprob+' de '+r.intento+'</span>'+
+      '<span>Frenados por producto cerrado: '+r.bProd+' · por límite: '+r.bLim+' · tarjetas vivas detenidas por 3DS: '+r.b3ds+'</span>'+
+      (g!==''?'<span class="'+(Math.abs(+g-r.aprob)<=3?'ok':'warn')+'">Predijiste '+Math.trunc(+g)+'.</span>':'')+
+      '<span>Barra gris: intentos; roja: aprobados.</span>';
+  }
+  $('#pp08c-go').addEventListener('click',()=>{visto=true;pinta();});
+  ['l','n','m','s','pr','d3','ad'].forEach(k=>$('#pp08c-'+k).addEventListener('input',pinta));
+  ['pr','d3','ad'].forEach(k=>$('#pp08c-'+k).addEventListener('change',pinta));
+  salidas();
+})();
+</script>
+</body>
+</html>

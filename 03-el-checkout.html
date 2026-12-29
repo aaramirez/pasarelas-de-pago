@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El checkout · Pasarelas de pago · Pasarelas de pago</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El pago en línea de punta a punta, contado para cualquier área: pasarelas, PSP y agregadores, el *checkout* y la API de pagos, los pagos recurrentes, los otros medios de pago, la tokenización, 3-D Secure, la conciliación del comercio, los *marketplaces* y la orquestación entre varios adquirentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="el-checkout">
+<header class="topbar"><a class="brand" href="index.html">Pasarelas de <b>pago</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 11</span><h1>El <i>checkout</i>: la página donde se gana o se pierde la venta</h1><p class="lede">Lunes 13 de septiembre de 2027. Leandro arma la página de pago de Barro y Telar. Puede hacerla de varias formas, y cada una cambia lo que ve el cliente y lo que toca la tienda.</p><p class="descargas"><a href="03-el-checkout.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Lunes 13 de septiembre de 2027. <b>Leandro Ugueto</b> se sienta con <b>Jacinta Albornoz</b> frente a la computadora. La tienda ya tiene catálogo, carrito y alta como subcomercio de Pasarela Ejemplo. Falta la última pantalla: el <b>checkout</b> (la pantalla o las pantallas de pago), donde el cliente escribe su tarjeta y toca «Pagar».</p><p>Jacinta quiere que se vea como el resto de la tienda, «con mis colores, sin saltos raros». Leandro le advierte que esa decisión también define cuánto trabajo de seguridad le toca a ella. Las dos cosas están atadas.</p></div></section>
+<section><h2>La analogía de la caja del supermercado: si la fila es larga, el cliente deja el carrito</h2><div class="analogia"><b>Imagínalo así</b><p>En un supermercado, si la caja pide nombre, dirección, teléfono y fecha de nacimiento antes de cobrar, y la fila se alarga, mucha gente deja el carrito. En una tienda en línea pasa lo mismo, pero nadie ve la fila: solo se ve un carrito abandonado.</p></div><div class="prose"><p>La <b>conversión</b> (<i>conversion rate</i>) es la proporción de personas que, habiendo empezado a pagar, terminan. Cada campo, cada paso y cada error que no se entiende la baja. Y la seguridad suele tirar en la otra dirección: pedir más datos y comprobaciones. Un buen <i>checkout</i> consigue las dos cosas: pide poco y protege mucho.</p><p>La segunda pregunta es qué sistemas ven el número de la tarjeta. Antes de leer las opciones, predícelo.</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arma el <i>checkout</i></h3></div><p class="hint">Elige una forma de pedir la tarjeta, marca qué partes de la tienda reciben o pueden leer lo que se escribe en el formulario legítimo y pulsa «Comprobar». Luego mete un script malicioso en la página y mira qué puede hacer con cada opción.</p><style>
+[id="03-lab-1"] .pp03a-ch{display:grid;gap:6px;font:500 .88rem var(--f-display)}
+[id="03-lab-1"] .pp03a-ch label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:7px;padding:6px 9px}
+[id="03-lab-1"] .pp03a-ch label.pp03a-ok{border-color:var(--good);background:var(--good-soft)}
+[id="03-lab-1"] .pp03a-ch label.pp03a-mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="03-lab-1"] .pp03a-esq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;font:500 .84rem var(--f-display)}
+[id="03-lab-1"] .pp03a-caja{border:1.5px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:4px;align-content:start}
+[id="03-lab-1"] .pp03a-caja b{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+[id="03-lab-1"] .pp03a-caja em{font-style:normal;border:1px dashed var(--accent);border-radius:6px;padding:5px;text-align:center}
+</style>
+<div class="opciones">
+<label>Cómo se pide la tarjeta<select id="pp03a-op"><option value="alo">Página alojada (redirección)</option><option value="ifr">Campos incrustados (iframe)</option><option value="api">API directa por el servidor de la tienda</option></select></label>
+</div>
+<div class="pp03a-esq" id="pp03a-esq"></div>
+<fieldset style="border:0;padding:0;margin:0"><legend style="font:700 .86rem var(--f-display)">¿Qué partes de la tienda reciben o pueden leer lo que se escribe en el formulario legítimo?</legend>
+<div class="pp03a-ch">
+<label><input type="checkbox" data-s="0"> El código de la página de la tienda en el navegador</label>
+<label><input type="checkbox" data-s="1"> El servidor de la tienda</label>
+<label><input type="checkbox" data-s="2"> Los registros y copias de la tienda</label>
+<label><input type="checkbox" data-s="3"> Los scripts de terceros en la página (chat, analítica)</label>
+</div></fieldset>
+<label style="font:500 .88rem var(--f-display)"><input type="checkbox" id="pp03a-mal"> Se cuela un script malicioso en el sitio de la tienda</label>
+<div class="btns"><button type="button" class="primary" id="pp03a-ver">Comprobar</button></div>
+<div class="readout texto" id="pp03a-r" aria-live="polite"></div></div></section>
+<section><h2>Página alojada y redirección: la tienda nunca toca la tarjeta</h2><div class="prose"><p>Con la <b>página alojada</b> (<i>hosted payment page</i>), la tienda crea el cobro y <b>redirige</b> al cliente a una página que sirve la pasarela, en su propio dominio. El cliente paga allí y vuelve a la tienda. La tienda no recibe la tarjeta en ningún momento.</p></div><figure class="fig fig-flujo" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 460 362" role="img" aria-label="Secuencia de la página alojada: el navegador pide pagar a la tienda, la tienda crea el cobro en la pasarela y recibe una dirección, redirige el navegador, la tarjeta viaja solo del navegador a la pasarela, la pasarela devuelve al cliente a la tienda y después envía el aviso firmado.">
+<defs><marker id="pp03-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp03-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp03-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp03-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp03-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp03-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp03-1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp03-1-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="26.700000000000003" y="8" width="100" height="40" rx="8" class="c-apl"/>
+<text x="76.7" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11px">Navegador</text>
+<path d="M76.7 50 L76.7 356" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="180.0" y="8" width="100" height="40" rx="8" class="c-enl"/>
+<text x="230.0" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11px">Tienda</text>
+<path d="M230.0 50 L230.0 356" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="333.3" y="8" width="100" height="40" rx="8" class="c-tra"/>
+<text x="383.3" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11px">Pasarela</text>
+<path d="M383.3 50 L383.3 356" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<path d="M76.7 84 L230.0 84" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp03-1-apl)"/>
+<rect x="113.7" y="67.0" width="79.3" height="15" rx="3" style="fill:var(--card)"/>
+<text x="153.3" y="78" text-anchor="middle" class="t" style="font-size:11px">quiero pagar</text>
+<circle cx="90.7" cy="95" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="90.7" y="99" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<path d="M230.0 124 L383.3 124" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp03-1-enl)"/>
+<rect x="264.0" y="107.0" width="85.2" height="15" rx="3" style="fill:var(--card)"/>
+<text x="306.6" y="118" text-anchor="middle" class="t" style="font-size:11px">crea el cobro</text>
+<circle cx="244.0" cy="135" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="244.0" y="139" text-anchor="middle" class="t t-b" style="font-size:11px">2</text>
+<path d="M383.3 164 L230.0 164" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp03-1-tra)"/>
+<rect x="252.1" y="147.0" width="109.0" height="15" rx="3" style="fill:var(--card)"/>
+<text x="306.6" y="158" text-anchor="middle" class="t" style="font-size:11px">dirección de pago</text>
+<circle cx="369.3" cy="175" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="369.3" y="179" text-anchor="middle" class="t t-b" style="font-size:11px">3</text>
+<path d="M230.0 204 L76.7 204" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp03-1-enl)"/>
+<rect x="84.0" y="187.0" width="138.7" height="15" rx="3" style="fill:var(--card)"/>
+<text x="153.3" y="198" text-anchor="middle" class="t" style="font-size:11px">redirige a la pasarela</text>
+<circle cx="216.0" cy="215" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="216.0" y="219" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<path d="M76.7 244 L383.3 244" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp03-1-apl)"/>
+<rect x="205.2" y="227.0" width="49.6" height="15" rx="3" style="fill:var(--card)"/>
+<text x="230.0" y="238" text-anchor="middle" class="t" style="font-size:11px">tarjeta</text>
+<circle cx="90.7" cy="255" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="90.7" y="259" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+<path d="M383.3 284 L76.7 284" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp03-1-tra)"/>
+<rect x="172.5" y="267.0" width="114.9" height="15" rx="3" style="fill:var(--card)"/>
+<text x="230.0" y="278" text-anchor="middle" class="t" style="font-size:11px">vuelve a la tienda</text>
+<circle cx="369.3" cy="295" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="369.3" y="299" text-anchor="middle" class="t t-b" style="font-size:11px">6</text>
+<path d="M383.3 324 L230.0 324" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp03-1-tra)"/>
+<rect x="264.0" y="307.0" width="85.2" height="15" rx="3" style="fill:var(--card)"/>
+<text x="306.6" y="318" text-anchor="middle" class="t" style="font-size:11px">aviso: pagado</text>
+<circle cx="369.3" cy="335" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="369.3" y="339" text-anchor="middle" class="t t-b" style="font-size:11px">7</text>
+</svg></div><figcaption><b>La redirección.</b> La tienda pide un cobro, recibe una dirección y manda al cliente a ella. La tarjeta solo viaja entre el navegador y la pasarela. La vuelta a la tienda es para mostrar algo al cliente; el pago se confirma con el aviso de la pasarela.</figcaption></figure><div class="prose"><p>Ventajas: es la opción más rápida de montar y la que menos carga a la tienda con normas de seguridad. Desventajas: el cliente cambia de dirección y de diseño, y si la página de la pasarela se ve distinta, algunos desconfían. Además, <b>la vuelta al sitio no prueba nada</b>: el cliente puede cerrar la pestaña antes de volver o abrir la dirección de «gracias» a mano. El pedido se marca pagado con el aviso firmado (capítulo <a href="04-la-api-de-pagos.html">4</a>).</p></div></section>
+<section><h2>Campos incrustados (<i>iframes</i>) y SDK móvil: el diseño de la tienda con los datos en la pasarela</h2><div class="prose"><p>Un <b>iframe</b> (<i>inline frame</i>, marco incrustado) es una ventana dentro de una página que carga otra página, de otro dominio. Con <b>campos incrustados</b> (<i>hosted fields</i>), la tienda dibuja su página, pero las casillas del número, el vencimiento y el código viven en un marco servido por la pasarela.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es una ventanilla en el mostrador de la tienda que en realidad pertenece al banco: el cliente la ve como parte del local, pero el dependiente no puede meter la mano.</p></div><div class="prose"><p>El navegador protege el marco con la <b>política del mismo origen</b> (<i>same-origin policy</i>): el código de una página no puede leer lo que hay dentro de un marco de otro dominio. Cuando el cliente termina, el marco le entrega a la tienda un <b>token</b> (un sustituto del número, que en el capítulo <a href="07-tokenizacion.html">7</a> se explica a fondo), no la tarjeta.</p></div><figure class="fig fig-flujo" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 520 362" role="img" aria-label="Secuencia de los campos incrustados: el navegador carga la página de la tienda y dentro de ella un marco de la pasarela; el cliente escribe la tarjeta en el marco, que la envía a la pasarela; la pasarela devuelve un token al marco, el marco lo pasa a la página y la tienda cobra con el token.">
+<defs><marker id="pp03-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp03-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp03-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp03-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp03-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp03-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp03-2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp03-2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="15.0" y="8" width="100" height="40" rx="8" class="c-apl"/>
+<text x="65.0" y="24.8" text-anchor="middle" class="t t-b" style="font-size:11px">Página</text>
+<text x="65.0" y="39.1" text-anchor="middle" class="t" style="font-size:11px">de la tienda</text>
+<path d="M65.0 50 L65.0 356" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="145.0" y="8" width="100" height="40" rx="8" class="c-red"/>
+<text x="195.0" y="24.8" text-anchor="middle" class="t t-b" style="font-size:11px">Marco de</text>
+<text x="195.0" y="39.1" text-anchor="middle" class="t" style="font-size:11px">la pasarela</text>
+<path d="M195.0 50 L195.0 356" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="275.0" y="8" width="100" height="40" rx="8" class="c-tra"/>
+<text x="325.0" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11px">Pasarela</text>
+<path d="M325.0 50 L325.0 356" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="405.0" y="8" width="100" height="40" rx="8" class="c-enl"/>
+<text x="455.0" y="24.8" text-anchor="middle" class="t t-b" style="font-size:11px">Servidor</text>
+<text x="455.0" y="39.1" text-anchor="middle" class="t" style="font-size:11px">tienda</text>
+<path d="M455.0 50 L455.0 356" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<path d="M65.0 84 L195.0 84" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp03-2-apl)"/>
+<rect x="84.4" y="67.0" width="91.2" height="15" rx="3" style="fill:var(--card)"/>
+<text x="130.0" y="78" text-anchor="middle" class="t" style="font-size:11px">carga el marco</text>
+<circle cx="79.0" cy="95" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="79.0" y="99" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<rect x="85.0" y="106" width="220" height="24" rx="8" class="caja"/>
+<text x="195.0" y="122" text-anchor="middle" class="t" style="font-size:11px">el cliente escribe la tarjeta aquí</text>
+<path d="M195.0 164 L325.0 164" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp03-2-red)"/>
+<rect x="235.2" y="147.0" width="49.6" height="15" rx="3" style="fill:var(--card)"/>
+<text x="260.0" y="158" text-anchor="middle" class="t" style="font-size:11px">tarjeta</text>
+<circle cx="209.0" cy="175" r="9" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="209.0" y="179" text-anchor="middle" class="t t-b" style="font-size:11px">2</text>
+<path d="M325.0 204 L195.0 204" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp03-2-tra)"/>
+<rect x="241.2" y="187.0" width="37.7" height="15" rx="3" style="fill:var(--card)"/>
+<text x="260.0" y="198" text-anchor="middle" class="t" style="font-size:11px">token</text>
+<circle cx="311.0" cy="215" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="311.0" y="219" text-anchor="middle" class="t t-b" style="font-size:11px">3</text>
+<path d="M195.0 244 L65.0 244" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp03-2-red)"/>
+<rect x="87.4" y="227.0" width="85.2" height="15" rx="3" style="fill:var(--card)"/>
+<text x="130.0" y="238" text-anchor="middle" class="t" style="font-size:11px">solo el token</text>
+<circle cx="181.0" cy="255" r="9" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="181.0" y="259" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<path d="M65.0 284 L455.0 284" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp03-2-apl)"/>
+<rect x="214.4" y="267.0" width="91.2" height="15" rx="3" style="fill:var(--card)"/>
+<text x="260.0" y="278" text-anchor="middle" class="t" style="font-size:11px">pedido + token</text>
+<circle cx="79.0" cy="295" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="79.0" y="299" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+<path d="M455.0 324 L325.0 324" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp03-2-enl)"/>
+<rect x="341.4" y="307.0" width="97.1" height="15" rx="3" style="fill:var(--card)"/>
+<text x="390.0" y="318" text-anchor="middle" class="t" style="font-size:11px">cobra con token</text>
+<circle cx="441.0" cy="335" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="441.0" y="339" text-anchor="middle" class="t t-b" style="font-size:11px">6</text>
+</svg></div><figcaption><b>Campos incrustados.</b> La página es de la tienda, el marco es de la pasarela. La tarjeta va del marco a la pasarela y lo único que vuelve a la tienda es un token.</figcaption></figure><div class="prose"><p>Pero el marco no lo resuelve todo. Un atacante que consiga meter un <b>script</b> (programa que corre en la página) en el sitio de la tienda no puede leer el marco, pero sí puede <b>taparlo con un formulario falso</b> idéntico y copiar lo que el cliente escriba (<i>e-skimming</i>, robo de datos en la página). La forma de reducir ese riesgo es controlar qué scripts corren, con una <b>política de seguridad de contenido</b> (<b>CSP</b>, <i>Content Security Policy</i>): una cabecera que le dice al navegador desde qué dominios puede cargar programas y marcos.</p><div class="tbl"><table><thead><tr><th>Directiva de la CSP</th><th>Qué permite</th><th>Para qué sirve aquí</th></tr></thead><tbody><tr><td><code>script-src</code></td><td>de qué sitios se cargan programas</td><td>que solo corran los de la tienda y los aprobados</td></tr><tr><td><code>connect-src</code></td><td>a dónde pueden enviar datos los programas de la página (por ejemplo con <code>fetch</code>)</td><td>que un programa ajeno no mande la tarjeta a otro servidor (<code>form-action</code> no lo frena)</td></tr><tr><td><code>frame-src</code></td><td>qué marcos puede abrir la página</td><td>que el marco de pago solo venga de la pasarela</td></tr><tr><td><code>form-action</code></td><td>a dónde puede enviarse un formulario</td><td>que un formulario falso no envíe a otro sitio</td></tr><tr><td><code>frame-ancestors</code></td><td>quién puede meter esta página en un marco (la pone la pasarela)</td><td>que nadie más incruste los campos</td></tr></tbody></table></div><p>La inyección de programas en páginas web se trata en <a href="https://aaramirez.github.io/seguridad-informatica/07-inyeccion-y-web.html" target="_blank" rel="noopener">Seguridad informática, cap. 7</a>.</p><p>En el teléfono hay una opción paralela: el <b>SDK móvil</b> (<i>Software Development Kit</i>, paquete de desarrollo), una biblioteca de la pasarela que la app de la tienda incluye y que dibuja las casillas y manda la tarjeta, de modo que el código de la app no necesita tocarla (no hay un aislamiento como el del marco: una app maliciosa o mal hecha podría capturarla). Barro y Telar no tiene app: en el teléfono usa <b>la misma página web</b> con los mismos campos incrustados.</p></div></section>
+<section><h2>API directa: control total y alcance completo</h2><div class="prose"><p>Con la <b>API directa</b>, la tienda construye todo el formulario, recibe el número y lo manda desde su servidor a la pasarela por la <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones). El diseño es libre y no hay marcos.</p></div><figure class="fig fig-flujo" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 460 292" role="img" aria-label="Secuencia de la API directa: la tarjeta va del navegador al servidor de la tienda, que la anota o no en sus registros y la envía a la pasarela; la respuesta vuelve por el mismo camino.">
+<defs><marker id="pp03-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp03-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp03-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp03-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp03-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp03-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp03-3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp03-3-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="26.700000000000003" y="8" width="100" height="40" rx="8" class="c-apl"/>
+<text x="76.7" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11px">Navegador</text>
+<path d="M76.7 50 L76.7 286" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="180.0" y="8" width="100" height="40" rx="8" class="c-enl"/>
+<text x="230.0" y="24.8" text-anchor="middle" class="t t-b" style="font-size:11px">Servidor</text>
+<text x="230.0" y="39.1" text-anchor="middle" class="t" style="font-size:11px">de la tienda</text>
+<path d="M230.0 50 L230.0 286" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="333.3" y="8" width="100" height="40" rx="8" class="c-tra"/>
+<text x="383.3" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11px">Pasarela</text>
+<path d="M383.3 50 L383.3 286" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<path d="M76.7 84 L230.0 84" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#pp03-3-w)"/>
+<rect x="95.8" y="67.0" width="114.9" height="15" rx="3" style="fill:var(--card)"/>
+<text x="153.3" y="78" text-anchor="middle" class="t" style="font-size:11px">número, vence, CVC</text>
+<circle cx="90.7" cy="95" r="9" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="90.7" y="99" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<path d="M230.0 116 h22 v14 h-22" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#pp03-3-w)"/>
+<text x="258.0" y="126" text-anchor="start" class="t" style="font-size:11px">¿registro? ¿copia?</text>
+<circle cx="216.0" cy="123" r="9" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="216.0" y="127" text-anchor="middle" class="t t-b" style="font-size:11px">2</text>
+<path d="M230.0 168 L383.3 168" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#pp03-3-w)"/>
+<rect x="261.0" y="151.0" width="91.2" height="15" rx="3" style="fill:var(--card)"/>
+<text x="306.6" y="162" text-anchor="middle" class="t" style="font-size:11px">número + monto</text>
+<circle cx="244.0" cy="179" r="9" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="244.0" y="183" text-anchor="middle" class="t t-b" style="font-size:11px">3</text>
+<path d="M383.3 210 L230.0 210" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp03-3-tra)"/>
+<rect x="278.8" y="193.0" width="55.5" height="15" rx="3" style="fill:var(--card)"/>
+<text x="306.6" y="204" text-anchor="middle" class="t" style="font-size:11px">aprobado</text>
+<circle cx="369.3" cy="221" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="369.3" y="225" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<path d="M230.0 252 L76.7 252" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp03-3-enl)"/>
+<rect x="98.8" y="235.0" width="109.0" height="15" rx="3" style="fill:var(--card)"/>
+<text x="153.3" y="246" text-anchor="middle" class="t" style="font-size:11px">pedido confirmado</text>
+<circle cx="216.0" cy="263" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="216.0" y="267" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+</svg></div><figcaption><b>API directa.</b> La tarjeta pasa por el navegador y por el servidor de la tienda antes de llegar a la pasarela. Cada punto que la toca (servidor, registros, copias de respaldo) tiene que cumplir las normas completas.</figcaption></figure><div class="prose"><p>El problema es lo que toca el número: el servidor, la memoria, los <b>registros</b> (<i>logs</i>, las anotaciones que el programa escribe) si alguien imprime el pedido entero, las copias de respaldo y cualquier programa que corra en la página. Hay una variante intermedia, el <b>envío directo</b> (<i>direct post</i>): el formulario es de la tienda, pero el navegador envía los datos a la pasarela sin pasar por el servidor. Alivia al servidor, pero quien controle la página puede copiar la tarjeta. Para una tienda como Barro y Telar, la API directa sería un costo sin beneficio.</p></div></section>
+<section><h2>El alcance de PCI de cada opción, en una línea (los cuestionarios están en Cómo funciona un banco, cap. 22)</h2><div class="prose"><p><b>PCI DSS</b> (<i>Payment Card Industry Data Security Standard</i>, estándar de seguridad de datos de la industria de tarjetas) se aplica a todo lo que guarde, procese o transmita datos de tarjeta; muchos comercios se validan con un <b>SAQ</b> (<i>Self-Assessment Questionnaire</i>, cuestionario de autoevaluación). En una línea por opción:</p><div class="tbl"><table><thead><tr><th>Opción</th><th>SAQ habitual</th><th>Qué toca la tienda</th></tr></thead><tbody><tr><td>Página alojada con redirección</td><td>SAQ A</td><td>nada de la tarjeta</td></tr><tr><td>Campos incrustados (<i>iframe</i>)</td><td>SAQ A, si la tienda confirma que su sitio no es susceptible a ataques de scripts</td><td>la página que envuelve el marco</td></tr><tr><td>Envío directo desde el navegador</td><td>SAQ A-EP</td><td>la página que construye el formulario</td></tr><tr><td>API directa por el servidor</td><td>SAQ D</td><td>servidor, registros y redes</td></tr></tbody></table></div><p>El cambio más reciente: PCI DSS 4.0.1 exige desde el 31 de marzo de 2025 inventariar y autorizar los scripts de las páginas de pago y detectar cambios en ellas (requisitos 6.4.3 y 11.6.1). En enero de 2025 el consejo que mantiene la norma quitó esos requisitos del SAQ A y añadió, a cambio, un criterio de elegibilidad: el comercio debe confirmar que su sitio no es susceptible a ataques de scripts. Según la <a href="https://blog.pcisecuritystandards.org/faq-clarifies-new-saq-a-eligibility-criteria-for-e-commerce-merchants" target="_blank" rel="noopener">aclaración del consejo</a>, ese criterio se aplica a las páginas con un marco incrustado y no a las que redirigen. El comercio puede cumplirlo con controles como los de esos requisitos o pidiendo confirmación a su proveedor. <b>Quien confirma qué cuestionario corresponde es el adquirente</b> (o el facilitador); el detalle está en <a href="https://aaramirez.github.io/banca/22-estandares-de-seguridad.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 22</a>.</p><p>Leandro elige <b>campos incrustados</b>: Jacinta conserva su diseño, la tarjeta no pasa por su tienda y el cuestionario es el SAQ A, a cambio de cuidar sus scripts.</p></div><figure class="fig fig-comparacion" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 500 290" role="img" aria-label="Cuánto de la tienda entra al alcance de PCI según la forma de pedir la tarjeta: con redirección casi nada; con campos incrustados, la página que envuelve el marco; con envío directo, la página que arma el formulario; con API directa, todo: página, servidor, registros y redes.">
+<defs><marker id="pp03-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp03-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp03-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp03-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp03-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp03-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp03-4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp03-4-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="198" y="18" text-anchor="middle" class="t t-b" style="font-size:11.5px">Página</text>
+<text x="278" y="18" text-anchor="middle" class="t t-b" style="font-size:11.5px">Servidor</text>
+<text x="358" y="18" text-anchor="middle" class="t t-b" style="font-size:11.5px">Registros</text>
+<text x="438" y="18" text-anchor="middle" class="t t-b" style="font-size:11.5px">Redes</text>
+<text x="8" y="48" text-anchor="start" class="t t-b" style="font-size:11.5px">Página alojada</text>
+<text x="8" y="64" text-anchor="start" class="t" style="font-size:11px">SAQ A</text>
+<rect x="162" y="30" width="74" height="40" rx="6" class="c-enl"/>
+<text x="199.0" y="54.1" text-anchor="middle" class="t" style="font-size:11.5px">fuera</text>
+<rect x="242" y="30" width="74" height="40" rx="6" class="c-enl"/>
+<text x="279.0" y="54.1" text-anchor="middle" class="t" style="font-size:11.5px">fuera</text>
+<rect x="322" y="30" width="74" height="40" rx="6" class="c-enl"/>
+<text x="359.0" y="54.1" text-anchor="middle" class="t" style="font-size:11.5px">fuera</text>
+<rect x="402" y="30" width="74" height="40" rx="6" class="c-enl"/>
+<text x="439.0" y="54.1" text-anchor="middle" class="t" style="font-size:11.5px">fuera</text>
+<text x="8" y="100" text-anchor="start" class="t t-b" style="font-size:11.5px">Campos incrustados</text>
+<text x="8" y="116" text-anchor="start" class="t" style="font-size:11px">SAQ A*</text>
+<rect x="162" y="82" width="74" height="40" rx="6" class="c-fis"/>
+<text x="199.0" y="106.1" text-anchor="middle" class="t" style="font-size:11.5px">vigilar</text>
+<rect x="242" y="82" width="74" height="40" rx="6" class="c-enl"/>
+<text x="279.0" y="106.1" text-anchor="middle" class="t" style="font-size:11.5px">fuera</text>
+<rect x="322" y="82" width="74" height="40" rx="6" class="c-enl"/>
+<text x="359.0" y="106.1" text-anchor="middle" class="t" style="font-size:11.5px">fuera</text>
+<rect x="402" y="82" width="74" height="40" rx="6" class="c-enl"/>
+<text x="439.0" y="106.1" text-anchor="middle" class="t" style="font-size:11.5px">fuera</text>
+<text x="8" y="152" text-anchor="start" class="t t-b" style="font-size:11.5px">Envío directo</text>
+<text x="8" y="168" text-anchor="start" class="t" style="font-size:11px">SAQ A-EP</text>
+<rect x="162" y="134" width="74" height="40" rx="6" class="c-apl"/>
+<text x="199.0" y="158.1" text-anchor="middle" class="t" style="font-size:11.5px">dentro</text>
+<rect x="242" y="134" width="74" height="40" rx="6" class="c-enl"/>
+<text x="279.0" y="158.1" text-anchor="middle" class="t" style="font-size:11.5px">fuera</text>
+<rect x="322" y="134" width="74" height="40" rx="6" class="c-enl"/>
+<text x="359.0" y="158.1" text-anchor="middle" class="t" style="font-size:11.5px">fuera</text>
+<rect x="402" y="134" width="74" height="40" rx="6" class="c-enl"/>
+<text x="439.0" y="158.1" text-anchor="middle" class="t" style="font-size:11.5px">fuera</text>
+<text x="8" y="204" text-anchor="start" class="t t-b" style="font-size:11.5px">API directa</text>
+<text x="8" y="220" text-anchor="start" class="t" style="font-size:11px">SAQ D</text>
+<rect x="162" y="186" width="74" height="40" rx="6" class="c-apl"/>
+<text x="199.0" y="210.1" text-anchor="middle" class="t" style="font-size:11.5px">dentro</text>
+<rect x="242" y="186" width="74" height="40" rx="6" class="c-apl"/>
+<text x="279.0" y="210.1" text-anchor="middle" class="t" style="font-size:11.5px">dentro</text>
+<rect x="322" y="186" width="74" height="40" rx="6" class="c-apl"/>
+<text x="359.0" y="210.1" text-anchor="middle" class="t" style="font-size:11.5px">dentro</text>
+<rect x="402" y="186" width="74" height="40" rx="6" class="c-apl"/>
+<text x="439.0" y="210.1" text-anchor="middle" class="t" style="font-size:11.5px">dentro</text>
+<text x="250" y="262" text-anchor="middle" class="t" style="font-size:11px">* con la condición de que el sitio no sea susceptible</text>
+<text x="250" y="278" text-anchor="middle" class="t" style="font-size:11px">a ataques de scripts</text>
+</svg></div><figcaption><b>Cuánto de la tienda queda dentro del alcance.</b> Cada fila muestra qué partes del sistema de la tienda tocan los datos de tarjeta o pueden afectar su seguridad. Más verde es menos trabajo.</figcaption></figure></section>
+<section><h2>Diseño que convierte: campos, mensajes de error, autocompletado y pagar con un toque</h2><div class="prose"><p>Lo que ayuda a que el cliente termine no es un secreto:</p><ul><li><b>Pedir solo lo necesario.</b> Para cobrar con tarjeta hacen falta número, vencimiento, código y, a veces, nombre. El resto, fuera o marcado como opcional.</li><li><b>No obligar a crear una cuenta.</b> Se puede ofrecer después de pagar.</li><li><b>Mostrar el total con el envío desde el principio.</b> El costo sorpresa al final es un clásico motivo de abandono.</li><li><b>Autocompletado</b> (<i>autocomplete</i>). El navegador rellena la tarjeta si el formulario declara qué es cada campo con los valores del estándar HTML: <code>cc-name</code>, <code>cc-number</code>, <code>cc-exp</code> y <code>cc-csc</code>. Además <code>inputmode="numeric"</code> abre el teclado de números en el teléfono.</li><li><b>Mensajes de error claros</b>, junto al campo: «El vencimiento es 04/32, no 13/32» sirve; «Error 400» no.</li><li><b>Pagar con un toque:</b> una billetera o una tarjeta ya guardada quita casi todos los campos. Hay además una interfaz del navegador para esto, la <b>Payment Request API</b>. Las billeteras se tratan en el capítulo <a href="06-otros-medios-de-pago.html">6</a>.</li></ul></div><figure class="fig fig-comparacion" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 500 340" role="img" aria-label="Dos versiones de la pantalla de pago. La primera pide crear una cuenta, muchos campos y responde con un error confuso. La segunda muestra el total con envío, pide tres casillas con autocompletado, ofrece pagar con un toque y explica el error junto al campo.">
+<defs><marker id="pp03-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp03-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp03-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp03-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp03-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp03-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp03-5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp03-5-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="10" y="8" width="232" height="322" rx="8" class="caja"/>
+<rect x="258" y="8" width="232" height="322" rx="8" class="caja"/>
+<text x="126" y="30" text-anchor="middle" class="t t-b" style="font-size:13px">Antes</text>
+<text x="374" y="30" text-anchor="middle" class="t t-b" style="font-size:13px">Barro y Telar</text>
+<rect x="22" y="44" width="208" height="32" rx="6" class="caja"/>
+<text x="126.0" y="64.1" text-anchor="middle" class="t" style="font-size:11.5px">Crear cuenta (obligatoria)</text>
+<rect x="22" y="84" width="208" height="32" rx="6" class="caja"/>
+<text x="126.0" y="104.1" text-anchor="middle" class="t" style="font-size:11.5px">Teléfono, nacimiento, etc.</text>
+<rect x="22" y="124" width="208" height="32" rx="6" class="caja"/>
+<text x="126.0" y="144.1" text-anchor="middle" class="t" style="font-size:11.5px">Dirección de facturación</text>
+<rect x="22" y="164" width="208" height="32" rx="6" class="caja"/>
+<text x="126.0" y="184.1" text-anchor="middle" class="t" style="font-size:11.5px">Número de tarjeta</text>
+<rect x="22" y="204" width="208" height="32" rx="6" class="caja"/>
+<text x="126.0" y="224.1" text-anchor="middle" class="t" style="font-size:11.5px">Vencimiento y CVC</text>
+<rect x="22" y="248" width="208" height="32" rx="6" class="c-red"/>
+<text x="126.0" y="268.1" text-anchor="middle" class="t" style="font-size:11.5px">Error en el formulario</text>
+<rect x="22" y="290" width="208" height="30" rx="6" class="caja"/>
+<text x="126.0" y="309.1" text-anchor="middle" class="t" style="font-size:11.5px">Pagar (¿cuánto?)</text>
+<rect x="270" y="44" width="208" height="32" rx="6" class="c-enl"/>
+<text x="374.0" y="64.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Total: 42,00 (envío 4,00)</text>
+<rect x="270" y="86" width="208" height="32" rx="6" class="c-apl"/>
+<text x="374.0" y="106.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Pagar con un toque</text>
+<rect x="270" y="134" width="208" height="32" rx="6" class="caja"/>
+<text x="374.0" y="154.1" text-anchor="middle" class="t" style="font-size:11.5px">Número (cc-number)</text>
+<rect x="270" y="174" width="100" height="32" rx="6" class="caja"/>
+<text x="320.0" y="194.1" text-anchor="middle" class="t" style="font-size:11.5px">Vence</text>
+<rect x="378" y="174" width="100" height="32" rx="6" class="caja"/>
+<text x="428.0" y="194.1" text-anchor="middle" class="t" style="font-size:11.5px">CVC</text>
+<rect x="270" y="216" width="208" height="44" rx="6" class="c-fis"/>
+<text x="374.0" y="234.8" text-anchor="middle" class="t" style="font-size:11px">Vencimiento no válido:</text>
+<text x="374.0" y="249.1" text-anchor="middle" class="t" style="font-size:11px">usa mes y año, 04/32</text>
+<rect x="270" y="290" width="208" height="30" rx="6" class="c-apl"/>
+<text x="374.0" y="309.3" text-anchor="middle" class="t t-b" style="font-size:12px">Pagar 42,00</text>
+</svg></div><figcaption><b>Dos versiones de la misma pantalla.</b> A la izquierda, una con campos de más, cuenta obligatoria y error confuso; a la derecha, la de Barro y Telar, con lo mínimo y el total visible.</figcaption></figure><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El carrito abandonado</h3></div><p class="hint">Agrega y quita campos, pasos y mensajes de error, y mira cuántos de 1 000 clientes simulados terminan de pagar. ¿Puedes pasar de 700 sin ofrecer pago con un toque? El modelo es inventado: sirve para comparar, no para predecir tu tienda.</p><style>
+[id="03-lab-2"] .pp03b-ck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;font:500 .86rem var(--f-display)}
+[id="03-lab-2"] .pp03b-et{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 44px;gap:8px;align-items:center;font:500 .82rem var(--f-display)}
+[id="03-lab-2"] .pp03b-et .pp03b-t{height:16px;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--paper)}
+[id="03-lab-2"] .pp03b-et .pp03b-t i{display:block;height:100%;background:var(--accent)}
+[id="03-lab-2"] .pp03b-et span:last-child{text-align:right;font-family:var(--f-mono)}
+</style>
+<div class="pp03b-ck">
+<label class="ctl">Campos de más<output id="pp03b-f-o"></output><input type="range" id="pp03b-f" min="0" max="10" step="1" value="5"></label>
+<label class="ctl">Pantallas hasta pagar<output id="pp03b-p-o"></output><input type="range" id="pp03b-p" min="1" max="5" step="1" value="3"></label>
+<label>Mensajes de error <select id="pp03b-e"><option value="g">«Error en el formulario»</option><option value="c">Claro, junto al campo</option></select></label>
+<label><input type="checkbox" id="pp03b-c" checked> Cuenta obligatoria</label>
+<label><input type="checkbox" id="pp03b-s" checked> El envío aparece al final</label>
+<label><input type="checkbox" id="pp03b-r"> Redirige a otra página</label>
+<label><input type="checkbox" id="pp03b-a"> Autocompletado bien declarado</label>
+<label><input type="checkbox" id="pp03b-u"> Pago con un toque</label>
+</div>
+<div id="pp03b-em"></div>
+<div class="readout texto" id="pp03b-x" aria-live="polite"></div>
+<p class="hint">Modelo inventado: cada obstáculo quita una proporción de los clientes que quedan (envío sorpresa 15 %, cuenta obligatoria 12 %, cada campo de más 1,5 %, cada pantalla extra 3 %, redirección 4 %). Uno de cada cinco se equivoca al escribir (uno de cada diez con autocompletado; la mitad de eso con un toque) y abandona el 50 % con error confuso o el 15 % con error claro. Con un toque, los campos de más pesan la mitad. Uno de cada cuatro se va por otras razones.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Levanta una tienda y una pasarela en tu computadora y mira qué ve cada una</h3></div><p>Este programa crea una tienda en el puerto 8000 y una «pasarela» en el 8001, que para el navegador es <b>otro origen</b>. Solo acepta la tarjeta de prueba <code>4444 3333 2222 1111</code>, que es ficticia: <b>nunca escribas una real</b>. En la carpeta <code>pasarelas-de-pago</code> del <a href="01-el-mapa-del-pago-en-linea.html">cap. 1</a>, activa el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>cap03_checkout.py</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Tienda (puerto 8000) y pasarela (puerto 8001) simuladas. Solo en tu computadora.</span>
+<span class="ln">import secrets</span>
+<span class="ln">import threading</span>
+<span class="ln">from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer</span>
+<span class="ln">from urllib.parse import parse_qs, urlsplit</span>
+<span class="ln"></span>
+<span class="ln">TIENDA = "http://127.0.0.1:8000"</span>
+<span class="ln">PASARELA = "http://127.0.0.1:8001"</span>
+<span class="ln">PRUEBA = "4444333322221111"            # único número que se acepta</span>
+<span class="ln">CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; "</span>
+<span class="ln">       f"style-src 'unsafe-inline'; frame-src {PASARELA}; "</span>
+<span class="ln">       f"form-action 'self' {PASARELA}")</span>
+<span class="ln"></span>
+<span class="ln">CAMPOS = """&lt;form method="post" action="{accion}"&gt;</span>
+<span class="ln">Número &lt;input name="numero" autocomplete="cc-number" inputmode="numeric" value="{prueba}"&gt;&lt;br&gt;</span>
+<span class="ln">Vence &lt;input name="vence" autocomplete="cc-exp" value="04/32" size="5"&gt;</span>
+<span class="ln">CVC &lt;input name="cvc" autocomplete="cc-csc" value="123" size="3"&gt;&lt;br&gt;</span>
+<span class="ln">&lt;input type="hidden" name="volver" value="{volver}"&gt;</span>
+<span class="ln">&lt;button&gt;Pagar 42,00&lt;/button&gt;&lt;/form&gt;"""</span>
+<span class="ln"></span>
+<span class="ln">INCRUSTADA = """&lt;h1&gt;Barro y Telar: campos incrustados&lt;/h1&gt;</span>
+<span class="ln">&lt;iframe id="pp" src="{p}/campos" width="420" height="180"&gt;&lt;/iframe&gt;</span>
+<span class="ln">&lt;p&gt;&lt;button onclick="leer()"&gt;La tienda intenta leer el número&lt;/button&gt;&lt;/p&gt;</span>
+<span class="ln">&lt;pre id="log"&gt;&lt;/pre&gt;</span>
+<span class="ln">&lt;script src="{p}/otro.js"&gt;&lt;/script&gt;</span>
+<span class="ln">&lt;script&gt;</span>
+<span class="ln">const log = t =&gt; document.getElementById('log').textContent += t + "\\n";</span>
+<span class="ln">function leer() {{</span>
+<span class="ln">  try {{ log(document.getElementById('pp').contentWindow.document.body.innerHTML); }}</span>
+<span class="ln">  catch (e) {{ log('El navegador lo impide: ' + e.name); }}</span>
+<span class="ln">}}</span>
+<span class="ln">window.addEventListener('message', m =&gt; {{</span>
+<span class="ln">  if (m.origin === '{p}') log('La pasarela envió solo este token: ' + m.data);</span>
+<span class="ln">}});</span>
+<span class="ln">&lt;/script&gt;"""</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class Base(BaseHTTPRequestHandler):</span>
+<span class="ln">    def responder(self, cuerpo, estado=200, extra=None):</span>
+<span class="ln">        datos = ("&lt;!doctype html&gt;&lt;meta charset='utf-8'&gt;&lt;title&gt;prueba&lt;/title&gt;"</span>
+<span class="ln">                 + cuerpo).encode()</span>
+<span class="ln">        self.send_response(estado)</span>
+<span class="ln">        self.send_header("Content-Type", "text/html; charset=utf-8")</span>
+<span class="ln">        for k, v in (extra or {}).items():</span>
+<span class="ln">            self.send_header(k, v)</span>
+<span class="ln">        self.send_header("Content-Length", str(len(datos)))</span>
+<span class="ln">        self.end_headers()</span>
+<span class="ln">        self.wfile.write(datos)</span>
+<span class="ln"></span>
+<span class="ln">    def formulario(self):</span>
+<span class="ln">        n = int(self.headers.get("Content-Length", 0))</span>
+<span class="ln">        return {k: v[0] for k, v in parse_qs(self.rfile.read(n).decode()).items()}</span>
+<span class="ln"></span>
+<span class="ln">    def log_message(self, formato, *args):</span>
+<span class="ln">        print(f"  [{self.server.server_port}] {formato % args}")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class Tienda(Base):</span>
+<span class="ln">    def do_GET(self):</span>
+<span class="ln">        ruta = urlsplit(self.path).path</span>
+<span class="ln">        csp = {"Content-Security-Policy": CSP}</span>
+<span class="ln">        if ruta == "/":</span>
+<span class="ln">            self.responder(</span>
+<span class="ln">                "&lt;h1&gt;Barro y Telar&lt;/h1&gt;&lt;p&gt;Collar: 42,00 con envío&lt;/p&gt;&lt;ul&gt;"</span>
+<span class="ln">                f"&lt;li&gt;&lt;a href='{PASARELA}/pagina'&gt;Página alojada&lt;/a&gt;"</span>
+<span class="ln">                "&lt;li&gt;&lt;a href='/incrustado'&gt;Campos incrustados&lt;/a&gt;"</span>
+<span class="ln">                "&lt;li&gt;&lt;a href='/directa'&gt;API directa&lt;/a&gt;&lt;/ul&gt;", extra=csp)</span>
+<span class="ln">        elif ruta == "/incrustado":</span>
+<span class="ln">            self.responder(INCRUSTADA.format(p=PASARELA), extra=csp)</span>
+<span class="ln">        elif ruta == "/directa":</span>
+<span class="ln">            self.responder("&lt;h1&gt;API directa&lt;/h1&gt;" + CAMPOS.format(</span>
+<span class="ln">                accion="/cobrar", prueba=PRUEBA, volver=""), extra=csp)</span>
+<span class="ln">        elif ruta == "/gracias":</span>
+<span class="ln">            self.responder("&lt;h1&gt;Gracias&lt;/h1&gt;&lt;p&gt;Pero el pedido se confirma con el "</span>
+<span class="ln">                           "aviso de la pasarela, no con esta página.&lt;/p&gt;", extra=csp)</span>
+<span class="ln">        else:</span>
+<span class="ln">            self.responder("No existe", 404)</span>
+<span class="ln"></span>
+<span class="ln">    def do_POST(self):</span>
+<span class="ln">        f = self.formulario()</span>
+<span class="ln">        if f.get("numero", "").replace(" ", "") != PRUEBA:</span>
+<span class="ln">            return self.responder("Usa solo la tarjeta de prueba.", 400)</span>
+<span class="ln">        print(f"  !! EL SERVIDOR DE LA TIENDA recibió el número completo: {f['numero']}")</span>
+<span class="ln">        self.responder("&lt;h1&gt;API directa&lt;/h1&gt;&lt;p&gt;Tu servidor vio el número completo: "</span>
+<span class="ln">                       "mira la terminal.&lt;/p&gt;")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class Pasarela(Base):</span>
+<span class="ln">    def do_GET(self):</span>
+<span class="ln">        ruta = urlsplit(self.path).path</span>
+<span class="ln">        if ruta == "/pagina":</span>
+<span class="ln">            self.responder("&lt;h1&gt;Pasarela Ejemplo (simulada)&lt;/h1&gt;" + CAMPOS.format(</span>
+<span class="ln">                accion="/pagar", prueba=PRUEBA, volver=TIENDA + "/gracias"))</span>
+<span class="ln">        elif ruta == "/campos":</span>
+<span class="ln">            self.responder(CAMPOS.format(accion="/pagar", prueba=PRUEBA, volver=""),</span>
+<span class="ln">                           extra={"Content-Security-Policy":</span>
+<span class="ln">                                  f"frame-ancestors {TIENDA}"})</span>
+<span class="ln">        elif ruta == "/otro.js":</span>
+<span class="ln">            self.responder("alert('script de otro sitio')")</span>
+<span class="ln">        else:</span>
+<span class="ln">            self.responder("No existe", 404)</span>
+<span class="ln"></span>
+<span class="ln">    def do_POST(self):</span>
+<span class="ln">        f = self.formulario()</span>
+<span class="ln">        if f.get("numero", "").replace(" ", "") != PRUEBA:</span>
+<span class="ln">            return self.responder("Usa solo la tarjeta de prueba.", 400)</span>
+<span class="ln">        token = "tok_" + secrets.token_hex(6)</span>
+<span class="ln">        print(f"  pasarela: número ····{PRUEBA[-4:]} guardado, devuelvo {token}")</span>
+<span class="ln">        if f.get("volver"):</span>
+<span class="ln">            return self.responder("", 303, {"Location": f["volver"]})</span>
+<span class="ln">        self.responder("&lt;p&gt;Listo.&lt;/p&gt;&lt;script&gt;parent.postMessage('" + token</span>
+<span class="ln">                       + "', '" + TIENDA + "')&lt;/script&gt;")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">if __name__ == "__main__":</span>
+<span class="ln">    for puerto, clase in ((8000, Tienda), (8001, Pasarela)):</span>
+<span class="ln">        servidor = ThreadingHTTPServer(("127.0.0.1", puerto), clase)</span>
+<span class="ln">        threading.Thread(target=servidor.serve_forever, daemon=True).start()</span>
+<span class="ln">    print(f"Tienda en {TIENDA}  ·  Ctrl+C para detener")</span>
+<span class="ln">    try:</span>
+<span class="ln">        threading.Event().wait()</span>
+<span class="ln">    except KeyboardInterrupt:</span>
+<span class="ln">        print("Detenido")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 123 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo y abre <code>http://127.0.0.1:8000</code> en el navegador:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python cap03_checkout.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Abre <b>Página alojada</b>, mira la barra de direcciones (cambia al puerto 8001) y pulsa «Pagar». Vuelves a la tienda.</span></li><li><span>Abre <b>Campos incrustados</b>, pulsa «La tienda intenta leer el número» y después paga dentro del marco.</span></li><li><span>Abre <b>API directa</b>, paga y mira la terminal.</span></li><li><span>Detén el programa con <code>Ctrl+C</code>.</span></li></ol><p><b>Qué observar:</b> en la redirección el número nunca llega a la tienda. En el marco, el navegador impide leerlo (<code>SecurityError</code>) y la tienda solo recibe un token. En la API directa la terminal imprime el número completo: eso es lo que pone a ese servidor bajo las normas completas. El programa es de juguete: sin cifrado (<b>HTTPS</b>, <i>HTTP Secure</i>, la versión cifrada del protocolo de la web), no lo pongas en internet.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira con las herramientas del navegador lo que la página carga</h3></div><p>Con el programa anterior corriendo, abre las herramientas de desarrollo con <code>F12</code>.</p><ol class="steps"><li><span>En la pestaña <b>Red</b> (<i>Network</i>), recarga <b>Campos incrustados</b> y haz clic en la primera petición. Busca la cabecera <code>Content-Security-Policy</code>.</span></li><li><span>En la pestaña <b>Consola</b> (<i>Console</i>), busca el mensaje que dice que un script fue bloqueado.</span></li><li><span>En la pestaña <b>Elementos</b> (<i>Elements</i>), despliega el <code>iframe</code> y comprueba de qué dirección viene.</span></li></ol><p><b>Qué observar:</b> la página intenta cargar un script desde la «pasarela» que la política no permite, y el navegador lo bloquea con un aviso en la consola. Es la defensa que reduce el riesgo de un script ajeno; no sustituye revisar qué scripts autorizas.</p></div></section>
+<section><h2>Enlaces de pago y cobros por redes sociales: vender sin tienda</h2><div class="prose"><p>Jacinta también vende por mensajes en redes sociales. Para eso no necesita <i>checkout</i> propio: genera en el panel de la pasarela un <b>enlace de pago</b> (<i>payment link</i>), una dirección que abre una página alojada con el monto y el producto ya puestos, y lo manda por mensaje o lo convierte en un código <b>QR</b> (<i>Quick Response</i>, el cuadrado que se lee con la cámara del teléfono).</p></div><figure class="fig fig-flujo" id="03-diagrama-6"><div class="lienzo"><svg viewBox="0 0 460 292" role="img" aria-label="Secuencia de un enlace de pago: la vendedora lo crea en el panel de la pasarela, lo envía al cliente por mensaje, el cliente lo abre y paga en la página de la pasarela, y la pasarela avisa a la vendedora.">
+<defs><marker id="pp03-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp03-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp03-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp03-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp03-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp03-6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp03-6-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp03-6-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="26.700000000000003" y="8" width="100" height="40" rx="8" class="c-apl"/>
+<text x="76.7" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11px">Vendedora</text>
+<path d="M76.7 50 L76.7 286" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="180.0" y="8" width="100" height="40" rx="8" class="c-enl"/>
+<text x="230.0" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11px">Cliente</text>
+<path d="M230.0 50 L230.0 286" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="333.3" y="8" width="100" height="40" rx="8" class="c-tra"/>
+<text x="383.3" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11px">Pasarela</text>
+<path d="M383.3 50 L383.3 286" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<path d="M76.7 84 L383.3 84" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp03-6-apl)"/>
+<rect x="163.6" y="67.0" width="132.7" height="15" rx="3" style="fill:var(--card)"/>
+<text x="230.0" y="78" text-anchor="middle" class="t" style="font-size:11px">crea enlace por 42,00</text>
+<circle cx="90.7" cy="95" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="90.7" y="99" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<path d="M383.3 126 L76.7 126" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp03-6-tra)"/>
+<rect x="181.4" y="109.0" width="97.1" height="15" rx="3" style="fill:var(--card)"/>
+<text x="230.0" y="120" text-anchor="middle" class="t" style="font-size:11px">dirección única</text>
+<circle cx="369.3" cy="137" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="369.3" y="141" text-anchor="middle" class="t t-b" style="font-size:11px">2</text>
+<path d="M76.7 168 L230.0 168" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp03-6-apl)"/>
+<rect x="89.9" y="151.0" width="126.8" height="15" rx="3" style="fill:var(--card)"/>
+<text x="153.3" y="162" text-anchor="middle" class="t" style="font-size:11px">la envía por mensaje</text>
+<circle cx="90.7" cy="179" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="90.7" y="183" text-anchor="middle" class="t t-b" style="font-size:11px">3</text>
+<path d="M230.0 210 L383.3 210" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp03-6-enl)"/>
+<rect x="269.9" y="193.0" width="73.3" height="15" rx="3" style="fill:var(--card)"/>
+<text x="306.6" y="204" text-anchor="middle" class="t" style="font-size:11px">abre y paga</text>
+<circle cx="244.0" cy="221" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="244.0" y="225" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<path d="M383.3 252 L76.7 252" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp03-6-tra)"/>
+<rect x="187.4" y="235.0" width="85.2" height="15" rx="3" style="fill:var(--card)"/>
+<text x="230.0" y="246" text-anchor="middle" class="t" style="font-size:11px">aviso: pagado</text>
+<circle cx="369.3" cy="263" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="369.3" y="267" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+</svg></div><figcaption><b>Vender sin tienda.</b> La vendedora crea el enlace, lo envía, el cliente paga en la página de la pasarela y el aviso llega a la vendedora. El enlace no necesita ni sitio web ni código.</figcaption></figure><div class="prose"><p>Ojo con dos cosas. La primera: un enlace de pago lo puede copiar cualquiera; ponle vencimiento y un solo uso cuando puedas. La segunda: los estafadores mandan enlaces que imitan a las pasarelas, así que conviene que el cliente reconozca el dominio. Y el fraude y los reclamos siguen existiendo: una venta por mensaje es, otra vez, una venta sin tarjeta presente.</p></div><div class="ml"><b>En la práctica</b><p>Si un comercio pregunta qué opción elegir, pregúntale quién va a mantener la página y cuántas veces cambia. Quien no tiene a nadie que cuide el código suele estar mejor con una página alojada o un enlace; quien quiere su diseño y puede revisar sus scripts, con campos incrustados. Y pide revisar la página de pago cuando agreguen un píxel de publicidad o un chat: cada script nuevo cuenta.</p></div><div class="caso"><b>Un caso real</b><p>En una tienda de la región, el equipo de publicidad agregó un programa de analítica en todas las páginas, incluida la de pago, sin avisar a nadie. No pasó nada grave, pero la revisión de seguridad lo encontró porque el equipo llevaba un inventario de scripts. Desde entonces, la página de pago tiene su propia política con una lista corta de dominios autorizados.</p></div><div class="prose"><p><b>Lo que te llevas:</b> El mejor <i>checkout</i> es el que pide menos y toca menos: menos campos para el cliente y menos datos de tarjeta para la tienda.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué un campo dentro de un marco de la pasarela no puede ser leído por el código de la tienda?</summary><p>Por la política del mismo origen del navegador: el marco viene de otro dominio.</p></details><details><summary>¿Basta con usar un <i>iframe</i> para estar libre de todo riesgo de robo de tarjetas?</summary><p>No: un script malicioso en la página puede tapar el marco con un formulario falso; por eso hay que controlar los scripts.</p></details><details><summary>¿Qué SAQ suele corresponder a una API directa que pasa por el servidor de la tienda?</summary><p>SAQ D, porque el servidor procesa y transmite datos de tarjeta.</p></details><details><summary>¿Por qué la página de «gracias» no sirve para marcar un pedido como pagado?</summary><p>El cliente puede no volver o abrirla a mano; el pago se confirma con el aviso firmado de la pasarela.</p></details><details><summary>¿Para qué sirve declarar <code>cc-number</code> en un campo?</summary><p>Para que el navegador reconozca el campo y ofrezca autocompletarlo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la integridad de subrecursos (SRI) y cómo ayuda con scripts de terceros?<small>Pista: busca «Subresource Integrity».</small></li><li>¿Qué problema resuelve el atributo <code>sandbox</code> de un <code>iframe</code>?<small>Pista: mira la documentación de MDN sobre <code>iframe</code>.</small></li><li>¿Cómo deben diseñarse los formularios para lectores de pantalla?<small>Pista: busca «WCAG formularios etiquetas».</small></li><li>¿Qué controla la cabecera <code>Permissions-Policy</code> sobre las funciones de pago de un marco?<small>Pista: busca «Permissions-Policy payment».</small></li><li>¿Qué datos del navegador reúne la pasarela para 3-D Secure?<small>Pista: busca «EMV 3DS browser data» (el capítulo 8 lo retoma).</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://blog.pcisecuritystandards.org/faq-clarifies-new-saq-a-eligibility-criteria-for-e-commerce-merchants" target="_blank" rel="noopener">PCI SSC: aclaración sobre el SAQ A y las tiendas en línea (inglés) <small>lectura</small></a><a class="vid" href="https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy" target="_blank" rel="noopener">MDN: política del mismo origen (inglés) <small>referencia</small></a><a class="vid" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP" target="_blank" rel="noopener">MDN: política de seguridad de contenido (inglés) <small>guía</small></a><a class="vid" href="https://web.dev/articles/payment-and-address-form-best-practices" target="_blank" rel="noopener">web.dev: buenas prácticas de formularios de pago (inglés) <small>guía</small></a><a class="vid" href="https://www.w3.org/TR/payment-request/" target="_blank" rel="noopener">W3C: Payment Request API (inglés) <small>norma</small></a><a class="vid" href="https://html.spec.whatwg.org/multipage/form-control-infrastructure.html" target="_blank" rel="noopener">WHATWG: valores de autocompletar (inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const raiz=document.querySelector('[id="03-lab-1"]');
+  const cas=[...raiz.querySelectorAll('[data-s]')];
+  const O={
+    alo:{ve:[0,0,0,0],esq:[['Página de la tienda','Botón «Pagar» → te manda a la pasarela'],['Página de la pasarela (otro dominio)','Número · vence · CVC']],saq:'SAQ A',mal:'No puede leer la tarjeta: el cliente la escribe en otra página. Sí puede desviar al cliente a una página falsa antes de salir, así que hay que cuidar igual el sitio.'},
+    ifr:{ve:[0,0,0,0],esq:[['Página de la tienda','Diseño y colores de la tienda'],['Marco de la pasarela dentro de la página','Número · vence · CVC']],saq:'SAQ A, con la condición de que el sitio no sea susceptible a ataques de scripts',mal:'No puede leer dentro del marco, pero puede taparlo con un formulario falso y copiar lo que el cliente escriba. Controla qué scripts corren (CSP, inventario).'},
+    api:{ve:[1,1,1,1],esq:[['Formulario de la tienda','Número · vence · CVC en casillas de la tienda'],['Servidor de la tienda','Recibe el número y llama a la API de la pasarela']],saq:'SAQ D',mal:'Lee las casillas y copia la tarjeta antes de que se envíe: está en la misma página.'}
+  };
+  let visto=false;
+  function draw(){
+    const o=O[$('#pp03a-op').value],mal=$('#pp03a-mal').checked;
+    $('#pp03a-esq').innerHTML=o.esq.map((c,i)=>'<div class="pp03a-caja"><b>'+c[0]+'</b><em>'+c[1]+'</em></div>').join('');
+    cas.forEach((c,i)=>{const l=c.parentElement;l.className=visto?((c.checked?1:0)===o.ve[i]?'pp03a-ok':'pp03a-mal'):'';});
+    const r=$('#pp03a-r');
+    if(!visto){r.innerHTML='<span>Marca lo que creas y pulsa «Comprobar».</span>';return;}
+    const ac=cas.filter((c,i)=>(c.checked?1:0)===o.ve[i]).length;
+    const nombres=['el código de la página','el servidor','los registros','los scripts de terceros'].filter((n,i)=>o.ve[i]);
+    r.innerHTML='<span class="'+(ac===4?'ok':'warn')+'">'+ac+' de 4 correctas.</span><span>Reciben o pueden leer el número: '+(nombres.length?nombres.join(', ')+' (los registros, si alguien anota el pedido entero).':'ninguna parte de la tienda. La pasarela sí.')+'</span><span>Cuestionario habitual: '+o.saq+'.</span>'+(mal?'<span class="warn">Con el script malicioso: '+o.mal+'</span>':'');
+  }
+  $('#pp03a-ver').addEventListener('click',()=>{visto=true;draw();});
+  $('#pp03a-op').addEventListener('change',()=>{visto=false;cas.forEach(c=>c.checked=false);draw();});
+  cas.forEach(c=>c.addEventListener('change',()=>{visto=false;draw();}));
+  $('#pp03a-mal').addEventListener('change',draw);
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$,bindOut}=window.Lab;
+  bindOut('#pp03b-f');bindOut('#pp03b-p');
+  function draw(){
+    const f=+$('#pp03b-f').value,p=+$('#pp03b-p').value,u=$('#pp03b-u').checked;
+    const et=[];let n=1000;
+    const paso=(t,x)=>{n*=1-x;et.push([t,n]);};
+    paso('Ven el envío',$('#pp03b-s').checked?0.15:0);
+    paso('Entran sin cuenta obligatoria',$('#pp03b-c').checked?0.12:0);
+    paso('Llenan los campos',1-Math.pow(1-0.015*(u?0.5:1),f));
+    paso('Pasan las pantallas',1-Math.pow(0.97,p-1));
+    paso('Vuelven de la redirección',$('#pp03b-r').checked?0.04:0);
+    const err=($('#pp03b-a').checked?0.10:0.20)*(u?0.5:1);
+    paso('Superan sus errores',err*($('#pp03b-e').value==='c'?0.15:0.50));
+    paso('Terminan de pagar',0.25);
+    $('#pp03b-em').innerHTML=et.map(e=>'<div class="pp03b-et"><span>'+e[0]+'</span><div class="pp03b-t"><i style="width:'+(e[1]/10).toFixed(1)+'%"></i></div><span>'+Math.round(e[1])+'</span></div>').join('');
+    const total=Math.round(n);
+    $('#pp03b-x').innerHTML='<span class="'+(total>=700?'ok':'big')+'">Pagan '+total+' de 1 000 ('+(total/10).toFixed(1).replace('.',',')+' %).</span><span>Con un pedido de 42,00, serían '+(total*42).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+',00 en ventas.</span>';
+  }
+  ['#pp03b-f','#pp03b-p'].forEach(s=>$(s).addEventListener('input',draw));
+  ['#pp03b-e','#pp03b-c','#pp03b-s','#pp03b-r','#pp03b-a','#pp03b-u'].forEach(s=>$(s).addEventListener('change',draw));
+  draw();
+})();
+</script>
+</body>
+</html>

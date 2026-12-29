@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tokenización · Pasarelas de pago · Pasarelas de pago</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El pago en línea de punta a punta, contado para cualquier área: pasarelas, PSP y agregadores, el *checkout* y la API de pagos, los pagos recurrentes, los otros medios de pago, la tokenización, 3-D Secure, la conciliación del comercio, los *marketplaces* y la orquestación entre varios adquirentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="tokenizacion">
+<header class="topbar"><a class="brand" href="index.html">Pasarelas de <b>pago</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 11</span><h1>Tokenización: el número que no sirve si te lo roban</h1><p class="lede">Jueves 2 de diciembre. Los noticieros hablan de una tienda en línea robada y Jacinta pregunta qué guarda la suya. La respuesta es una lista de números que, fuera de su sitio, no sirven para nada.</p><p class="descargas"><a href="07-tokenizacion.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Jueves 2 de diciembre de 2027. Los noticieros cuentan que a una tienda en línea le robaron la base de datos con las tarjetas de sus clientes. <b>Jacinta Albornoz</b> lee la nota dos veces y le escribe a <b>Leandro Ugueto</b>: «Si nos pasa a nosotros, ¿qué se llevan?». Barro y Telar acaba de entrar en la temporada de navidad y guarda la tarjeta de quien pagó con la opción «recordarla» y la de las clientas suscritas a la «Caja del mes».</p><p>Leandro abre la base de datos de la tienda y se la muestra. En la fila de Patricia hay un texto raro, la marca, los cuatro últimos dígitos y la fecha de vencimiento. <b>No está el número de su tarjeta.</b> Este capítulo explica qué es ese texto raro, qué otros números sustitutos existen y por qué un ladrón que se los lleva se queda casi con las manos vacías.</p></div></section>
+<section><h2>La analogía de la ficha del guardarropa: sirve para recuperar el abrigo, no para abrir la casa</h2><div class="analogia"><b>Imagínalo así</b><p>En el guardarropa de un teatro entregas tu abrigo y te dan una ficha con el número 58. Con ella recuperas tu abrigo ahí, esa noche. Si alguien la encuentra en la calle, no puede abrir tu casa ni sacar abrigos de otro teatro: la ficha no tiene tus llaves ni tu dirección. Solo significa algo para quien guarda la lista que une el 58 con tu abrigo.</p></div><div class="prose"><p>La <b>tokenización</b> (<i>tokenization</i>) hace lo mismo con la tarjeta. Cambia el <b>PAN</b> (<i>Primary Account Number</i>, número principal de la cuenta, los 16 dígitos) por un <b>token</b> (<i>token</i>, ficha), un valor sustituto. Quien guarda la lista que une el token con el número real se llama <b>bóveda</b> (<i>token vault</i>). Un token bien hecho cumple tres cosas:</p><ul><li>no se puede calcular el PAN a partir de él (no es un cifrado del número que se «abre» con una clave);</li><li>sirve solo en un contexto concreto: un comercio, una tienda en línea, un teléfono;</li><li>se puede desactivar sin cambiar la tarjeta.</li></ul><p>La diferencia con <b>cifrar</b> (<i>encryption</i>) es importante: un dato cifrado se puede recuperar con la clave, y si el ladrón se lleva también la clave, recupera el número. Un token no tiene clave que robar: la correspondencia está en otra parte.</p><p>Hay tres clases de token que Patricia usa sin darse cuenta:</p><div class="tbl"><table><thead><tr><th>Token</th><th>Quién lo crea</th><th>Qué tiene Patricia</th><th>Sirve en</th></tr></thead><tbody><tr><td><b>De la pasarela</b></td><td>Pasarela Ejemplo, en su bóveda</td><td><code>tok_pe_7QM2XA9K4D</code> (ficticio)</td><td>Barro y Telar, a través de esa pasarela</td></tr><tr><td><b>De la red</b></td><td>la red de tarjetas, como proveedora de tokens</td><td><code>4555 0198 2264 3715</code></td><td>compras en internet de este comercio</td></tr><tr><td><b>Del dispositivo</b></td><td>la red, al cargar la tarjeta en la billetera</td><td><code>4555 0199 4071 6633</code></td><td>el teléfono de Patricia</td></tr></tbody></table></div><p>El resumen de estos tres tokens está en <a href="https://aaramirez.github.io/banca/16-pasarelas-de-pago.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 16</a>. Aquí se abren uno por uno.</p></div></section>
+<section><h2>El token de la pasarela: la bóveda que guarda el número por la tienda</h2><div class="prose"><p>Cuando Patricia escribe su tarjeta en el <i>checkout</i> de Barro y Telar, la casilla no es de la tienda: es un marco de Pasarela Ejemplo (<a href="03-el-checkout.html">cap. 3</a>). El número viaja del navegador a la pasarela sin pasar por el servidor de Jacinta. La pasarela lo guarda cifrado en su <b>bóveda</b> y le devuelve a la tienda un token.</p></div><figure class="fig fig-flujo" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 620 458" role="img" aria-label="Secuencia del token de pasarela: el navegador de Patricia escribe la tarjeta en un marco de Pasarela Ejemplo, la bóveda la guarda y entrega a la tienda un token; más tarde la tienda cobra con el token y la bóveda recupera el número para el adquirente.">
+<defs><marker id="pp07-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp07-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp07-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp07-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp07-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp07-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp07-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="12.5" y="8" width="130" height="48" rx="8" class="c-fis"/>
+<text x="77.5" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">Patricia</text>
+<text x="77.5" y="44.2" text-anchor="middle" class="t" style="font-size:12px">navegador</text>
+<line x1="77.5" y1="56" x2="77.5" y2="452" class="vida"/>
+<rect x="167.5" y="8" width="130" height="48" rx="8" class="c-apl"/>
+<text x="232.5" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">Barro y</text>
+<text x="232.5" y="44.2" text-anchor="middle" class="t" style="font-size:12px">Telar</text>
+<line x1="232.5" y1="56" x2="232.5" y2="452" class="vida"/>
+<rect x="322.5" y="8" width="130" height="48" rx="8" class="c-tra"/>
+<text x="387.5" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">Bóveda de</text>
+<text x="387.5" y="44.2" text-anchor="middle" class="t" style="font-size:12px">Pasarela</text>
+<line x1="387.5" y1="56" x2="387.5" y2="452" class="vida"/>
+<rect x="477.5" y="8" width="130" height="48" rx="8" class="c-red"/>
+<text x="542.5" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">Adquirencia</text>
+<text x="542.5" y="44.2" text-anchor="middle" class="t" style="font-size:12px">Ejemplo</text>
+<line x1="542.5" y1="56" x2="542.5" y2="452" class="vida"/>
+<text x="232" y="87" text-anchor="middle" class="t" style="font-size:11.5px">① número, vence, CVV2</text>
+<path d="M81.5 94 L383.5 94" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp07-1-fis)"/>
+<rect x="326" y="120" width="124" height="28" rx="6" class="caja"/>
+<text x="388" y="138.5" text-anchor="middle" class="t" style="font-size:11.5px">guarda cifrado</text>
+<text x="310" y="179" text-anchor="middle" class="t" style="font-size:11.5px">② tok_pe_… y «…4417»</text>
+<path d="M383.5 186 L236.5 186" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp07-1-g)"/>
+<rect x="170" y="212" width="124" height="28" rx="6" class="caja"/>
+<text x="232" y="230.5" text-anchor="middle" class="t" style="font-size:11.5px">guarda el token</text>
+<text x="310" y="271" text-anchor="middle" class="t" style="font-size:11.5px">③ cobrar 24,00 con tok_pe_…</text>
+<path d="M236.5 278 L383.5 278" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp07-1-apl)"/>
+<text x="465" y="317" text-anchor="middle" class="t" style="font-size:11.5px">④ autorizar con el PAN</text>
+<path d="M391.5 324 L538.5 324" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp07-1-red)"/>
+<text x="465" y="363" text-anchor="middle" class="t" style="font-size:11.5px">⑤ respuesta</text>
+<path d="M538.5 370 L391.5 370" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp07-1-g)"/>
+<text x="310" y="409" text-anchor="middle" class="t" style="font-size:11.5px">⑥ aprobado o rechazado</text>
+<path d="M383.5 416 L236.5 416" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp07-1-g)"/>
+</svg></div><figcaption><b>La bóveda de la pasarela.</b> ① El número, el vencimiento y el <b>CVV2</b> (<i>Card Verification Value 2</i>, el código de seguridad de tres dígitos, que la pasarela no conserva después de autorizar) van del navegador a la bóveda sin tocar la tienda. ② La tienda recibe un token y los cuatro últimos dígitos. ③ Para cobrar de nuevo, manda el token. ④ Solo dentro de la pasarela el token se convierte otra vez en el número, que sigue el camino normal al adquirente. ⑤ y ⑥ La respuesta vuelve.</figcaption></figure><div class="prose"><p>Lo que queda en la base de la tienda, para Patricia:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">cliente:   Patricia Rojas</span>
+<span class="ln">token:     tok_pe_7QM2XA9K4D</span>
+<span class="ln">marca:     Visa            (como ejemplo de red)</span>
+<span class="ln">ultimos4:  4417</span>
+<span class="ln">vence:     04/32</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Con esos cuatro últimos dígitos Jacinta puede decirle a una clienta «la que termina en 4417». El número completo no lo tiene, y por eso no lo puede perder.</p></div></section>
+<section><h2>El token de la red y el proveedor de servicios de tokens (TSP): un token por comercio y un criptograma por compra</h2><div class="prose"><p>El token de la pasarela protege la base de la tienda, pero el número real sigue viajando hasta el adquirente, la red y el emisor. El <b>token de red</b> (<i>network token</i>) va más allá: la propia <b>red de tarjetas</b> emite un sustituto que viaja en lugar del PAN casi todo el recorrido.</p><p>Lo define la especificación <b>EMV de tokenización de pagos</b> (<i>EMV Payment Tokenisation</i>; <b>EMV</b> viene de <i>Europay, Mastercard, Visa</i>, las tres marcas que iniciaron la norma), publicada desde 2014 por <b>EMVCo</b> (la organización de las redes que mantiene las normas EMV). Sus papeles principales:</p><div class="tbl"><table><thead><tr><th>Papel</th><th>En inglés</th><th>Qué hace</th><th>En el caso</th></tr></thead><tbody><tr><td><b>Proveedor de servicios de tokens</b></td><td><i>Token Service Provider</i>, <b>TSP</b></td><td>genera los tokens y guarda la correspondencia con el PAN</td><td>la red de tarjetas</td></tr><tr><td><b>Solicitante de tokens</b></td><td><i>Token Requestor</i></td><td>pide tokens en nombre de un uso concreto y tiene un identificador propio</td><td>Pasarela Ejemplo, para Barro y Telar</td></tr><tr><td><b>Emisor</b></td><td><i>issuer</i></td><td>autoriza que su tarjeta se convierta en token y verifica al titular si hace falta</td><td>Banco Ejemplo</td></tr></tbody></table></div><p>En el mercado, Visa lo ofrece como Visa Token Service y Mastercard como Mastercard Digital Enablement Service (ejemplos públicos).</p><p>Un token de red <b>parece un número de tarjeta</b>: tiene 16 dígitos, pasa la comprobación de <b>Luhn</b> (<i>Luhn algorithm</i>, una cuenta con los dígitos que detecta errores de tecleo) y sale de un rango reservado del emisor (en Banco Ejemplo, el <code>45550198</code> es el de tokens de comercio electrónico). Así los sistemas que ya entienden tarjetas lo aceptan sin cambios. Pero trae tres límites propios:</p><ul><li><b>Vencimiento propio</b>, que no tiene por qué coincidir con el de la tarjeta.</li><li><b>Controles de dominio</b> (<i>Token Domain Restriction Controls</i>): se define dónde vale. El de Patricia solo sirve en compras por internet de Barro y Telar. En otra tienda, o en una caja física, la red lo rechaza.</li><li><b>Criptograma</b> (<i>token cryptogram</i>): un dato calculado con una clave que solo tiene quien recibió el token, distinto en cada compra y ligado a sus datos. Si alguien copia el mensaje y lo repite, no sirve.</li></ul><p>La especificación agrega el <b>PAR</b> (<i>Payment Account Reference</i>, referencia de la cuenta de pago), un identificador de 29 caracteres ligado a la cuenta que hay detrás del PAN y de sus tokens. Sirve para que el comercio reconozca que dos pagos vienen de la misma cuenta, por ejemplo para programas de puntos, sin ver el número. No permite cobrar.</p><h3>Cómo nace el token de Patricia</h3><p>El 15 de octubre Patricia se suscribió a la «Caja del mes» (<a href="05-pagos-recurrentes.html">cap. 5</a>). En ese momento Pasarela Ejemplo pidió el token de red:</p></div><figure class="fig fig-flujo" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 620 412" role="img" aria-label="Secuencia de la emisión de un token de red para la suscripción de Patricia: Pasarela Ejemplo pide el token con la tarjeta, el proveedor de servicios de tokens de la red consulta al emisor, que verifica a la titular, y devuelve el token 4555 0198 2264 3715 a la pasarela.">
+<defs><marker id="pp07-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp07-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp07-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp07-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp07-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp07-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp07-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="12.5" y="8" width="130" height="48" rx="8" class="c-fis"/>
+<text x="77.5" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">Patricia</text>
+<line x1="77.5" y1="56" x2="77.5" y2="406" class="vida"/>
+<rect x="167.5" y="8" width="130" height="48" rx="8" class="c-tra"/>
+<text x="232.5" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">Pasarela</text>
+<text x="232.5" y="44.2" text-anchor="middle" class="t" style="font-size:12px">(solicitante)</text>
+<line x1="232.5" y1="56" x2="232.5" y2="406" class="vida"/>
+<rect x="322.5" y="8" width="130" height="48" rx="8" class="c-red"/>
+<text x="387.5" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">TSP de</text>
+<text x="387.5" y="44.2" text-anchor="middle" class="t" style="font-size:12px">la red</text>
+<line x1="387.5" y1="56" x2="387.5" y2="406" class="vida"/>
+<rect x="477.5" y="8" width="130" height="48" rx="8" class="c-enl"/>
+<text x="542.5" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">Banco</text>
+<text x="542.5" y="44.2" text-anchor="middle" class="t" style="font-size:12px">Ejemplo</text>
+<line x1="542.5" y1="56" x2="542.5" y2="406" class="vida"/>
+<text x="155" y="87" text-anchor="middle" class="t" style="font-size:11.5px">① acepta guardar la tarjeta</text>
+<path d="M81.5 94 L228.5 94" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp07-2-fis)"/>
+<text x="310" y="133" text-anchor="middle" class="t" style="font-size:11.5px">② pide token con el PAN</text>
+<path d="M236.5 140 L383.5 140" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp07-2-tra)"/>
+<text x="465" y="179" text-anchor="middle" class="t" style="font-size:11.5px">③ ¿se puede tokenizar?</text>
+<path d="M391.5 186 L538.5 186" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp07-2-red)"/>
+<text x="310" y="225" text-anchor="middle" class="t" style="font-size:11.5px">④ verifica a la titular si hace falta</text>
+<path d="M538.5 232 L81.5 232" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp07-2-enl)"/>
+<text x="465" y="271" text-anchor="middle" class="t" style="font-size:11.5px">⑤ aprobado</text>
+<path d="M538.5 278 L391.5 278" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp07-2-g)"/>
+<text x="310" y="317" text-anchor="middle" class="t" style="font-size:11.5px">⑥ token …3715 y su vencimiento</text>
+<path d="M383.5 324 L236.5 324" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp07-2-g)"/>
+<rect x="170" y="350" width="124" height="28" rx="6" class="caja"/>
+<text x="232" y="368.5" text-anchor="middle" class="t" style="font-size:11.5px">guarda el token</text>
+</svg></div><figcaption><b>La emisión de un token de red.</b> El solicitante no lo crea: lo pide. La red pregunta al emisor, que puede aprobar, rechazar o pedir que la titular pruebe quién es (línea punteada). El resultado es un token con su propio vencimiento.</figcaption></figure><div class="prose"><h3>Cómo se usa en un cobro</h3></div><figure class="fig fig-flujo" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 600 412" role="img" aria-label="Secuencia de un cobro con token de red: la pasarela envía el token y el criptograma al adquirente y este a la red; el proveedor de tokens comprueba el dominio y el criptograma, cambia el token por el número real y lo entrega al emisor, que responde; la respuesta vuelve con el token.">
+<defs><marker id="pp07-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp07-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp07-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp07-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp07-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp07-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp07-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10.0" y="8" width="130" height="48" rx="8" class="c-tra"/>
+<text x="75.0" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">Pasarela</text>
+<line x1="75.0" y1="56" x2="75.0" y2="406" class="vida"/>
+<rect x="160.0" y="8" width="130" height="48" rx="8" class="c-apl"/>
+<text x="225.0" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">Adquirente</text>
+<line x1="225.0" y1="56" x2="225.0" y2="406" class="vida"/>
+<rect x="310.0" y="8" width="130" height="48" rx="8" class="c-red"/>
+<text x="375.0" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">Red y TSP</text>
+<line x1="375.0" y1="56" x2="375.0" y2="406" class="vida"/>
+<rect x="460.0" y="8" width="130" height="48" rx="8" class="c-enl"/>
+<text x="525.0" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">Emisor</text>
+<line x1="525.0" y1="56" x2="525.0" y2="406" class="vida"/>
+<text x="150" y="87" text-anchor="middle" class="t" style="font-size:11.5px">① token + criptograma</text>
+<path d="M79.0 94 L221.0 94" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp07-3-tra)"/>
+<text x="300" y="133" text-anchor="middle" class="t" style="font-size:11.5px">② token + criptograma</text>
+<path d="M229.0 140 L371.0 140" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp07-3-apl)"/>
+<rect x="165" y="166" width="420" height="28" rx="6" class="caja"/>
+<text x="375" y="184.5" text-anchor="middle" class="t" style="font-size:11.5px">③ TSP: ¿dominio y criptograma válidos?</text>
+<text x="450" y="225" text-anchor="middle" class="t" style="font-size:11.5px">④ PAN real + resultado</text>
+<path d="M379.0 232 L521.0 232" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp07-3-red)"/>
+<text x="450" y="271" text-anchor="middle" class="t" style="font-size:11.5px">⑤ aprueba (00)</text>
+<path d="M521.0 278 L379.0 278" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp07-3-g)"/>
+<text x="300" y="317" text-anchor="middle" class="t" style="font-size:11.5px">⑥ respuesta con el token</text>
+<path d="M371.0 324 L229.0 324" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp07-3-g)"/>
+<text x="150" y="363" text-anchor="middle" class="t" style="font-size:11.5px">⑦ respuesta</text>
+<path d="M221.0 370 L79.0 370" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp07-3-g)"/>
+</svg></div><figcaption><b>El token viaja en lugar del número.</b> El ejemplo es un cobro que inicia la clienta, por eso lleva criptograma. El proveedor de tokens revisa dos cosas antes de cambiar el token por el PAN: que el comercio y el canal estén permitidos y que el criptograma corresponda. El emisor ve el número real y decide como siempre. La respuesta vuelve con el token, así que la pasarela nunca ve el PAN de este cobro.</figcaption></figure><div class="prose"><p>Ese paso ③ se llama <b>destokenización</b> (<i>detokenization</i>) y ocurre del lado de la red. Cada cobro lleva, además del token, el dato de seguridad que corresponde a quién lo inicia: si paga la clienta, un criptograma nuevo de un solo uso; si cobra la tienda sola (<b>MIT</b>, <i>Merchant-Initiated Transaction</i>, operación iniciada por el comercio, como la suscripción de diciembre), lo que fije cada red, junto con la referencia al primer cobro. El mensaje de autorización es el de siempre, ISO 8583 (<a href="https://aaramirez.github.io/banca/13-iso-8583.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 13</a>), con campos para el token y el criptograma.</p><p>Para probar qué se lleva un ladrón, roba tú mismo la base.</p></div><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Roba la base</h3></div><p class="hint">Elige qué guarda la tienda de la tarjeta de Patricia, roba la base de datos y, antes de ver cada resultado, predice si el ladrón lo logra. Prueba también el caso en que se lleva la clave secreta de la tienda, la que permite a su programa llamar a la <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación) de la pasarela.</p><style>
+[id="07-lab-1"] .pp07a-op{display:flex;flex-wrap:wrap;gap:6px}
+[id="07-lab-1"] .pp07a-h{margin:0;font:600 .8rem var(--f-display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+[id="07-lab-1"] .pp07a-db{font:500 .82rem var(--f-mono);overflow-wrap:anywhere;display:grid;gap:4px}
+[id="07-lab-1"] .pp07a-t{display:grid;gap:8px}
+[id="07-lab-1"] .pp07a-f{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:6px;font:500 .88rem var(--f-display)}
+[id="07-lab-1"] label{font:500 .86rem var(--f-display)}
+</style>
+<p class="pp07a-h">1. Qué guarda la tienda de la tarjeta de Patricia</p>
+<div class="pp07a-op" id="pp07a-s" role="group" aria-label="Qué guarda la tienda">
+<button type="button" data-v="pan">El número tal cual</button>
+<button type="button" data-v="cif">Número cifrado (clave en el mismo servidor)</button>
+<button type="button" data-v="gw">Token de la pasarela</button>
+<button type="button" data-v="red">Token de red</button>
+<button type="button" data-v="dis">Pagó con billetera (token del teléfono)</button>
+</div>
+<div class="readout texto"><div class="pp07a-db" id="pp07a-db" aria-live="polite"></div></div>
+<label><input type="checkbox" id="pp07a-k"> El ladrón también se llevó la clave secreta de la tienda (<code>pe_live_…</code>)</label>
+<div class="btns"><button type="button" class="primary" id="pp07a-r">Robar la base de datos</button></div>
+<p class="pp07a-h">2. Predice antes de probar: ¿el ladrón lo logra?</p>
+<div class="pp07a-t" id="pp07a-t"></div>
+<div class="readout texto" id="pp07a-o" aria-live="polite"></div></div><div class="prose"><p>Con el laboratorio hecho, volvamos a dos detalles del token de la pasarela:</p><ul><li><b>El token es de la pasarela, no de la tienda.</b> Si Barro y Telar cambia de pasarela, los tokens no le sirven a la nueva. Las pasarelas suelen ofrecer una <b>migración de la bóveda</b> (<i>vault migration</i>) entre proveedores certificados, que se pide por escrito y tarda.</li><li><b>La clave secreta vale oro.</b> Quien tenga la clave <code>pe_live_…</code> de la tienda puede llamar a la API y crear cobros con los tokens guardados. No obtiene el número, y el dinero cae en la cuenta de Barro y Telar, pero puede cobrar de más o devolver dinero. Si se filtra, se <b>rota</b> (<i>rotate</i>, se cambia por una nueva) de inmediato.</li></ul><p>La pasarela, por su parte, está obligada a proteger esa bóveda como la joya del sistema: ahí sí están los números.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Construye una bóveda y un token de red de juguete</h3></div><p>En la carpeta <code>pasarelas-de-pago</code> del <a href="01-el-mapa-del-pago-en-linea.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>tok07_boveda.py</code>. Usa solo la biblioteca estándar y números ficticios; no se conecta a nada. El criptograma simulado es un <b>HMAC</b> (<i>Hash-based Message Authentication Code</i>, código de autenticación de mensajes basado en hash: un sello que solo calcula quien tiene la clave).</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Bóveda de pasarela y token de red, simulados. Todos los números son ficticios.</span>
+<span class="ln"># Simplificación: aquí todo cobro lleva criptograma; en la realidad, en los que inicia</span>
+<span class="ln"># la tienda sola (MIT) cada red fija qué acompaña al token.</span>
+<span class="ln">import hashlib, hmac, secrets</span>
+<span class="ln"></span>
+<span class="ln">PAN = "4555011356984417"          # la crédito de Patricia</span>
+<span class="ln">NUEVO_PAN = "4555011355260181"    # la que recibe tras el fraude</span>
+<span class="ln">TOKEN_RED = "4555019822643715"    # token de red para Barro y Telar</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def luhn(numero):</span>
+<span class="ln">    suma = 0</span>
+<span class="ln">    for i, d in enumerate(reversed(numero)):</span>
+<span class="ln">        n = int(d)</span>
+<span class="ln">        if i % 2:</span>
+<span class="ln">            n = n * 2 - 9 if n &gt; 4 else n * 2</span>
+<span class="ln">        suma += n</span>
+<span class="ln">    return suma % 10 == 0</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">boveda = {}                                 # en la pasarela: token -&gt; número</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def token_de_pasarela(pan):</span>
+<span class="ln">    token = "tok_pe_" + secrets.token_hex(5)</span>
+<span class="ln">    boveda[token] = pan</span>
+<span class="ln">    return token</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">red = {TOKEN_RED: {"pan": PAN, "comercio": "PEJ-SUB-004127",</span>
+<span class="ln">                   "clave": secrets.token_bytes(32), "contador": 0, "activo": True}}</span>
+<span class="ln">usados = set()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def criptograma(token, centavos, comercio, contador):</span>
+<span class="ln">    dato = f"{token}|{centavos}|{comercio}|{contador}".encode()</span>
+<span class="ln">    return hmac.new(red[token]["clave"], dato, hashlib.sha256).hexdigest()[:16]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def pedir_criptograma(token, centavos, comercio):</span>
+<span class="ln">    red[token]["contador"] += 1</span>
+<span class="ln">    n = red[token]["contador"]</span>
+<span class="ln">    return n, criptograma(token, centavos, comercio, n)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def autorizar(token, centavos, comercio, contador, sello):</span>
+<span class="ln">    t = red[token]</span>
+<span class="ln">    if not t["activo"]:</span>
+<span class="ln">        return "rechazado: token suspendido"</span>
+<span class="ln">    if comercio != t["comercio"]:</span>
+<span class="ln">        return "rechazado: el token no vale en este comercio"</span>
+<span class="ln">    if not hmac.compare_digest(sello, criptograma(token, centavos, comercio, contador)):</span>
+<span class="ln">        return "rechazado: criptograma no corresponde"</span>
+<span class="ln">    if (token, contador) in usados:</span>
+<span class="ln">        return "rechazado: criptograma ya usado"</span>
+<span class="ln">    usados.add((token, contador))</span>
+<span class="ln">    return f"aprobado (el emisor ve el PAN ····{t['pan'][-4:]})"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("Luhn:", luhn(PAN), luhn(NUEVO_PAN), luhn(TOKEN_RED))</span>
+<span class="ln">tok = token_de_pasarela(PAN)</span>
+<span class="ln">print("La tienda guarda:", tok, "····" + PAN[-4:])</span>
+<span class="ln">n, c = pedir_criptograma(TOKEN_RED, 2400, "PEJ-SUB-004127")</span>
+<span class="ln">print("1. Cobro legítimo:        ", autorizar(TOKEN_RED, 2400, "PEJ-SUB-004127", n, c))</span>
+<span class="ln">print("2. El mismo, repetido:    ", autorizar(TOKEN_RED, 2400, "PEJ-SUB-004127", n, c))</span>
+<span class="ln">print("3. Monto cambiado:        ", autorizar(TOKEN_RED, 99900, "PEJ-SUB-004127", n, c))</span>
+<span class="ln">print("4. En otro comercio:      ", autorizar(TOKEN_RED, 2400, "OTRA-TIENDA", n, c))</span>
+<span class="ln"></span>
+<span class="ln">print("-- El banco reemplaza la tarjeta --")</span>
+<span class="ln">red[TOKEN_RED]["pan"] = NUEVO_PAN</span>
+<span class="ln">n, c = pedir_criptograma(TOKEN_RED, 2400, "PEJ-SUB-004127")</span>
+<span class="ln">print("5. Mismo token, otro PAN: ", autorizar(TOKEN_RED, 2400, "PEJ-SUB-004127", n, c))</span>
+<span class="ln">print("La bóveda de la pasarela sigue en ····" + boveda[tok][-4:])</span>
+<span class="ln"></span>
+<span class="ln">red[TOKEN_RED]["activo"] = False</span>
+<span class="ln">n, c = pedir_criptograma(TOKEN_RED, 2400, "PEJ-SUB-004127")</span>
+<span class="ln">print("6. Token suspendido:      ", autorizar(TOKEN_RED, 2400, "PEJ-SUB-004127", n, c))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 77 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Antes de correrlo, predice cuáles de los seis intentos aprobará el emisor. Luego ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python tok07_boveda.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Después, cambia el último dígito de <code>TOKEN_RED</code> y mira qué dice Luhn.</p><p><b>Qué observar:</b> aprueban el 1 y el 5. El 2 falla porque el criptograma ya se usó, el 3 porque el sello no corresponde al monto y el 4 porque el token no vale fuera de su comercio. Fíjate también en qué número queda en la bóveda y en la red después del reemplazo: lo usarás en el laboratorio de la tarjeta reemplazada, más abajo. Es un modelo simplificado: el juguete pone criptograma a todo cobro (en un MIT real cada red fija qué acompaña al token) y un criptograma real lo calculan normas de las redes con claves protegidas en hardware.</p></div></section>
+<section><h2>El token del dispositivo: la tarjeta que se carga en la billetera del teléfono y quién la aprueba</h2><div class="prose"><p>Patricia tiene además su tarjeta en la billetera del teléfono. Al agregarla, la billetera no guarda el plástico: pide a la red un token para <b>ese aparato</b>, que <a href="https://aaramirez.github.io/banca/16-pasarelas-de-pago.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 16</a> llama <b>DPAN</b> (<i>Device Primary Account Number</i>, número de cuenta del dispositivo). En el caso es <code>4555 0199 4071 6633</code> (<a href="https://aaramirez.github.io/puntos-de-venta/09-billeteras-y-softpos.html" target="_blank" rel="noopener">cómo se usa en la tienda física</a>).</p></div><figure class="fig fig-flujo" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 620 412" role="img" aria-label="Secuencia del alta de una tarjeta en la billetera del teléfono: el teléfono envía la tarjeta a la billetera, esta pide el token al proveedor de la red, el emisor aprueba, pide una verificación o rechaza, y el token queda guardado en un elemento seguro del teléfono.">
+<defs><marker id="pp07-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp07-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp07-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp07-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp07-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp07-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp07-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="12.5" y="8" width="130" height="48" rx="8" class="c-fis"/>
+<text x="77.5" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">Teléfono</text>
+<line x1="77.5" y1="56" x2="77.5" y2="406" class="vida"/>
+<rect x="167.5" y="8" width="130" height="48" rx="8" class="c-apl"/>
+<text x="232.5" y="36.2" text-anchor="middle" class="t t-b" style="font-size:12px">Billetera</text>
+<line x1="232.5" y1="56" x2="232.5" y2="406" class="vida"/>
+<rect x="322.5" y="8" width="130" height="48" rx="8" class="c-red"/>
+<text x="387.5" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">TSP de</text>
+<text x="387.5" y="44.2" text-anchor="middle" class="t" style="font-size:12px">la red</text>
+<line x1="387.5" y1="56" x2="387.5" y2="406" class="vida"/>
+<rect x="477.5" y="8" width="130" height="48" rx="8" class="c-enl"/>
+<text x="542.5" y="28.2" text-anchor="middle" class="t t-b" style="font-size:12px">Banco</text>
+<text x="542.5" y="44.2" text-anchor="middle" class="t" style="font-size:12px">Ejemplo</text>
+<line x1="542.5" y1="56" x2="542.5" y2="406" class="vida"/>
+<text x="155" y="87" text-anchor="middle" class="t" style="font-size:11.5px">① foto o datos de la tarjeta</text>
+<path d="M81.5 94 L228.5 94" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp07-4-fis)"/>
+<text x="310" y="133" text-anchor="middle" class="t" style="font-size:11.5px">② pide token para este equipo</text>
+<path d="M236.5 140 L383.5 140" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp07-4-apl)"/>
+<text x="465" y="179" text-anchor="middle" class="t" style="font-size:11.5px">③ datos del equipo y la tarjeta</text>
+<path d="M391.5 186 L538.5 186" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp07-4-red)"/>
+<rect x="326" y="212" width="279" height="28" rx="6" class="caja"/>
+<text x="465" y="230.5" text-anchor="middle" class="t" style="font-size:11.5px">④ aprueba, verifica o rechaza</text>
+<text x="310" y="271" text-anchor="middle" class="t" style="font-size:11.5px">⑤ código o aviso en la app</text>
+<path d="M538.5 278 L81.5 278" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp07-4-enl)"/>
+<text x="310" y="317" text-anchor="middle" class="t" style="font-size:11.5px">⑥ Patricia confirma</text>
+<path d="M81.5 324 L538.5 324" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp07-4-fis)"/>
+<text x="232" y="363" text-anchor="middle" class="t" style="font-size:11.5px">⑦ token …6633 al elemento seguro</text>
+<path d="M383.5 370 L81.5 370" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp07-4-g)"/>
+</svg></div><figcaption><b>El alta en la billetera.</b> La billetera pide, la red pregunta al emisor y el emisor manda: puede aprobar directo, pedir una verificación (un código o la app del banco) o rechazar. Sin ese paso, a un ladrón le bastaría fotografiar una tarjeta ajena para cargarla en su teléfono.</figcaption></figure><div class="prose"><p>El token del teléfono se diferencia de los anteriores por dónde vive: en un <b>elemento seguro</b> (<i>secure element</i>, un chip protegido) o en un entorno protegido del sistema, y cada pago lleva un código generado allí. La documentación pública de Apple, por ejemplo, explica que el número de cuenta del dispositivo se guarda en ese chip, no en sus servidores, y que ni Apple ni el teléfono envían el número real de la tarjeta al comercio.</p><p>Lo que aprueba el emisor al dar de alta pesa: si verifica mal, un estafador que consiguió los datos de una tarjeta por engaño puede cargarla en su propio teléfono. La autenticación del titular en la app del banco se ve en <a href="https://aaramirez.github.io/banca-digital/04-autenticacion-fuerte.html" target="_blank" rel="noopener">Banca digital, cap. 4</a>.</p><p>En las compras en línea, cuando Patricia paga con la billetera en el <i>checkout</i>, la tienda recibe un token y un criptograma de una sola compra; guardarlos no permite volver a cobrar.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Lee qué queda y qué no queda en el teléfono</h3></div><p>Abre el artículo público de Apple sobre <a href="https://support.apple.com/en-us/101554" target="_blank" rel="noopener">seguridad y privacidad de Apple Pay</a> (en inglés; Apple es un ejemplo del mercado, no necesitas cuenta).</p><ol class="steps"><li><span>Busca dónde se guarda el <i>Device Account Number</i>.</span></li><li><span>Busca qué recibe el comercio en una tienda y en una app o sitio web.</span></li><li><span>Busca qué se puede hacer si se pierde el aparato.</span></li></ol><p><b>Qué observar:</b> el número sustituto vive en el chip seguro del aparato y no en los servidores de Apple; el comercio recibe ese número y un código de seguridad por transacción, nunca el número real; y al perder el teléfono se puede suspender o borrar sin anular la tarjeta física.</p></div></section>
+<section><h2>El ciclo de vida del token: se suspende, se renueva y sobrevive al cambio de tarjeta</h2><div class="prose"><p>Un token no es para siempre. La especificación habla de su <b>ciclo de vida</b> (<i>lifecycle management</i>): se activa, se suspende, se actualizan sus datos y se elimina. Lo puede disparar el emisor, el solicitante o la red.</p><p>Antes de ver los casos, prueba con el más común: la tarjeta cambia o desaparece y llega el siguiente cobro.</p></div><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La tarjeta reemplazada</h3></div><p class="hint">Elige qué guardó la tienda, qué le pasa a la tarjeta y si hay actualizador de tarjetas. Predice si el siguiente cobro de 24,00 pasa antes de verlo.</p><style>
+[id="07-lab-2"] .pp07b-op{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+[id="07-lab-2"] .pp07b-op label{display:grid;gap:4px;font:500 .86rem var(--f-display)}
+[id="07-lab-2"] select{font:500 .9rem var(--f-display);padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);max-width:100%}
+[id="07-lab-2"] .pp07b-l{display:grid;gap:6px}
+[id="07-lab-2"] .pp07b-p{border-left:4px solid var(--line);padding:4px 10px;font:500 .9rem var(--f-display)}
+[id="07-lab-2"] .pp07b-p.ok{border-color:var(--good)}
+[id="07-lab-2"] .pp07b-p.no{border-color:var(--warm)}
+</style>
+<div class="pp07b-op">
+<label>La tienda o la pasarela guardó<select id="pp07b-s"><option value="pan">El número de la tarjeta</option><option value="gw">Un token de la pasarela</option><option value="red">Un token de red</option></select></label>
+<label>Qué le pasa a la tarjeta 4417<select id="pp07b-e"><option value="rob">Se cancela por fraude y llega una nueva</option><option value="ven">Vence y el banco emite otra</option><option value="cie">El banco cierra la cuenta</option></select></label>
+<label style="align-content:end"><span><input type="checkbox" id="pp07b-a"> Inscritos en el actualizador de tarjetas</span></label>
+</div>
+<p class="hint">Predice: ¿pasa el siguiente cobro de 24,00 de la «Caja del mes»?</p>
+<div class="btns"><button type="button" id="pp07b-si">Creo que pasa</button><button type="button" id="pp07b-no">Creo que no pasa</button></div>
+<div class="pp07b-l" id="pp07b-l" aria-live="polite"></div>
+<div class="readout texto" id="pp07b-r" aria-live="polite"></div></div><figure class="fig fig-flujo" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 620 330" role="img" aria-label="Máquina de estados de un token de red: se solicita, queda activo, puede suspenderse y reactivarse, se actualiza cuando el banco cambia la tarjeta sin que el token cambie, y termina eliminado.">
+<defs><marker id="pp07-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp07-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp07-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp07-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp07-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp07-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp07-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="40" width="130" height="56" rx="8" class="c-fis"/>
+<text x="75.0" y="64.2" text-anchor="middle" class="t t-b" style="font-size:12px">Solicitado</text>
+<text x="75.0" y="80.2" text-anchor="middle" class="t" style="font-size:12px">esperando emisor</text>
+<rect x="245" y="40" width="130" height="56" rx="8" class="c-enl"/>
+<text x="310.0" y="64.2" text-anchor="middle" class="t t-b" style="font-size:12px">Activo</text>
+<text x="310.0" y="80.2" text-anchor="middle" class="t" style="font-size:12px">puede cobrar</text>
+<rect x="480" y="40" width="130" height="56" rx="8" class="c-tra"/>
+<text x="545.0" y="64.2" text-anchor="middle" class="t t-b" style="font-size:12px">Suspendido</text>
+<text x="545.0" y="80.2" text-anchor="middle" class="t" style="font-size:12px">no cobra</text>
+<rect x="245" y="236" width="130" height="56" rx="8" class="caja"/>
+<text x="310.0" y="260.2" text-anchor="middle" class="t t-b" style="font-size:12px">Eliminado</text>
+<text x="310.0" y="276.2" text-anchor="middle" class="t" style="font-size:12px">fin</text>
+<path d="M142 68 L241 68" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp07-5-enl)"/>
+<text x="192" y="60" text-anchor="middle" class="t" style="font-size:11.5px">aprobado</text>
+<path d="M377 54 L476 54" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp07-5-tra)"/>
+<text x="427" y="46" text-anchor="middle" class="t" style="font-size:11.5px">suspender</text>
+<path d="M478 84 L379 84" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp07-5-enl)"/>
+<text x="427" y="102" text-anchor="middle" class="t" style="font-size:11.5px">reactivar</text>
+<path d="M288 98 C230 170 330 170 318 100" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp07-5-apl)"/>
+<text x="160" y="140" text-anchor="middle" class="t" style="font-size:11.5px">el emisor cambia el PAN:</text>
+<text x="160" y="156" text-anchor="middle" class="t" style="font-size:11.5px">mismo token, otro número detrás</text>
+<path d="M350 98 L350 232" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#pp07-5-warm)"/>
+<text x="358" y="190" text-anchor="start" class="t" style="font-size:11.5px">el comercio o el emisor lo borra</text>
+<path d="M75 98 C75 260 160 264 241 264" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#pp07-5-warm)"/>
+<text x="110" y="290" text-anchor="middle" class="t" style="font-size:11.5px">rechazado</text>
+<path d="M545 98 C545 260 460 264 379 264" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#pp07-5-warm)"/>
+<text x="530" y="290" text-anchor="middle" class="t" style="font-size:11.5px">se elimina</text>
+</svg></div><figcaption><b>La vida de un token de red.</b> Se solicita, queda activo, se puede suspender y reactivar, y termina eliminado. La flecha que vuelve sobre «Activo» es la más útil: cuando el banco cambia la tarjeta, lo que cambia es lo que hay detrás del token, no el token.</figcaption></figure><div class="prose"><p>Casos que le pueden pasar a Barro y Telar:</p><div class="tbl"><table><thead><tr><th>Qué ocurre</th><th>Quién avisa</th><th>Efecto en el token</th></tr></thead><tbody><tr><td>Patricia pierde el teléfono</td><td>ella, al banco o a la billetera</td><td>se suspende o elimina el token del dispositivo; la tarjeta sigue</td></tr><tr><td>El banco sospecha fraude</td><td>el emisor</td><td>suspende el token mientras investiga</td></tr><tr><td>Se reemplaza la tarjeta</td><td>el emisor</td><td>el token sigue; la red lo apunta al número nuevo</td></tr><tr><td>Se cierra la cuenta</td><td>el emisor</td><td>el token se elimina</td></tr><tr><td>Patricia borra su tarjeta guardada en la tienda</td><td>la tienda, a la pasarela</td><td>se borra el token de la pasarela y se pide eliminar el de red</td></tr></tbody></table></div><p>El 11 de enero de 2028, cuando Banco Ejemplo bloquee la 4417, y el 12, cuando le dé a Patricia la tarjeta terminada en 0181, el token <code>4555 0198 2264 3715</code> seguirá siendo el mismo y la suscripción pasará, como cuenta el <a href="05-pagos-recurrentes.html">cap. 5</a>. En cambio, quien guardó el número, o una bóveda que no recibió aviso del cambio, se quedará con una tarjeta muerta.</p><p>Ojo: el token de dispositivo no siempre sobrevive solo; según el emisor, el teléfono puede pedir que la titular vuelva a verificar la tarjeta nueva.</p></div></section>
+<section><h2>Cifrado punto a punto, en una línea (a fondo en Cómo funciona un banco, cap. 21)</h2><div class="prose"><p>En una caja física, el <b>cifrado punto a punto</b> (<b>P2PE</b>, <i>point-to-point encryption</i>) cifra los datos de la tarjeta en el terminal hasta el lugar donde se descifran; la tokenización reemplaza el dato guardado y son complementarios (<a href="https://aaramirez.github.io/banca/21-criptografia-bancaria.html" target="_blank" rel="noopener">Criptografía bancaria</a>).</p></div></section>
+<section><h2>Lo que reduce del alcance de PCI DSS, en una línea (a fondo en el cap. 22)</h2><div class="prose"><p><b>PCI DSS</b> (<i>Payment Card Industry Data Security Standard</i>, estándar de seguridad de datos de la industria de tarjetas) se aplica a quien guarda, procesa o transmite el PAN: un sistema que solo tiene tokens y no puede convertirlos de vuelta puede quedar fuera de buena parte del <b>alcance</b> (<i>scope</i>), pero la bóveda y la destokenización siguen dentro, y la página de pago todavía puede tener obligaciones (<a href="https://aaramirez.github.io/banca/22-estandares-de-seguridad.html" target="_blank" rel="noopener">Estándares de seguridad</a>).</p></div><div class="ml"><b>En la práctica</b><p>Si tu comercio dice «no guardamos tarjetas», pregunta qué guarda exactamente: ¿un token de la pasarela, de red, o el número «por si acaso» en un correo, una hoja de cálculo o un registro de errores? Los números completos aparecen donde nadie los busca, y ahí es donde se roban.</p></div><div class="caso"><b>Un caso real</b><p>Una tienda en línea de la región guardaba el número completo de las tarjetas en una columna «para que el cliente no tuviera que escribirlo» y, de paso, dejaba copias en los registros de errores del servidor. Al migrar a tokens de su pasarela descubrió que la limpieza difícil no era la tabla de clientes, sino las copias antiguas en registros y respaldos. La regla de diseño que quedó: el número nunca entra al sistema de la tienda.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Un token sirve en un solo lugar para una sola cosa: si se lo roban de ahí, no sirve en ningún otro.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre un número cifrado y un token?</summary><p>El cifrado se revierte con la clave; el token no se calcula a partir del número, y la correspondencia vive en una bóveda aparte.</p></details><details><summary>¿Qué se lleva un ladrón que roba la base de una tienda que guarda tokens de pasarela?</summary><p>Tokens, marca y últimos cuatro dígitos. Fuera de esa pasarela y de ese comercio no sirven; el peligro mayor es que se lleve además la clave secreta.</p></details><details><summary>¿Quién genera un token de red y quién lo pide?</summary><p>Lo genera el proveedor de servicios de tokens (la red); lo pide un solicitante registrado, como la pasarela en nombre de la tienda, con la aprobación del emisor.</p></details><details><summary>¿Para qué sirve el criptograma de cada compra?</summary><p>Para que copiar el mensaje no permita repetirlo: el sello está ligado a esa compra y solo lo calcula quien tiene la clave del token.</p></details><details><summary>¿Qué pasa con el token de red si el banco reemplaza la tarjeta?</summary><p>El token sigue igual y la red lo apunta al número nuevo.</p></details><details><summary>¿Por qué el emisor interviene al cargar una tarjeta en la billetera?</summary><p>Para verificar que quien la carga es el titular; si no, los datos robados bastarían para usarla desde otro teléfono.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un <b>elemento seguro</b> (<i>secure element</i>) y en qué se diferencia de guardar claves en la memoria normal del teléfono?<small>Pista: busca «secure element smartphone».</small></li><li>¿Cómo funciona una <b>bóveda</b> de tokens para que ni los administradores puedan leer los números?<small>Pista: busca «HSM key management tokenization vault».</small></li><li>¿Qué es un <b>rango de tokens</b> y quién reparte esos rangos?<small>Pista: mira cómo se asignan los números IIN según ISO/IEC 7812.</small></li><li>¿Qué otras cosas además de las tarjetas se tokenizan (cuentas bancarias, datos personales)?<small>Pista: busca «tokenization of bank account numbers» y «data masking».</small></li><li>¿Qué pide hoy tu pasarela para migrar tus tarjetas guardadas a otra?<small>Pista: busca «vault migration» en su documentación pública.</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.emvco.com/emv-technologies/payment-tokenisation/" target="_blank" rel="noopener">EMVCo: tokenización de pagos (inglés) <small>norma</small></a><a class="vid" href="https://www.emvco.com/wp-content/uploads/2023/03/EMVCo-Payment-Tokenisation-A-Guide-To-Use-Cases-v2.2.1.pdf" target="_blank" rel="noopener">EMVCo: guía de casos de uso de la tokenización de pagos (inglés, PDF) <small>referencia</small></a><a class="vid" href="https://www.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf" target="_blank" rel="noopener">PCI SSC: guía sobre tokenización y alcance de PCI DSS (inglés, PDF) <small>guía</small></a><a class="vid" href="https://support.apple.com/en-us/101554" target="_blank" rel="noopener">Apple: seguridad y privacidad de Apple Pay (inglés) <small>documentación de ejemplo</small></a><a class="vid" href="https://www.pcisecuritystandards.org/standards/p2pe/" target="_blank" rel="noopener">PCI SSC: cifrado punto a punto (inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const DB={
+    pan:['tarjetas: numero = 4555 0113 5698 4417','vence = 04/32 · titular = Patricia Rojas'],
+    cif:['tarjetas: numero_cifrado = 9f3a1c…b07e (AES)','config del mismo servidor: CLAVE = 6c1e…42'],
+    gw:['cobros: token = tok_pe_7QM2XA9K4D','marca = Visa · ultimos4 = 4417 · vence = 04/32'],
+    red:['cobros: token_de_red = 4555 0198 2264 3715','marca = Visa · ultimos4_tarjeta = 4417 · referencia = PE-…'],
+    dis:['cobros: id = PE-… · medio = billetera','marca = Visa · ultimos4 = 4417 · sin número ni criptograma reutilizable']
+  };
+  const T=[
+    ['otra','Comprar en otra tienda con lo robado'],
+    ['aqui','Crear cobros en la cuenta de Barro y Telar'],
+    ['vende','Venderle lo robado a otro estafador']
+  ];
+  function res(s,a,k){
+    const num=s==='pan'||s==='cif';
+    if(a==='otra'){
+      if(num)return [true,'Sí: el número y la fecha sirven en cualquier tienda que no pida el código de seguridad ni 3-D Secure.'];
+      if(s==='gw')return [false,'No: ese token solo significa algo dentro de la bóveda de Pasarela Ejemplo, para este comercio.'];
+      if(s==='red')return [false,'No: el token está limitado a este comercio y a internet, y el cobro necesita un criptograma que la base no tiene.'];
+      return [false,'No: la base no tiene nada reutilizable; el criptograma del teléfono era de una sola compra.'];
+    }
+    if(a==='aqui'){
+      if(!k)return [false,'No: sin la clave secreta nadie puede llamar a la API de la tienda.'];
+      if(num)return [true,'Sí, y además el número le sirve fuera. La tienda queda doblemente expuesta.'];
+      if(s==='dis')return [false,'No con lo guardado: para una compra con billetera hace falta que el teléfono genere otro criptograma.'];
+      return [true,'Sí, pero el dinero cae en la cuenta de Barro y Telar, no en la suya: puede molestar, cobrar de más o devolver. Se corta rotando la clave.'];
+    }
+    if(num)return [true,'Sí: número, fecha y nombre tienen mercado.'];
+    return [false,'No: fuera de su contexto el token no sirve para pagar.'];
+  }
+  let s='',robada=false;
+  function draw(){
+    document.querySelectorAll('#pp07a-s button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===s));
+    $('#pp07a-db').innerHTML=s?DB[s].map(l=>'<span>'+(robada?'[robado] ':'')+l+'</span>').join(''):'<span>La base está vacía: elige qué guarda la tienda.</span>';
+    $('#pp07a-t').innerHTML=robada?T.map(([id,t])=>'<div class="pp07a-f" data-a="'+id+'"><span>'+t+'</span><div class="btns"><button type="button" data-p="1">Creo que sí</button><button type="button" data-p="0">Creo que no</button></div></div>').join(''):'';
+    $('#pp07a-o').innerHTML=!s?'<span>Todavía no hay nada que robar.</span>':robada?'<span>Ya tienes la base. Predice cada intento.</span>':'<span>La tarjeta quedó guardada. Ahora roba la base.</span>';
+  }
+  $('#pp07a-s').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s=b.dataset.v;robada=false;draw();});
+  $('#pp07a-r').addEventListener('click',()=>{if(!s){$('#pp07a-o').innerHTML='<span class="warn">Primero elige qué guarda la tienda.</span>';return;}robada=true;draw();});
+  $('#pp07a-k').addEventListener('change',()=>{if(robada)draw();});
+  $('#pp07a-t').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;const f=b.closest('.pp07a-f');
+    const [ok,txt]=res(s,f.dataset.a,$('#pp07a-k').checked),dicho=b.dataset.p==='1';
+    f.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    let p=f.querySelector('p');if(!p){p=document.createElement('p');p.style.margin='0';f.appendChild(p);}
+    p.innerHTML='<strong>'+(ok?'El ladrón lo logra.':'El ladrón no puede.')+'</strong> '+(dicho===ok?'Acertaste. ':'Tu predicción no se cumplió. ')+txt;
+  });
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  function sim(s,e,a){
+    const p=[['ok','Antes del cambio: el cobro de 24,00 pasa con lo guardado.']];
+    const ev={rob:'El banco cancela la 4417 y emite la ··0181.',ven:'La tarjeta vence y el banco emite una con otra fecha.',cie:'El banco cierra la cuenta: ya no hay tarjeta nueva.'}[e];
+    p.push(['',ev]);
+    if(e==='cie'){
+      p.push(['no','Cobro de 24,00: rechazado (46, cuenta cerrada). Ningún mecanismo lo salva: no hay cuenta a la que apuntar.']);return {p,ok:false,n:'Hay que avisar a la clienta y pedirle otra forma de pago.'};
+    }
+    if(s==='red'){
+      p.push(['ok','El emisor avisa al proveedor de tokens: el mismo token ··3715 queda apuntando a la tarjeta nueva.']);
+      p.push(['ok','Cobro de 24,00: pasa. La tienda no tuvo que hacer nada.']);
+      return {p,ok:true,n:'El actualizador no interviene: el token de red ya se actualiza solo.'};
+    }
+    if(a){
+      p.push(['ok','El actualizador recibe del emisor el número o la fecha nuevos y los entrega '+(s==='gw'?'a la bóveda, que cambia lo que hay detrás del token.':'a quien guarda el número.')]);
+      p.push(['ok','Cobro de 24,00: pasa.']);
+      return {p,ok:true,n:'Depende de que el emisor participe y de que el dato llegue antes del cobro.'};
+    }
+    p.push(['no',(s==='gw'?'La bóveda sigue apuntando a la tarjeta vieja.':'Se guarda la tarjeta vieja.')]);
+    p.push(['no',e==='ven'?'Cobro de 24,00: rechazado (54, tarjeta vencida).':'Cobro de 24,00: rechazado (46, cuenta cerrada).']);
+    return {p,ok:false,n:'La clienta tiene que volver a escribir su tarjeta, y muchas no vuelven.'};
+  }
+  function limpiar(){$('#pp07b-l').innerHTML='';$('#pp07b-r').innerHTML='<span>Elige una predicción para ver qué pasa.</span>';['si','no'].forEach(x=>$('#pp07b-'+x).setAttribute('aria-pressed','false'));}
+  function probar(d){
+    const r=sim($('#pp07b-s').value,$('#pp07b-e').value,$('#pp07b-a').checked);
+    $('#pp07b-si').setAttribute('aria-pressed',d);$('#pp07b-no').setAttribute('aria-pressed',!d);
+    $('#pp07b-l').innerHTML=r.p.map(([c,t])=>'<div class="pp07b-p '+c+'">'+t+'</div>').join('');
+    $('#pp07b-r').innerHTML='<span class="'+(r.ok?'ok':'warn')+'">'+(r.ok?'El cobro pasa.':'El cobro no pasa.')+' '+(d===r.ok?'Acertaste.':'Tu predicción no se cumplió.')+'</span><span>'+r.n+'</span>';
+  }
+  $('#pp07b-si').addEventListener('click',()=>probar(true));
+  $('#pp07b-no').addEventListener('click',()=>probar(false));
+  ['s','e','a'].forEach(x=>$('#pp07b-'+x).addEventListener('change',limpiar));
+  limpiar();
+})();
+</script>
+</body>
+</html>

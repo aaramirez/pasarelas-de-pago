@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pasarela, PSP y agregador · Pasarelas de pago · Pasarelas de pago</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El pago en línea de punta a punta, contado para cualquier área: pasarelas, PSP y agregadores, el *checkout* y la API de pagos, los pagos recurrentes, los otros medios de pago, la tokenización, 3-D Secure, la conciliación del comercio, los *marketplaces* y la orquestación entre varios adquirentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="pasarela-psp-y-agregador">
+<header class="topbar"><a class="brand" href="index.html">Pasarelas de <b>pago</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 11</span><h1>Pasarela, PSP, agregador y orquestador: quién es quién</h1><p class="lede">Lunes 6 de septiembre de 2027. Jacinta quiere cobrar con tarjeta antes de octubre y encuentra cuatro clases de proveedores que dicen hacer lo mismo. La diferencia está en quién firma el contrato.</p><p class="descargas"><a href="02-pasarela-psp-y-agregador.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Lunes 6 de septiembre de 2027. <b>Jacinta Albornoz</b> tiene el catálogo listo, las fotos de sus piezas y la cuenta del negocio en Banco Ejemplo (<code>11-0061229-7</code>). Le falta cobrar. Busca «pasarela de pagos» y aparecen ofertas que mezclan las mismas palabras: unas cobran una mensualidad, otras un porcentaje por venta, unas piden un contrato con un banco y otras dicen «empieza hoy». Ella quiere una respuesta antes de octubre.</p><p>La pregunta que ordena todo no es técnica. Es <b>quién firma el contrato con el adquirente</b>, porque de ahí salen quién asume el riesgo y por dónde llega el dinero.</p></div></section>
+<section><h2>La pasarela pura: el cable entre la tienda y su adquirente</h2><div class="prose"><p>Antes de leer las definiciones, ubica los contratos de cada modelo. Si te equivocas, mejor: ahí está lo que este capítulo quiere enseñar.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Quién tiene el contrato?</h3></div><p class="hint">Elige un modelo y arrastra (o toca) cada participante a la casilla que te parece: quién firma con el adquirente, quién responde ante la red, quién paga si el comercio desaparece con reclamos pendientes y quién le deposita a la tienda. Después pulsa «Comprobar».</p><style>
+[id="02-lab-2"] .pp02b-chips{display:flex;flex-wrap:wrap;gap:8px}
+[id="02-lab-2"] .pp02b-chips button{cursor:grab}
+[id="02-lab-2"] .pp02b-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+[id="02-lab-2"] .pp02b-s{border:1.5px dashed var(--line);border-radius:10px;padding:10px;display:grid;gap:8px;align-content:start;text-align:left;min-height:96px;font:600 .84rem var(--f-display)}
+[id="02-lab-2"] .pp02b-s span.pp02b-v{display:block;border:1px solid var(--line);border-radius:7px;padding:6px;text-align:center;color:var(--muted);font-weight:500}
+[id="02-lab-2"] .pp02b-s.pp02b-ok{border-color:var(--good);border-style:solid;background:var(--good-soft)}
+[id="02-lab-2"] .pp02b-s.pp02b-mal{border-color:var(--warm);border-style:solid;background:var(--warm-soft)}
+</style>
+<div class="opciones"><label>Modelo
+<select id="pp02b-m"><option value="pura">Pasarela pura</option><option value="fac">PSP que actúa como facilitador (agregador)</option><option value="orq">Orquestador sobre varios adquirentes</option></select></label></div>
+<p class="hint">Toca un participante y luego una casilla, o arrástralo. Un mismo participante puede ir en varias casillas.</p>
+<div class="pp02b-chips" role="group" aria-label="Participantes" id="pp02b-ch"></div>
+<div class="pp02b-slots" id="pp02b-sl"></div>
+<div class="btns"><button type="button" class="primary" id="pp02b-ver">Comprobar</button><button type="button" id="pp02b-lim">Borrar</button></div>
+<div class="readout texto" id="pp02b-r" aria-live="polite"></div></div><div class="analogia"><b>Imagínalo así</b><p>Una pasarela pura es como el cable que conecta una caja registradora con el banco: lleva y trae mensajes de forma segura, pero no es dueña del dinero ni de la relación. El contrato para cobrar con tarjeta lo firma la tienda con su banco.</p></div><div class="prose"><p>La <b>pasarela de pagos</b> pura (<i>payment gateway</i>) recibe los datos de pago de la tienda, los protege, los envía al <b>adquirente</b> (<i>acquirer</i>, el banco o la entidad que tiene el contrato con el comercio) y devuelve la respuesta. No toca el dinero. La tienda firma dos contratos: uno con la pasarela, por el servicio técnico, y otro con su adquirente, que le asigna un <b>número de afiliación</b> (<b>MID</b>, <i>Merchant Identification Number</i>, identificador de comercio) y le cobra la <b>tasa de descuento</b> (lo que el adquirente retiene de cada venta; su composición está en <a href="https://aaramirez.github.io/puntos-de-venta/02-adquirencia.html" target="_blank" rel="noopener">Puntos de venta, cap. 2</a>).</p></div><figure class="fig fig-flujo" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 500 402" role="img" aria-label="Secuencia de una venta con pasarela pura: la tienda envía los datos a la pasarela, la pasarela pide la autorización al adquirente, el adquirente la lleva a la red y al emisor, la respuesta vuelve, y más tarde el adquirente deposita el dinero directamente a la tienda.">
+<defs><marker id="pp02-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp02-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp02-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp02-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp02-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp02-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp02-1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp02-1-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="12.5" y="8" width="100" height="40" rx="8" class="c-apl"/>
+<text x="62.5" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11px">Tienda</text>
+<path d="M62.5 50 L62.5 396" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="137.5" y="8" width="100" height="40" rx="8" class="c-tra"/>
+<text x="187.5" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11px">Pasarela</text>
+<path d="M187.5 50 L187.5 396" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="262.5" y="8" width="100" height="40" rx="8" class="c-tra"/>
+<text x="312.5" y="32.0" text-anchor="middle" class="t t-b" style="font-size:11px">Adquirente</text>
+<path d="M312.5 50 L312.5 396" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="387.5" y="8" width="100" height="40" rx="8" class="c-red"/>
+<text x="437.5" y="24.8" text-anchor="middle" class="t t-b" style="font-size:11px">Red y</text>
+<text x="437.5" y="39.1" text-anchor="middle" class="t" style="font-size:11px">emisor</text>
+<path d="M437.5 50 L437.5 396" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<path d="M62.5 84 L187.5 84" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp02-1-apl)"/>
+<rect x="79.4" y="67.0" width="91.2" height="15" rx="3" style="fill:var(--card)"/>
+<text x="125.0" y="78" text-anchor="middle" class="t" style="font-size:11px">datos del pago</text>
+<circle cx="76.5" cy="95" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="76.5" y="99" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<path d="M187.5 124 L312.5 124" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp02-1-tra)"/>
+<rect x="219.3" y="107.0" width="61.5" height="15" rx="3" style="fill:var(--card)"/>
+<text x="250.0" y="118" text-anchor="middle" class="t" style="font-size:11px">autorizar</text>
+<circle cx="201.5" cy="135" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="201.5" y="139" text-anchor="middle" class="t t-b" style="font-size:11px">2</text>
+<path d="M312.5 164 L437.5 164" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp02-1-red)"/>
+<rect x="359.1" y="147.0" width="31.8" height="15" rx="3" style="fill:var(--card)"/>
+<text x="375.0" y="158" text-anchor="middle" class="t" style="font-size:11px">0100</text>
+<circle cx="326.5" cy="175" r="9" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="326.5" y="179" text-anchor="middle" class="t t-b" style="font-size:11px">3</text>
+<path d="M437.5 204 L312.5 204" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp02-1-red)"/>
+<rect x="329.4" y="187.0" width="91.2" height="15" rx="3" style="fill:var(--card)"/>
+<text x="375.0" y="198" text-anchor="middle" class="t" style="font-size:11px">0110: aprobada</text>
+<circle cx="423.5" cy="215" r="9" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.6"/>
+<text x="423.5" y="219" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<path d="M312.5 244 L187.5 244" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp02-1-tra)"/>
+<rect x="222.2" y="227.0" width="55.5" height="15" rx="3" style="fill:var(--card)"/>
+<text x="250.0" y="238" text-anchor="middle" class="t" style="font-size:11px">aprobada</text>
+<circle cx="298.5" cy="255" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="298.5" y="259" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+<path d="M187.5 284 L62.5 284" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp02-1-tra)"/>
+<rect x="97.2" y="267.0" width="55.5" height="15" rx="3" style="fill:var(--card)"/>
+<text x="125.0" y="278" text-anchor="middle" class="t" style="font-size:11px">aprobada</text>
+<circle cx="173.5" cy="295" r="9" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="173.5" y="299" text-anchor="middle" class="t t-b" style="font-size:11px">6</text>
+<rect x="157.5" y="306" width="185.0" height="24" rx="8" class="caja"/>
+<text x="250.0" y="322" text-anchor="middle" class="t" style="font-size:11px">después: liquidación</text>
+<path d="M312.5 364 L62.5 364" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp02-1-enl)"/>
+<rect x="85.5" y="347.0" width="204.0" height="15" rx="3" style="fill:var(--card)"/>
+<text x="187.5" y="358" text-anchor="middle" class="t" style="font-size:11px">abono (sin pasar por la pasarela)</text>
+<circle cx="298.5" cy="375" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.6"/>
+<text x="298.5" y="379" text-anchor="middle" class="t t-b" style="font-size:11px">7</text>
+</svg></div><figcaption><b>La pasarela pura en una venta.</b> La pasarela lleva los mensajes; el adquirente tiene el contrato con la tienda y le deposita el dinero. Mira que la flecha del abono no pasa por la pasarela.</figcaption></figure><div class="prose"><p>En el curso, así trabajan <b>Hogar Ejemplo</b> y la panadería de Clotilde Mejías, que en enero de 2028 abrirá su tienda en línea con Pasarela Ejemplo sobre el contrato que ya tiene con Adquirencia Ejemplo. La tarifa de pasarela pura de Pasarela Ejemplo es <b>25,00 al mes más 0,10 por transacción</b>, y aparte va la tasa del adquirente.</p></div></section>
+<section><h2>El proveedor de servicios de pago (PSP): pasarela, adquirencia y liquidación en un solo contrato</h2><div class="analogia"><b>Imagínalo así</b><p>En vez de contratar por separado la luz, el agua y el gas, alquilas un local «con servicios incluidos». Pagas un solo recibo y no te enteras de cómo se arma por dentro.</p></div><div class="prose"><p>El <b>proveedor de servicios de pago</b>, o <b>PSP</b> (<i>payment service provider</i>), junta en un contrato varias funciones: la pasarela, el vínculo con un adquirente (o él mismo actúa como adquirente), la <b>liquidación</b> (el movimiento del dinero) y los reportes. La tienda recibe un solo abono, un solo informe y una sola tarifa, por lo general un porcentaje más un monto fijo por venta.</p></div><figure class="fig fig-arquitectura" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 500 330" role="img" aria-label="Arriba: con pasarela pura, la tienda firma dos contratos, uno técnico con la pasarela y otro con el adquirente. Abajo: con un PSP, la tienda firma un solo contrato y el PSP se encarga de la pasarela, del adquirente y de la liquidación.">
+<defs><marker id="pp02-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp02-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp02-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp02-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp02-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp02-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp02-2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp02-2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="250" y="16" text-anchor="middle" class="t t-b" style="font-size:13px">Pasarela pura: dos contratos</text>
+<rect x="10" y="56" width="120" height="48" rx="8" class="c-apl"/>
+<text x="70.0" y="84.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Tienda</text>
+<rect x="360" y="26" width="130" height="44" rx="8" class="c-tra"/>
+<text x="425.0" y="44.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Pasarela</text>
+<text x="425.0" y="59.6" text-anchor="middle" class="t" style="font-size:11.5px">(servicio técnico)</text>
+<rect x="360" y="90" width="130" height="44" rx="8" class="c-tra"/>
+<text x="425.0" y="108.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Adquirente</text>
+<text x="425.0" y="123.6" text-anchor="middle" class="t" style="font-size:11.5px">(tasa y abono)</text>
+<path d="M132 72 L356 48" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp02-2-tra)"/>
+<rect x="210.3" y="43.0" width="67.4" height="15" rx="3" style="fill:var(--card)"/>
+<text x="244" y="54" text-anchor="middle" class="t" style="font-size:11px">contrato 1</text>
+<path d="M132 90 L356 112" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp02-2-tra)"/>
+<rect x="210.3" y="105.0" width="67.4" height="15" rx="3" style="fill:var(--card)"/>
+<text x="244" y="116" text-anchor="middle" class="t" style="font-size:11px">contrato 2</text>
+<path d="M10 160 L490 160" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<text x="250" y="186" text-anchor="middle" class="t t-b" style="font-size:13px">PSP: un contrato</text>
+<rect x="10" y="240" width="120" height="48" rx="8" class="c-apl"/>
+<text x="70.0" y="268.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Tienda</text>
+<rect x="230" y="198" width="260" height="126" rx="8" class="caja"/>
+<text x="360" y="215" text-anchor="middle" class="t t-b" style="font-size:13px">PSP</text>
+<rect x="246" y="224" width="110" height="40" rx="8" class="c-tra"/>
+<text x="301.0" y="248.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Pasarela</text>
+<rect x="366" y="224" width="110" height="40" rx="8" class="c-tra"/>
+<text x="421.0" y="248.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Adquirencia</text>
+<rect x="246" y="272" width="230" height="40" rx="8" class="c-enl"/>
+<text x="361.0" y="296.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Liquidación y reportes</text>
+<path d="M132 264 L226 264" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp02-2-apl)"/>
+<rect x="144.3" y="245.0" width="67.4" height="15" rx="3" style="fill:var(--card)"/>
+<text x="178" y="256" text-anchor="middle" class="t" style="font-size:11px">1 contrato</text>
+</svg></div><figcaption><b>Un solo contrato.</b> Arriba, los dos contratos que la tienda tendría con una pasarela pura. Abajo, el PSP que los agrupa: la tienda firma una vez y el PSP se encarga del adquirente.</figcaption></figure><div class="prose"><p>Cuando el PSP hace que la tienda no necesite contrato propio con el adquirente, actúa como <b>facilitador</b> (o agregador), que es el siguiente modelo. Algunos PSP grandes ofrecen a comercios grandes una cuenta propia con adquirencia incluida; la forma concreta depende del contrato, así que conviene leerlo.</p></div></section>
+<section><h2>El agregador o facilitador de pagos: el comercio que vende bajo el contrato de otro</h2><div class="analogia"><b>Imagínalo así</b><p>En una feria de artesanos hay una sola caja. El organizador tiene el permiso ante la ciudad y cada puesto vende bajo ese permiso. Si un puesto estafa a alguien, quien responde ante la ciudad es el organizador.</p></div><div class="prose"><p>El <b>facilitador de pagos</b> (<i>payment facilitator</i>, el término de las reglas de las redes), también llamado <b>agregador</b>, firma <b>un contrato maestro</b> con un adquirente y da de alta bajo él a muchos comercios pequeños, los <b>subcomercios</b> (<i>submerchants</i> o <i>sponsored merchants</i>, comercios patrocinados). La tienda no necesita su propio contrato con el adquirente, por eso puede empezar en pocos días.</p><p>A cambio, el facilitador responde por cada subcomercio ante su adquirente, así que revisa quién entra, vigila lo que vende y puede retener dinero. El adquirente sigue respondiendo ante la red por todo. Las redes exigen, además, que un subcomercio que crece mucho firme un contrato directo con un adquirente; el umbral lo fija cada red y cada región.</p></div><figure class="fig fig-arquitectura" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 500 320" role="img" aria-label="Jerarquía del modelo de facilitador: la red de tarjetas trata con el adquirente; el adquirente firma un contrato maestro con el facilitador Pasarela Ejemplo; y el facilitador afilia a muchos subcomercios, entre ellos Barro y Telar, con el identificador PEJ-SUB-004127.">
+<defs><marker id="pp02-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp02-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp02-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp02-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp02-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp02-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp02-3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp02-3-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="170" y="8" width="160" height="40" rx="8" class="c-red"/>
+<text x="250.0" y="32.3" text-anchor="middle" class="t t-b" style="font-size:12px">Red de tarjetas</text>
+<rect x="170" y="82" width="160" height="44" rx="8" class="c-tra"/>
+<text x="250.0" y="100.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Adquirente</text>
+<text x="250.0" y="115.6" text-anchor="middle" class="t" style="font-size:11.5px">Adquirencia Ejemplo</text>
+<rect x="160" y="162" width="180" height="44" rx="8" class="c-apl"/>
+<text x="250.0" y="180.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Facilitador</text>
+<text x="250.0" y="195.6" text-anchor="middle" class="t" style="font-size:11.5px">Pasarela Ejemplo</text>
+<path d="M250 50 L250 80" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp02-3-red)"/>
+<rect x="274.2" y="57.0" width="43.6" height="15" rx="3" style="fill:var(--card)"/>
+<text x="296" y="68" text-anchor="middle" class="t" style="font-size:11px">reglas</text>
+<path d="M250 128 L250 160" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp02-3-tra)"/>
+<rect x="274.5" y="137.0" width="103.0" height="15" rx="3" style="fill:var(--card)"/>
+<text x="326" y="148" text-anchor="middle" class="t" style="font-size:11px">contrato maestro</text>
+<rect x="10" y="252" width="150" height="46" rx="8" class="c-enl"/>
+<text x="85.0" y="271.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Barro y Telar</text>
+<text x="85.0" y="286.6" text-anchor="middle" class="t" style="font-size:11.5px">PEJ-SUB-004127</text>
+<path d="M250 208 L85 248" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp02-3-apl)"/>
+<rect x="175" y="252" width="150" height="46" rx="8" class="c-enl"/>
+<text x="250.0" y="271.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Otra tienda</text>
+<text x="250.0" y="286.6" text-anchor="middle" class="t" style="font-size:11.5px">subcomercio</text>
+<path d="M250 208 L250 248" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp02-3-apl)"/>
+<rect x="340" y="252" width="150" height="46" rx="8" class="c-enl"/>
+<text x="415.0" y="271.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Otra tienda</text>
+<text x="415.0" y="286.6" text-anchor="middle" class="t" style="font-size:11.5px">subcomercio</text>
+<path d="M250 208 L415 248" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp02-3-apl)"/>
+<text x="250" y="314" text-anchor="middle" class="t" style="font-size:11.5px">Cada uno responde ante el de arriba por el de abajo</text>
+</svg></div><figcaption><b>Un contrato maestro y muchos subcomercios.</b> La red trata con el adquirente; el adquirente, con el facilitador; y el facilitador, con cada tienda. Las líneas son responsabilidad, de arriba hacia abajo.</figcaption></figure><div class="prose"><p>Este es el modelo que Jacinta elige: Pasarela Ejemplo actúa como <b>facilitador</b> (PSP) y Barro y Telar queda como subcomercio bajo su contrato maestro con Adquirencia Ejemplo. Para el alta, Pasarela Ejemplo le pide:</p><ul><li>el registro del negocio;</li><li>un documento de identidad de Jacinta;</li><li>la cuenta bancaria donde quiere cobrar;</li><li>un sitio con las políticas de envío y devolución visibles.</li></ul><p>El objetivo de esos papeles es <b>conocer al cliente y al negocio</b> (en inglés, <i>KYC</i>, <i>Know Your Customer</i>, y <i>KYB</i>, <i>Know Your Business</i>): quién vende, qué vende y si el nombre no aparece en listas de comercios dados de baja por fraude (las redes mantienen registros así). Jacinta declara un volumen de <b>3 000,00 al mes</b>.</p><p>El <b>miércoles 8 de septiembre</b>, <b>Casilda Ochoa</b>, gerenta de riesgo y afiliación de Pasarela Ejemplo, aprueba el alta. Barro y Telar recibe el identificador de subcomercio <b><code>PEJ-SUB-004127</code></b> y el <b>MCC</b> (<i>Merchant Category Code</i>, código de categoría del comercio) <b>5970</b>, que corresponde a tiendas de materiales de arte y manualidades. No se le retiene una reserva al inicio, pero durante los primeros 90 días cada pedido tiene un <b>límite de 1 000,00</b>.</p></div><figure class="fig fig-flujo" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 500 300" role="img" aria-label="Alta de un subcomercio en cuatro pasos: el 6 de septiembre la tienda entrega registro, identidad, cuenta y políticas del sitio; el facilitador verifica al vendedor y sus riesgos; decide aprobar, pedir más o rechazar; y el 8 de septiembre Casilda Ochoa aprueba y entrega el identificador y los límites.">
+<defs><marker id="pp02-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp02-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp02-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp02-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp02-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp02-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp02-4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp02-4-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="120" y="8" width="260" height="46" rx="8" class="c-apl"/>
+<text x="250.0" y="27.5" text-anchor="middle" class="t t-b" style="font-size:12px">1. La tienda entrega documentos</text>
+<text x="250.0" y="43.1" text-anchor="middle" class="t" style="font-size:12px">lunes 6-9</text>
+<rect x="120" y="84" width="260" height="46" rx="8" class="c-tra"/>
+<text x="250.0" y="103.5" text-anchor="middle" class="t t-b" style="font-size:12px">2. El facilitador verifica</text>
+<text x="250.0" y="119.1" text-anchor="middle" class="t" style="font-size:12px">quién vende, qué vende, listas</text>
+<rect x="120" y="160" width="260" height="40" rx="8" class="c-red"/>
+<text x="250.0" y="184.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">3. ¿Decide?</text>
+<rect x="10" y="234" width="150" height="46" rx="8" class="c-enl"/>
+<text x="85.0" y="253.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Aprueba (8-9)</text>
+<text x="85.0" y="268.6" text-anchor="middle" class="t" style="font-size:11.5px">PEJ-SUB-004127</text>
+<rect x="175" y="234" width="150" height="46" rx="8" class="caja"/>
+<text x="250.0" y="253.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Pide más</text>
+<text x="250.0" y="268.6" text-anchor="middle" class="t" style="font-size:11.5px">documentos</text>
+<rect x="340" y="234" width="150" height="46" rx="8" class="caja"/>
+<text x="415.0" y="253.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Rechaza</text>
+<text x="415.0" y="268.6" text-anchor="middle" class="t" style="font-size:11.5px">con el motivo</text>
+<path d="M250 56 L250 82" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp02-4-g)"/>
+<path d="M250 132 L250 158" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp02-4-g)"/>
+<path d="M122 180 H85 V232" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#pp02-4-ok)"/>
+<path d="M250 202 L250 232" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp02-4-g)"/>
+<path d="M378 180 H415 V232" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#pp02-4-w)"/>
+<text x="250" y="296" text-anchor="middle" class="t" style="font-size:11.5px">Límite inicial: 1 000,00 por pedido, 90 días</text>
+</svg></div><figcaption><b>El alta de un subcomercio.</b> La tienda entrega documentos, el facilitador los revisa y decide: aprueba, pide más o rechaza. La aprobación queda registrada con un identificador y con los límites iniciales.</figcaption></figure><div class="prose"><p>La tarifa de Barro y Telar como subcomercio es <b>3,40 % más 0,30</b> por venta con tarjeta nacional, <b>1,50 % adicional</b> con tarjeta extranjera, sin mensualidad, con abono a la cuenta en <b>D+2 hábil</b> (dos días hábiles después de la captura) a las 11:00. Qué puede hacer un <b><i>marketplace</b></i> (mercado en línea donde venden varios vendedores bajo una plataforma) que cobra por otros está en el capítulo <a href="10-agregadores-y-marketplaces.html">10</a>.</p></div><figure class="fig fig-flujo" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 480 394" role="img" aria-label="Recorrido de una venta con facilitador: la tienda pide el cobro a Pasarela Ejemplo, que pide la autorización a Adquirencia Ejemplo y esta al emisor por la red. Para el dinero, el emisor paga al adquirente por la red, el adquirente lo entrega a Pasarela Ejemplo y ella abona a Barro y Telar, descontada la comisión, en D más 2 hábil.">
+<defs><marker id="pp02-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp02-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp02-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp02-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp02-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp02-6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp02-6-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp02-6-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="3.0" y="8" width="114.0" height="40" rx="8" class="c-enl"/>
+<text x="60.0" y="25" text-anchor="middle" class="t t-b" style="font-size:11px">Barro y</text>
+<text x="60.0" y="40" text-anchor="middle" class="t t-b" style="font-size:11px">Telar</text>
+<path d="M60.0 50 L60.0 390" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="123.0" y="8" width="114.0" height="40" rx="8" class="c-apl"/>
+<text x="180.0" y="25" text-anchor="middle" class="t t-b" style="font-size:11px">Pasarela</text>
+<text x="180.0" y="40" text-anchor="middle" class="t t-b" style="font-size:11px">Ejemplo</text>
+<path d="M180.0 50 L180.0 390" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="243.0" y="8" width="114.0" height="40" rx="8" class="c-tra"/>
+<text x="300.0" y="25" text-anchor="middle" class="t t-b" style="font-size:11px">Adquirencia</text>
+<text x="300.0" y="40" text-anchor="middle" class="t t-b" style="font-size:11px">Ejemplo</text>
+<path d="M300.0 50 L300.0 390" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="363.0" y="8" width="114.0" height="40" rx="8" class="c-red"/>
+<text x="420.0" y="25" text-anchor="middle" class="t t-b" style="font-size:11px">Red y</text>
+<text x="420.0" y="40" text-anchor="middle" class="t t-b" style="font-size:11px">emisor</text>
+<path d="M420.0 50 L420.0 390" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<path d="M60.0 82 L180.0 82" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp02-6-enl)"/>
+<rect x="66.7" y="63" width="106.7" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="76.7" cy="70.5" r="8" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="76.7" y="74.5" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<text x="129.0" y="74.5" text-anchor="middle" class="t" style="font-size:11px">pide el cobro</text>
+<path d="M180.0 118 L300.0 118" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp02-6-apl)"/>
+<rect x="183.7" y="99" width="112.6" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="193.7" cy="106.5" r="8" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="193.7" y="110.5" text-anchor="middle" class="t t-b" style="font-size:11px">2</text>
+<text x="249.0" y="110.5" text-anchor="middle" class="t" style="font-size:11px">pide autorizar</text>
+<path d="M300.0 154 L420.0 154" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp02-6-tra)"/>
+<rect x="333.2" y="135" width="53.6" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="343.2" cy="142.5" r="8" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="343.2" y="146.5" text-anchor="middle" class="t t-b" style="font-size:11px">3</text>
+<text x="369.0" y="146.5" text-anchor="middle" class="t" style="font-size:11px">0100</text>
+<path d="M420.0 190 L300.0 190" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp02-6-red)"/>
+<rect x="321.4" y="171" width="77.2" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="331.4" cy="178.5" r="8" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="331.4" y="182.5" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<text x="369.0" y="182.5" text-anchor="middle" class="t" style="font-size:11px">aprobada</text>
+<path d="M300.0 226 L180.0 226" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp02-6-tra)"/>
+<rect x="201.4" y="207" width="77.2" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="211.4" cy="214.5" r="8" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="211.4" y="218.5" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+<text x="249.0" y="218.5" text-anchor="middle" class="t" style="font-size:11px">aprobada</text>
+<path d="M180.0 262 L60.0 262" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp02-6-apl)"/>
+<rect x="90.2" y="243" width="59.5" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="100.2" cy="250.5" r="8" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="100.2" y="254.5" text-anchor="middle" class="t t-b" style="font-size:11px">6</text>
+<text x="129.0" y="254.5" text-anchor="middle" class="t" style="font-size:11px">aviso</text>
+<path d="M420.0 298 L300.0 298" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp02-6-red)"/>
+<rect x="286.0" y="279" width="148.0" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="296.0" cy="286.5" r="8" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="296.0" y="290.5" text-anchor="middle" class="t t-b" style="font-size:11px">7</text>
+<text x="369.0" y="290.5" text-anchor="middle" class="t" style="font-size:11px">dinero (liquidación)</text>
+<path d="M300.0 334 L180.0 334" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp02-6-tra)"/>
+<rect x="207.3" y="315" width="65.4" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="217.3" cy="322.5" r="8" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="217.3" y="326.5" text-anchor="middle" class="t t-b" style="font-size:11px">7</text>
+<text x="249.0" y="326.5" text-anchor="middle" class="t" style="font-size:11px">dinero</text>
+<path d="M180.0 370 L60.0 370" style="fill:none;stroke:var(--c-apl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp02-6-apl)"/>
+<rect x="69.6" y="351" width="100.8" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="79.6" cy="358.5" r="8" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="79.6" y="362.5" text-anchor="middle" class="t t-b" style="font-size:11px">8</text>
+<text x="129.0" y="362.5" text-anchor="middle" class="t" style="font-size:11px">abono en D+2</text>
+</svg></div><figcaption><b>El dinero con facilitador.</b> Las flechas continuas son mensajes de la venta y las punteadas, dinero. El adquirente no le abona a la tienda: le entrega el dinero a Pasarela Ejemplo, que descuenta su comisión y abona a Barro y Telar en D+2 hábil. Compáralo con la figura de la pasarela pura.</figcaption></figure></section>
+<section><h2>El orquestador: una capa encima de varias pasarelas y adquirentes</h2><div class="analogia"><b>Imagínalo así</b><p>Un despachador de taxis no tiene taxis propios. Recibe tu pedido y lo manda al que esté libre, más cerca o más barato. Si uno se avería, llama a otro.</p></div><div class="prose"><p>El <b>orquestador de pagos</b> (<i>payment orchestrator</i>) es una capa de software que se conecta con <b>varias</b> pasarelas, adquirentes y medios de pago y decide por cuál mandar cada cobro, según el país, el monto, el costo o la tasa de aprobación. La tienda integra una sola vez. El orquestador normalmente <b>no es adquirente ni tiene el dinero</b>: cada proveedor que está detrás sigue con su contrato con la tienda. Spreedly y Primer son ejemplos públicos de este tipo de producto.</p></div><figure class="fig fig-arquitectura" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 500 290" role="img" aria-label="Arquitectura de un orquestador: la tienda se integra una sola vez con el orquestador, que envía cada cobro al adquirente A, al adquirente B o a un medio local. Si el primero falla, prueba con el segundo.">
+<defs><marker id="pp02-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp02-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp02-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp02-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp02-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp02-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp02-5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp02-5-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="10" y="112" width="100" height="48" rx="8" class="c-apl"/>
+<text x="60.0" y="140.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">Tienda</text>
+<rect x="172" y="104" width="140" height="64" rx="8" class="c-tra"/>
+<text x="242.0" y="125.2" text-anchor="middle" class="t t-b" style="font-size:11.5px">Orquestador</text>
+<text x="242.0" y="140.1" text-anchor="middle" class="t" style="font-size:11.5px">reglas: país,</text>
+<text x="242.0" y="155.1" text-anchor="middle" class="t" style="font-size:11.5px">monto, costo</text>
+<path d="M112 136 L168 136" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp02-5-apl)"/>
+<rect x="115.2" y="117.0" width="49.6" height="15" rx="3" style="fill:var(--card)"/>
+<text x="140" y="128" text-anchor="middle" class="t" style="font-size:11px">una vez</text>
+<rect x="380" y="20" width="110" height="46" rx="8" class="c-red"/>
+<text x="435.0" y="47.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Adquirente A</text>
+<rect x="380" y="112" width="110" height="46" rx="8" class="c-red"/>
+<text x="435.0" y="139.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Adquirente B</text>
+<rect x="380" y="204" width="110" height="46" rx="8" class="c-enl"/>
+<text x="435.0" y="231.1" text-anchor="middle" class="t t-b" style="font-size:11.5px">Medio local</text>
+<path d="M314 118 L376 50" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp02-5-tra)"/>
+<path d="M314 136 L376 136" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp02-5-tra)"/>
+<path d="M314 156 L376 224" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp02-5-tra)"/>
+<rect x="311.3" y="115.0" width="67.4" height="15" rx="3" style="fill:var(--card)"/>
+<text x="345" y="126" text-anchor="middle" class="t" style="font-size:11px">si falla A</text>
+<text x="250" y="280" text-anchor="middle" class="t" style="font-size:11.5px">La tienda conserva su contrato con cada proveedor</text>
+</svg></div><figcaption><b>Una conexión, varios caminos.</b> El orquestador recibe el cobro y elige entre dos adquirentes y un medio local. Si el primero falla, puede probar con el segundo. El enrutamiento a fondo está en el capítulo <a href="11-orquestacion-y-aprobacion.html">11</a>.</figcaption></figure><div class="prose"><p>A Barro y Telar no le hace falta todavía: tiene una sola pasarela y un solo país. Empieza a tener sentido cuando hay varios países, varios adquirentes o un volumen que justifique el costo.</p></div></section>
+<section><h2>Ejemplos públicos del mercado y lo que ofrece cada modelo</h2><div class="prose"><p>Estas empresas aparecen solo como ejemplos públicos, sin recomendarlas. Muchas ofrecen más de un modelo, así que lee qué contrato firmas, no cómo se presentan. En la tabla, <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones) es la puerta por la que un programa usa el servicio, y el <b><i>checkout</b></i> es la página de pago.</p><div class="tbl"><table><thead><tr><th>Ejemplo</th><th>Cómo suele presentarse</th><th>Qué mirar</th></tr></thead><tbody><tr><td><a href="https://docs.stripe.com/payments/checkout" target="_blank" rel="noopener">Stripe</a></td><td>PSP con página de pago, campos incrustados y API; producto aparte para <i>marketplaces</i></td><td>países donde opera y tipo de cuenta</td></tr><tr><td><a href="https://docs.adyen.com/online-payments/" target="_blank" rel="noopener">Adyen</a></td><td>PSP y adquirente en varios países, orientado a empresas medianas y grandes</td><td>requisitos mínimos de volumen y contrato</td></tr><tr><td>Mercado Pago</td><td>agregador en América Latina, con enlaces de pago y <i>checkout</i></td><td>plazo de abono y reglas de retención</td></tr><tr><td>PayPal y Braintree</td><td>billetera y pasarela</td><td>qué parte es billetera y qué parte pasarela</td></tr><tr><td>dLocal</td><td>pagos locales para vender a países emergentes</td><td>qué medios locales cubre en cada país</td></tr><tr><td>Spreedly, Primer</td><td>orquestadores</td><td>con qué pasarelas y adquirentes se conectan</td></tr></tbody></table></div><p>Y así queda el modelo, resumido:</p><div class="tbl"><table><thead><tr><th></th><th>Pasarela pura</th><th>PSP o facilitador</th><th>Orquestador</th></tr></thead><tbody><tr><td>Contrato con el adquirente</td><td>la tienda</td><td>el PSP (la tienda es subcomercio)</td><td>la tienda, con cada uno</td></tr><tr><td>Quién deposita el dinero</td><td>el adquirente</td><td>el PSP</td><td>cada adquirente</td></tr><tr><td>Tiempo de alta habitual</td><td>semanas</td><td>días</td><td>semanas</td></tr><tr><td>Lo que cambia la tienda</td><td>un proveedor técnico</td><td>todo en un paquete</td><td>una sola integración para varios</td></tr></tbody></table></div></div></section>
+<section><h2>Cómo elige un comercio: costo, plazos de pago, países, medios de pago y riesgo</h2><div class="prose"><p>Jacinta compara tres cosas y deja dos para después.</p><p><b>Costo.</b> Con pasarela pura debería firmar además con un adquirente. Adquirencia Ejemplo le cotiza, en este ejemplo, <b>3,00 %</b> por una tienda en línea nueva (es más alta que la de la panadería, 2,70 % con crédito en el mostrador, porque en línea no hay tarjeta presente). Pide además unas tres semanas de alta. La cuenta a 3 000,00 al mes, con pedidos de 45,00 (unos 67 pedidos) y todas las tarjetas nacionales:</p><div class="tbl"><table><thead><tr><th>Modelo</th><th>Cuenta del mes</th><th>Costo</th></tr></thead><tbody><tr><td>Facilitador</td><td>3,40 % de 3 015,00 = 102,51; más 67 × 0,30 = 20,10</td><td><b>122,61</b></td></tr><tr><td>Pasarela pura</td><td>25,00; más 67 × 0,10 = 6,70; más 3,00 % de 3 015,00 = 90,45</td><td><b>122,15</b></td></tr></tbody></table></div><p>A ese volumen cuestan casi lo mismo. El facilitador, además, la deja vender en dos días, sin mensualidad. Si la tienda llega a 412 pedidos por 18 540,00 en un mes, la pasarela pura costaría <b>622,40</b> y el facilitador <b>753,96</b>: 131,56 menos al mes. Por eso la decisión se revisa cuando el volumen cambia.</p><p><b>Plazo de pago.</b> El facilitador abona en D+2 hábil; el adquirente de la panadería, al día hábil siguiente (T+1). Con ventas de 3 000,00 al mes, un día de diferencia es poco; con 300 000,00, es flujo de caja que importa.</p><p><b>Países y medios.</b> Barro y Telar vende en un país. El facilitador trae billeteras, PagoAhora, efectivo con referencia y «compra ahora, paga después» sin más contratos (capítulo <a href="06-otros-medios-de-pago.html">6</a>).</p><p><b>Riesgo.</b> Con el facilitador, él responde ante el adquirente y puede frenar la cuenta o retener dinero si ve algo raro. Con contrato propio, el riesgo y la negociación son de la tienda.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Qué modelo le sirve?</h3></div><p class="hint">Mueve el tamaño de la tienda, el pedido promedio, el porcentaje de tarjetas extranjeras, los países y los medios de pago que necesita. Mira cuánto costaría cada modelo al mes y cuál cumple lo que pides. Los precios de la pasarela pura y del orquestador son de ejemplo.</p><style>
+[id="02-lab-1"] .pp02a-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px 18px}
+[id="02-lab-1"] .pp02a-ck{display:flex;flex-wrap:wrap;gap:8px 16px;font:500 .86rem var(--f-display)}
+[id="02-lab-1"] .pp02a-m{display:grid;gap:10px}
+[id="02-lab-1"] .pp02a-f{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:5px;font:500 .84rem var(--f-display)}
+[id="02-lab-1"] .pp02a-f.pp02a-mejor{border-color:var(--good);background:var(--good-soft)}
+[id="02-lab-1"] .pp02a-f b{font-size:.95rem}
+[id="02-lab-1"] .pp02a-bar{height:12px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper)}
+[id="02-lab-1"] .pp02a-bar i{display:block;height:100%;background:var(--accent)}
+[id="02-lab-1"] .pp02a-aviso{color:var(--warm);font-weight:600}
+</style>
+<div class="pp02a-g">
+<label class="ctl">Pedidos al mes<output id="pp02a-n-o"></output><input type="range" id="pp02a-n" min="0" max="3000" step="1" value="67"></label>
+<label class="ctl">Pedido promedio (dólares)<output id="pp02a-t-o"></output><input type="range" id="pp02a-t" min="5" max="300" step="5" value="45"></label>
+<label class="ctl">Ventas con tarjeta extranjera<output id="pp02a-e-o"></output><input type="range" id="pp02a-e" min="0" max="100" step="5" value="0"></label>
+</div>
+<div class="opciones">
+<label>Dónde vende<select id="pp02a-p"><option value="1">Un solo país</option><option value="2">Dos o tres países</option><option value="9">Muchos países</option></select></label>
+<label>Cuándo necesita empezar<select id="pp02a-c"><option value="ya">Esta semana</option><option value="mes">Puede esperar un mes o más</option></select></label>
+</div>
+<div class="pp02a-ck" role="group" aria-label="Medios de pago que necesita">
+<span><b>Además de tarjeta:</b></span>
+<label><input type="checkbox" id="pp02a-loc"> transferencia inmediata, efectivo y cuotas</label>
+<label><input type="checkbox" id="pp02a-fail"> un segundo camino si un proveedor se cae</label>
+</div>
+<div class="pp02a-m" id="pp02a-m" aria-live="polite"></div>
+<div class="readout texto" id="pp02a-r" aria-live="polite"></div>
+<p class="hint">Supuestos. Pasarela pura: 25,00 al mes, 0,10 por transacción y 3,00 % de tasa del adquirente (1,00 % adicional si la tarjeta es extranjera). Facilitador: la tarifa de Pasarela Ejemplo, 3,40 % + 0,30 (1,50 % adicional extranjera). Orquestador (precios de ejemplo): 300,00 al mes, dos conexiones de 25,00, 0,10 por transacción y 2,50 % (0,50 % adicional extranjera).</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Encuentra el punto donde conviene cambiar de modelo</h3></div><p>En la carpeta <code>pasarelas-de-pago</code> del <a href="01-el-mapa-del-pago-en-linea.html">cap. 1</a>, activa el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>cap02_modelos.py</code>. Los precios son de ejemplo.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Costo mensual de dos modelos para una tienda en línea (en dólares).</span>
+<span class="ln">import sys</span>
+<span class="ln">from decimal import Decimal as D, ROUND_HALF_UP</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def c(x):</span>
+<span class="ln">    return x.quantize(D("0.01"), ROUND_HALF_UP)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def facilitador(n, ventas, extr):</span>
+<span class="ln">    return c(ventas * D("0.034") + n * D("0.30") + extr * D("0.015"))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def pasarela_pura(n, ventas, extr, tasa=D("0.030")):</span>
+<span class="ln">    return c(D("25") + n * D("0.10") + ventas * tasa + extr * D("0.010"))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">ticket = D(sys.argv[1]) if len(sys.argv) &gt; 1 else D("45")</span>
+<span class="ln">extranjeras = D(sys.argv[2]) / 100 if len(sys.argv) &gt; 2 else D("0")</span>
+<span class="ln"></span>
+<span class="ln">print("pedidos  ventas     facilitador  pasarela pura  conviene")</span>
+<span class="ln">for n in [20, 40, 64, 67, 100, 151, 412, 900]:</span>
+<span class="ln">    v = ticket * n</span>
+<span class="ln">    ext = v * extranjeras</span>
+<span class="ln">    f, p = facilitador(n, v, ext), pasarela_pura(n, v, ext)</span>
+<span class="ln">    mejor = "facilitador" if f &lt;= p else "pasarela pura"</span>
+<span class="ln">    print(f"{n:&gt;7}  {v:&gt;9}  {f:&gt;11}  {p:&gt;13}  {mejor}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 27 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python cap02_modelos.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python cap02_modelos.py 90</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python cap02_modelos.py 45 30</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Busca en la primera tabla la fila donde cambia la respuesta.</span></li><li><span>Compara el resultado con un pedido promedio de 90,00: ¿cambia a la misma cantidad de pedidos o antes?</span></li></ol><p><b>Qué observar:</b> con un pedido promedio de 45,00 la pasarela pura empieza a ser más barata a partir de unos 66 pedidos; con 90,00, antes, porque pesa más el porcentaje y menos la mensualidad. Con 30 % de ventas extranjeras el punto se mueve otra vez. El programa no cuenta el tiempo de alta, ni la diferencia de plazo de abono, ni el trabajo de conciliar dos reportes.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Lee lo que te cobrarían de verdad y busca tu categoría</h3></div><p>Usa páginas públicas sin cuenta.</p><ol class="steps"><li><span>Abre la <a href="https://stripe.com/pricing" target="_blank" rel="noopener">página de precios de Stripe</a>, solo como ejemplo, y apunta cuántos componentes distintos tiene la tarifa: porcentaje, monto fijo, recargo internacional, cargos por devolución o disputa.</span></li><li><span>Abre la <a href="https://docs.stripe.com/issuing/categories" target="_blank" rel="noopener">lista de categorías de comercio</a> y busca <code>5970</code>.</span></li><li><span>Busca la categoría de un negocio que conozcas y anota su código.</span></li></ol><p><b>Qué observar:</b> la tarifa casi nunca es un solo número, y la versión de la página depende del país desde el que la abras. El 5970 aparece como tiendas de materiales de arte y manualidades; el código de categoría puede cambiar la tasa que pagas y las reglas que te aplican.</p></div><div class="ml"><b>En la práctica</b><p>Cuando ayudes a un comercio a elegir, pregunta en este orden: ¿cuánto vende y en cuántos pedidos?, ¿en qué países?, ¿qué medios de pago piden sus clientes?, ¿cuándo necesita el dinero?, ¿qué pasa si le congelan la cuenta? La tecnología se elige después: la contestación a la última pregunta suele pesar más que medio punto de comisión.</p></div><div class="caso"><b>Un caso real</b><p>Un comercio pequeño de la región vendía boletos de una rifa con un agregador y, de un día para otro, tuvo un pico de ventas muy por encima de lo declarado. El agregador retuvo los fondos mientras pedía comprobantes. El negocio no había avisado y tampoco había leído la cláusula de retención. La solución fue comunicar la campaña antes, entregar la documentación y revisar el límite.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Antes de elegir tecnología se elige modelo: quién firma con el adquirente decide quién asume el riesgo y quién le paga al comercio.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Quién firma con el adquirente en el modelo de facilitador?</summary><p>El facilitador firma un contrato maestro; cada tienda es subcomercio bajo ese contrato.</p></details><details><summary>¿Qué hace una pasarela pura con el dinero?</summary><p>Nada: solo lleva los mensajes. El dinero va del adquirente a la cuenta del comercio.</p></details><details><summary>¿Qué pide Pasarela Ejemplo para afiliar a Barro y Telar?</summary><p>Registro del negocio, identidad de la dueña, cuenta bancaria y un sitio con políticas de envío y devolución visibles.</p></details><details><summary>¿Para qué sirve un orquestador?</summary><p>Para conectar una sola vez y enrutar cada cobro entre varias pasarelas o adquirentes; no tiene el dinero.</p></details><details><summary>¿Por qué el facilitador puede retener fondos o rechazar un alta?</summary><p>Porque responde ante su adquirente por lo que hace cada subcomercio: el riesgo es suyo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué distingue un MCC de alto riesgo y por qué algunas categorías no se aceptan?<small>Pista: busca «high-risk MCC».</small></li><li>¿Cuánto tiempo permanece un comercio en MATCH, la lista de comercios dados de baja que mantiene Mastercard, y cómo puede salir?<small>Pista: busca «Mastercard MATCH terminated merchant».</small></li><li>¿Qué es un <i>merchant of record</i> y en qué se diferencia de un facilitador?<small>Pista: busca «merchant of record vs payment facilitator».</small></li><li>¿Qué licencias pide la regulación de tu país a quien mueve dinero de terceros?<small>Pista: mira el sitio del regulador bancario o del banco central.</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/puntos-de-venta/02-adquirencia.html" target="_blank" rel="noopener">Puntos de venta, cap. 2: adquirencia y tasa de descuento <small>cómo se arma la tasa</small></a><a class="vid" href="https://docs.stripe.com/connect" target="_blank" rel="noopener">Stripe: Connect, la solución para marketplaces (inglés) <small>documentación de ejemplo</small></a><a class="vid" href="https://docs.adyen.com/online-payments/" target="_blank" rel="noopener">Adyen: pagos en línea (inglés) <small>documentación de ejemplo</small></a><a class="vid" href="https://docs.stripe.com/issuing/categories" target="_blank" rel="noopener">Lista de categorías de comercio (MCC), inglés <small>referencia</small></a><a class="vid" href="https://www.visa.com/splisting/" target="_blank" rel="noopener">Registro de proveedores de servicios de Visa (inglés) <small>consulta pública</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const P={com:'Comercio (la tienda)',pas:'Pasarela',agr:'Facilitador (agregador)',orq:'Orquestador',adq:'Adquirente'};
+  const Q=['¿Quién firma el contrato con el adquirente?','¿Quién responde ante la red por las ventas?','El comercio desaparece con reclamos pendientes: ¿quién paga primero?','¿Quién le deposita el dinero a la tienda?'];
+  const R={
+    pura:{a:['com','adq','adq','adq'],t:'La pasarela lleva mensajes: no firma por la tienda ni toca el dinero. La red trata con el adquirente, y si la tienda desaparece, al adquirente le toca cubrir los reclamos.'},
+    fac:{a:['agr','adq','agr','agr'],t:'El facilitador firma el contrato maestro y responde ante su adquirente por cada subcomercio; por eso vigila, pone límites y puede retener dinero. Ante la red sigue respondiendo el adquirente.'},
+    orq:{a:['com','adq','adq','adq'],t:'El orquestador elige por dónde va cada cobro, pero cada contrato es de la tienda con cada adquirente. No firma, no paga y no responde ante la red.'}
+  };
+  let sel=null,pon=[null,null,null,null],visto=false;
+  const ch=$('#pp02b-ch');
+  Object.keys(P).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=P[k];b.draggable=true;b.dataset.k=k;
+    b.addEventListener('click',()=>{sel=sel===k?null:k;draw();});
+    b.addEventListener('dragstart',ev=>{sel=k;ev.dataTransfer.setData('text/plain',k);});ch.appendChild(b);});
+  const sl=$('#pp02b-sl');
+  Q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.className='pp02b-s';b.id='pp02b-s'+i;
+    const poner=k=>{if(k&&P[k]){pon[i]=k;visto=false;draw();}else if(!k&&pon[i]){pon[i]=null;visto=false;draw();}};
+    b.addEventListener('click',()=>poner(sel));
+    b.addEventListener('dragover',ev=>ev.preventDefault());
+    b.addEventListener('drop',ev=>{ev.preventDefault();poner(ev.dataTransfer.getData('text/plain'));});sl.appendChild(b);});
+  function draw(){
+    const m=R[$('#pp02b-m').value];
+    [...ch.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===sel?'true':'false'));
+    let n=0;
+    Q.forEach((q,i)=>{const b=$('#pp02b-s'+i),ok=pon[i]===m.a[i];if(ok)n++;
+      b.className='pp02b-s'+(visto?(ok?' pp02b-ok':' pp02b-mal'):'');
+      b.innerHTML=q+'<span class="pp02b-v">'+(pon[i]?P[pon[i]]:'(vacía)')+'</span>'+(visto?'<span>'+(ok?'Correcto':'Era: '+P[m.a[i]])+'</span>':'');});
+    const r=$('#pp02b-r');
+    if(visto)r.innerHTML='<span class="'+(n===4?'ok':'warn')+'">'+n+' de 4 correctas.</span><span>'+m.t+'</span>';
+    else r.innerHTML='<span>Coloca los participantes y pulsa «Comprobar».</span>';
+  }
+  $('#pp02b-ver').addEventListener('click',()=>{if(pon.some(x=>!x)){$('#pp02b-r').innerHTML='<span class="warn">Faltan casillas por llenar.</span>';return;}visto=true;draw();});
+  $('#pp02b-lim').addEventListener('click',()=>{pon=[null,null,null,null];sel=null;visto=false;draw();});
+  $('#pp02b-m').addEventListener('change',()=>{pon=[null,null,null,null];visto=false;draw();});
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$,bindOut}=window.Lab;
+  const ent=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  const usd=c=>{const s=(Math.round(c)/100).toFixed(2).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+','+s[1];};
+  bindOut('#pp02a-n',ent);bindOut('#pp02a-t',v=>ent(v)+',00');bindOut('#pp02a-e',v=>v+' %');
+  function draw(){
+    const n=+$('#pp02a-n').value,t=+$('#pp02a-t').value,e=+$('#pp02a-e').value/100,paises=+$('#pp02a-p').value,ya=$('#pp02a-c').value==='ya',loc=$('#pp02a-loc').checked,fail=$('#pp02a-fail').checked;
+    const v=n*t*100,x=v*e;
+    const M=[
+      {n:'Pasarela pura con su adquirente',c:2500+10*n+v*0.03+x*0.01,pl:'T+1',alta:'unas 3 semanas',no:[ya&&'no llega a empezar esta semana',paises>1&&'su adquirente es de un país: habría que firmar en los otros',loc&&'cada medio local pide su propio contrato',fail&&'si el adquirente o la pasarela se caen, no hay otro camino'].filter(Boolean)},
+      {n:'PSP o facilitador (Pasarela Ejemplo)',c:v*0.034+30*n+x*0.015,pl:'D+2 hábil',alta:'2 días',no:[paises>2&&'un facilitador suele operar en pocos países',fail&&'es un solo proveedor: si cae, cae la venta'].filter(Boolean)},
+      {n:'Orquestador sobre dos proveedores',c:30000+5000+10*n+v*0.025+x*0.005,pl:'según cada adquirente',alta:'varias semanas',no:[ya&&'no llega a empezar esta semana'].filter(Boolean)}
+    ];
+    const max=Math.max(1,...M.map(m=>m.c));
+    const aptos=M.filter(m=>!m.no.length);
+    const best=(aptos.length?aptos:M).reduce((a,b)=>b.c<a.c?b:a);
+    $('#pp02a-m').innerHTML=M.map(m=>'<div class="pp02a-f'+(m===best&&aptos.length?' pp02a-mejor':'')+'"><b>'+m.n+': '+usd(m.c)+' al mes</b><div class="pp02a-bar"><i style="width:'+Math.round(100*m.c/max)+'%"></i></div><span>Abono: '+m.pl+' · alta: '+m.alta+(v>0?' · cuesta '+(100*m.c/v).toFixed(2).replace('.',',')+' % de la venta':'')+'</span>'+(m.no.length?'<span class="pp02a-aviso">No cumple: '+m.no.join('; ')+'.</span>':'<span class="ok">Cumple lo que pides.</span>')+'</div>').join('');
+    let r;
+    if(!aptos.length)r='<span class="warn">Ningún modelo cumple todo. El más barato es «'+best.n+'»; revisa qué requisito puedes relajar.</span>';
+    else if(n===0)r='<span>Sin ventas, solo cuenta lo fijo: el facilitador no cobra mensualidad.</span>';
+    else r='<span class="ok">Con estos datos conviene: '+best.n+'.</span><span>Ventas del mes: '+usd(v)+'.</span>';
+    $('#pp02a-r').innerHTML=r;
+  }
+  ['#pp02a-n','#pp02a-t','#pp02a-e'].forEach(s=>$(s).addEventListener('input',draw));
+  ['#pp02a-p','#pp02a-c','#pp02a-loc','#pp02a-fail'].forEach(s=>$(s).addEventListener('change',draw));
+  draw();
+})();
+</script>
+</body>
+</html>

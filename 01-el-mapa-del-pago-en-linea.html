@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El mapa del pago en línea · Pasarelas de pago · Pasarelas de pago</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El pago en línea de punta a punta, contado para cualquier área: pasarelas, PSP y agregadores, el *checkout* y la API de pagos, los pagos recurrentes, los otros medios de pago, la tokenización, 3-D Secure, la conciliación del comercio, los *marketplaces* y la orquestación entre varios adquirentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="el-mapa-del-pago-en-linea">
+<header class="topbar"><a class="brand" href="index.html">Pasarelas de <b>pago</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 11</span><h1>El mapa: una compra sin tarjeta presente</h1><p class="lede">Viernes, 21:40. Patricia compra un collar en una tienda de artesanías y nadie toca su tarjeta. En unos segundos se ponen de acuerdo la tienda, la pasarela, el banco de la tienda, la red de tarjetas y el banco de Patricia.</p><p class="descargas"><a href="01-el-mapa-del-pago-en-linea.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Viernes 1 de octubre de 2027, 21:40. <b>Patricia Rojas</b> está en su sala, con el teléfono en la mano. En <b>Barro y Telar</b>, una tienda en línea de artesanías, encontró un collar de semillas y cerámica: <b>38,00</b> dólares, más <b>4,00</b> de envío. Total, <b>42,00</b>. Toca «Pagar», escribe los datos de su tarjeta de crédito terminada en <b>4417</b> y a los pocos segundos lee «Pago aprobado. Pedido confirmado».</p><p>Al otro lado de la ciudad, <b>Jacinta Albornoz</b>, ceramista y dueña de la tienda, ve entrar el pedido <code>BT-1001</code> en su panel. Es su <b>primera venta</b>. Junto al pedido aparece un estado, <code>autorizado</code>, y un identificador, <code>PE-9C2D10</code>. Jacinta no vio la tarjeta, no la tocó y no la va a ver. Aun así, el lunes va a despachar el collar confiando en que el dinero llegará.</p><p>¿En qué se apoya esa confianza? Este capítulo presenta a todos los que intervinieron y explica por qué cobrar así es distinto de cobrar en el mostrador.</p></div></section>
+<section><h2>La analogía del pedido por teléfono: el vendedor nunca ve la tarjeta</h2><div class="analogia"><b>Imagínalo así</b><p>Imagina una panadería que acepta pedidos por teléfono. Un cliente llama, pide una torta y dicta los dieciséis números de su tarjeta. La panadera no puede comprobar nada: no sabe si quien llama es el dueño, si la tarjeta es robada o si mañana el cliente dirá «yo no pedí nada». Lo único que tiene es un papel con números que cualquiera pudo haber copiado.</p><p>Ahora imagina que, antes de aceptar el pedido, la panadera puede hacer tres cosas: preguntar al banco del cliente si la tarjeta sirve, pedirle que confirme desde su teléfono que es él, y guardar la tarjeta de tal manera que el papel con los números nunca exista. Eso es, en esencia, lo que hace una pasarela de pagos.</p></div><div class="prose"><p>El pedido por teléfono es el antepasado directo de la compra en línea. En la jerga de las tarjetas se conoce como <b>MOTO</b> (<i>Mail Order / Telephone Order</i>, pedido por correo o por teléfono), y tanto el MOTO como internet comparten la misma marca: <b>tarjeta no presente</b> (<i>card not present</i>, <b>CNP</b>). La diferencia es de escala. Un estafador con un teléfono prueba unas pocas tarjetas en una tarde; con un programa, miles en media hora (lo verás en el capítulo <a href="08-3-d-secure.html">8</a>).</p><p>La analogía se rompe en un punto: por teléfono hay una persona que puede notar algo raro en la voz. Una tienda en línea no oye a nadie. Todo lo que sabe de quien compra son datos.</p></div></section>
+<section><h2>La compra en línea en una sección (el panorama está en Cómo funciona un banco, cap. 16)</h2><div class="prose"><p>El panorama completo, con las tres formas de pedir la tarjeta, los tokens, 3-D Secure y la conciliación de un comercio, está en <a href="https://aaramirez.github.io/banca/16-pasarelas-de-pago.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 16</a>. Este curso lo abre pieza por pieza. Aquí va lo mínimo.</p><p>Una compra en línea resuelve <b>dos problemas</b> que en el mostrador resuelve el aparato:</p><div class="tbl"><table><thead><tr><th>Problema</th><th>En el mostrador</th><th>En línea</th></tr></thead><tbody><tr><td>¿La tarjeta es auténtica?</td><td>el chip firma la compra con una clave que no se puede copiar</td><td>solo hay números; se compensa con <b>tokens</b> (<i>token</i>, un sustituto del número de la tarjeta que no sirve fuera de su contexto) y reglas de riesgo</td></tr><tr><td>¿Quien paga es el dueño?</td><td>el <b>PIN</b> (<i>Personal Identification Number</i>, clave secreta), la huella del teléfono o la firma</td><td>se pregunta al banco del cliente con 3-D Secure</td></tr></tbody></table></div><p>La <b>pasarela de pagos</b> (<i>payment gateway</i>) es el programa, operado por una empresa, que se pone entre la tienda y el sistema bancario: pide la tarjeta, la protege, pregunta al banco y devuelve la respuesta. La de este curso se llama <b>Pasarela Ejemplo</b>, y es ficticia.</p></div></section>
+<section><h2>Comercio, pasarela, adquirente, red y emisor: el recorrido de una compra</h2><div class="prose"><p>Cinco actores, cada uno con un trabajo que ningún otro hace.</p><div class="tbl"><table><thead><tr><th>Actor</th><th>En inglés</th><th>Qué hace</th><th>En la primera venta</th></tr></thead><tbody><tr><td><b>Comercio</b></td><td><i>merchant</i></td><td>vende, despacha y responde ante el cliente</td><td>Barro y Telar</td></tr><tr><td><b>Pasarela</b></td><td><i>payment gateway</i></td><td>recibe los datos del pago, los protege y los lleva a quien decide</td><td>Pasarela Ejemplo</td></tr><tr><td><b>Adquirente</b></td><td><i>acquirer</i></td><td>tiene el contrato con la red por el comercio (o por su facilitador) y recibe el dinero de las ventas</td><td>Adquirencia Ejemplo</td></tr><tr><td><b>Red de tarjetas</b></td><td><i>card network</i></td><td>conecta a todos los adquirentes con todos los emisores y fija las reglas</td><td>una red internacional</td></tr><tr><td><b>Emisor</b></td><td><i>issuer</i></td><td>entregó la tarjeta, decide si aprueba y le cobra al cliente</td><td>Banco Ejemplo, con Procesadora Ejemplo</td></tr></tbody></table></div><p>En Barro y Telar, que es un <b>subcomercio</b> (<i>sponsored merchant</i>, comercio dado de alta bajo el contrato de otro), Pasarela Ejemplo tiene ese contrato con Adquirencia Ejemplo y le abona a la tienda (<a href="02-pasarela-psp-y-agregador.html">cap. 2</a>).</p><p>Dos nombres más aparecen en los contratos. El <b>procesador</b> (<i>processor</i>) es quien mueve los mensajes y lleva los registros por cuenta de un banco; en el caso, <b>Procesadora Ejemplo</b> lo hace para Banco Ejemplo. Y el <b>titular</b> (<i>cardholder</i>) es la persona dueña de la tarjeta: Patricia.</p></div><figure class="fig fig-arquitectura" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 500 392" role="img" aria-label="Quién rodea a la primera venta: la tienda Barro y Telar y su clienta Patricia arriba; la pasarela Pasarela Ejemplo y el adquirente Adquirencia Ejemplo del lado del comercio; la red de tarjetas en el centro; y el emisor, Banco Ejemplo con Procesadora Ejemplo, abajo. La pregunta baja hasta el emisor y la respuesta vuelve.">
+<defs><marker id="pp01-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp01-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp01-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp01-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp01-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp01-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp01-1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp01-1-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="250" y="16" text-anchor="middle" class="t t-b" style="font-size:12px">Lado del comercio</text>
+<rect x="10" y="26" width="180" height="48" rx="8" class="c-apl"/>
+<text x="100.0" y="46.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Clienta (titular)</text>
+<text x="100.0" y="61.6" text-anchor="middle" class="t" style="font-size:11.5px">Patricia Rojas</text>
+<rect x="310" y="26" width="180" height="48" rx="8" class="c-apl"/>
+<text x="400.0" y="46.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Comercio</text>
+<text x="400.0" y="61.6" text-anchor="middle" class="t" style="font-size:11.5px">Barro y Telar</text>
+<path d="M192 50 L306 50" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp01-1-g)"/>
+<rect x="197.5" y="33.0" width="103.0" height="15" rx="3" style="fill:var(--card)"/>
+<text x="249" y="44" text-anchor="middle" class="t" style="font-size:11px">compra un collar</text>
+<rect x="160" y="104" width="180" height="48" rx="8" class="c-tra"/>
+<text x="250.0" y="124.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Pasarela</text>
+<text x="250.0" y="139.6" text-anchor="middle" class="t" style="font-size:11.5px">Pasarela Ejemplo</text>
+<path d="M100 76 L170 102" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp01-1-g)"/>
+<rect x="92.1" y="89.0" width="31.8" height="15" rx="3" style="fill:var(--card)"/>
+<text x="108" y="100" text-anchor="middle" class="t" style="font-size:11px">paga</text>
+<path d="M400 76 L330 102" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp01-1-g)"/>
+<rect x="381.1" y="89.0" width="37.7" height="15" rx="3" style="fill:var(--card)"/>
+<text x="400" y="100" text-anchor="middle" class="t" style="font-size:11px">cobra</text>
+<rect x="160" y="182" width="180" height="48" rx="8" class="c-tra"/>
+<text x="250.0" y="202.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Adquirente</text>
+<text x="250.0" y="217.6" text-anchor="middle" class="t" style="font-size:11.5px">Adquirencia Ejemplo</text>
+<path d="M236 154 L236 180" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp01-1-tra)"/>
+<path d="M264 180 L264 154" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp01-1-tra)"/>
+<rect x="160" y="260" width="180" height="48" rx="8" class="c-red"/>
+<text x="250.0" y="280.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Red de tarjetas</text>
+<text x="250.0" y="295.6" text-anchor="middle" class="t" style="font-size:11.5px">red internacional</text>
+<path d="M236 232 L236 258" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp01-1-red)"/>
+<path d="M264 258 L264 232" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp01-1-red)"/>
+<rect x="160" y="338" width="180" height="48" rx="8" class="c-apl"/>
+<text x="250.0" y="358.7" text-anchor="middle" class="t t-b" style="font-size:11.5px">Emisor</text>
+<text x="250.0" y="373.6" text-anchor="middle" class="t" style="font-size:11.5px">Banco Ejemplo</text>
+<path d="M236 310 L236 336" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp01-1-apl)"/>
+<path d="M264 336 L264 310" style="fill:none;stroke:var(--c-apl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp01-1-apl)"/>
+<text x="360" y="193" text-anchor="start" class="t" style="font-size:11px">entrega el dinero a</text>
+<text x="360" y="208" text-anchor="start" class="t" style="font-size:11px">la pasarela, que</text>
+<text x="360" y="223" text-anchor="start" class="t" style="font-size:11px">abona a la tienda</text>
+<text x="360" y="280" text-anchor="start" class="t" style="font-size:11px">conecta y pone</text>
+<text x="360" y="295" text-anchor="start" class="t" style="font-size:11px">las reglas</text>
+<text x="360" y="357" text-anchor="start" class="t" style="font-size:11px">decide; aquí lo opera</text>
+<text x="360" y="372" text-anchor="start" class="t" style="font-size:11px">Procesadora Ejemplo</text>
+</svg></div><figcaption><b>Quién rodea a la primera venta.</b> Arriba, la tienda y su clienta; en el medio, la pasarela y el adquirente, del lado del comercio; abajo, la red y el emisor. A la derecha, lo que hacen el adquirente, la red y el emisor. La flecha continua va hacia el banco; la punteada vuelve.</figcaption></figure><div class="prose"><p>Fíjate en que hay <b>dos lados</b>. Del lado del comercio están la tienda, la pasarela y el adquirente. Del lado del cliente están el emisor y su procesador. La red es el puente. Por eso se habla del modelo de <b>cuatro partes</b> (titular, comercio, emisor y adquirente) con la red en el centro; los detalles están en <a href="https://aaramirez.github.io/banca/12-tarjetas-y-redes.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 12</a>.</p><p>El camino exacto de Patricia, de principio a fin, es este:</p><ol class="steps"><li><span>Su navegador carga los campos de la tarjeta, que sirve Pasarela Ejemplo y no la tienda. Patricia la escribe, el número viaja directo a la pasarela y vuelve un token; con él, la tienda crea el pedido y pide el cobro.</span></li><li><span>El <b>servidor 3DS</b> (<i>3DS Server</i>) de Pasarela Ejemplo pregunta al <b>directorio</b> (<i>Directory Server</i>) de la red quién atiende esa tarjeta.</span></li><li><span>El directorio entrega la consulta al <b>ACS</b> (<i>Access Control Server</i>, servidor de control de acceso) del emisor, que aquí opera Procesadora Ejemplo. El ACS responde que Patricia es quien dice ser, sin molestarla.</span></li><li><span>Pasarela Ejemplo pide la <b>autorización</b> a Adquirencia Ejemplo, que la manda por la red hasta Procesadora Ejemplo y el sistema de Banco Ejemplo, en un mensaje <b>ISO 8583</b> <code>0100</code> (el idioma de las transacciones con tarjeta, que se explica en <a href="https://aaramirez.github.io/banca/13-iso-8583.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 13</a>).</span></li><li><span>El emisor aprueba con el código <code>00</code> y la autorización <code>615093</code>, en un <code>0110</code>. La respuesta baja por el mismo camino.</span></li><li><span>Pasarela Ejemplo avisa a la tienda con un <b>webhook</b> (aviso que la pasarela envía al servidor del comercio) y la tienda marca el pedido como confirmado.</span></li></ol><p>3-D Secure (3DS) es la consulta que hace el emisor para saber si quien compra es el dueño: el capítulo <a href="08-3-d-secure.html">8</a> la abre mensaje por mensaje.</p></div><figure class="fig fig-flujo" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 600 610" role="img" aria-label="Diagrama de secuencia de la primera venta en seis pasos: uno, el navegador envía la tarjeta a Pasarela Ejemplo, recibe un token y la tienda pide el cobro; dos, el servidor 3DS pregunta al directorio de la red; tres, el directorio consulta al ACS del emisor, que responde que la clienta está autenticada; cuatro, la pasarela pide la autorización por Adquirencia Ejemplo y la red; cinco, el emisor aprueba con código 00 y la respuesta vuelve; seis, la pasarela avisa a la tienda y el navegador muestra el pago aprobado.">
+<defs><marker id="pp01-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp01-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp01-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp01-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp01-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp01-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp01-2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp01-2-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="3.0" y="8" width="94.0" height="40" rx="8" class="c-apl"/>
+<text x="50.0" y="32" text-anchor="middle" class="t t-b" style="font-size:11px">Navegador</text>
+<path d="M50.0 50 L50.0 606" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="103.0" y="8" width="94.0" height="40" rx="8" class="c-enl"/>
+<text x="150.0" y="32" text-anchor="middle" class="t t-b" style="font-size:11px">Tienda</text>
+<path d="M150.0 50 L150.0 606" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="203.0" y="8" width="94.0" height="40" rx="8" class="c-tra"/>
+<text x="250.0" y="25" text-anchor="middle" class="t t-b" style="font-size:11px">Pasarela</text>
+<text x="250.0" y="40" text-anchor="middle" class="t t-b" style="font-size:11px">Ejemplo</text>
+<path d="M250.0 50 L250.0 606" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="303.0" y="8" width="94.0" height="40" rx="8" class="c-tra"/>
+<text x="350.0" y="32" text-anchor="middle" class="t t-b" style="font-size:11px">Adquirente</text>
+<path d="M350.0 50 L350.0 606" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="403.0" y="8" width="94.0" height="40" rx="8" class="c-red"/>
+<text x="450.0" y="32" text-anchor="middle" class="t t-b" style="font-size:11px">Red</text>
+<path d="M450.0 50 L450.0 606" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<rect x="503.0" y="8" width="94.0" height="40" rx="8" class="c-apl"/>
+<text x="550.0" y="32" text-anchor="middle" class="t t-b" style="font-size:11px">Emisor</text>
+<path d="M550.0 50 L550.0 606" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<path d="M50.0 82 L250.0 82" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp01-2-apl)"/>
+<rect x="114.3" y="63" width="71.3" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="124.3" cy="70.5" r="8" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="124.3" y="74.5" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<text x="159.0" y="74.5" text-anchor="middle" class="t" style="font-size:11px">tarjeta</text>
+<path d="M250.0 118 L50.0 118" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp01-2-tra)"/>
+<rect x="120.2" y="99" width="59.5" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="130.2" cy="106.5" r="8" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="130.2" y="110.5" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<text x="159.0" y="110.5" text-anchor="middle" class="t" style="font-size:11px">token</text>
+<path d="M50.0 154 L150.0 154" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp01-2-apl)"/>
+<rect x="70.2" y="135" width="59.5" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="80.2" cy="142.5" r="8" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="80.2" y="146.5" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<text x="109.0" y="146.5" text-anchor="middle" class="t" style="font-size:11px">token</text>
+<path d="M150.0 190 L250.0 190" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp01-2-enl)"/>
+<rect x="146.7" y="171" width="106.7" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="156.7" cy="178.5" r="8" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.4"/>
+<text x="156.7" y="182.5" text-anchor="middle" class="t t-b" style="font-size:11px">1</text>
+<text x="209.0" y="182.5" text-anchor="middle" class="t" style="font-size:11px">pide el cobro</text>
+<path d="M250.0 226 L450.0 226" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp01-2-red)"/>
+<rect x="267.1" y="207" width="165.7" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="277.1" cy="214.5" r="8" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="277.1" y="218.5" text-anchor="middle" class="t t-b" style="font-size:11px">2</text>
+<text x="359.0" y="218.5" text-anchor="middle" class="t" style="font-size:11px">3DS: ¿quién la atiende?</text>
+<path d="M450.0 262 L550.0 262" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp01-2-red)"/>
+<rect x="440.8" y="243" width="118.5" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="450.8" cy="250.5" r="8" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="450.8" y="254.5" text-anchor="middle" class="t t-b" style="font-size:11px">3</text>
+<text x="509.0" y="254.5" text-anchor="middle" class="t" style="font-size:11px">consulta al ACS</text>
+<path d="M550.0 298 L250.0 298" style="fill:none;stroke:var(--c-apl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp01-2-apl)"/>
+<rect x="343.7" y="279" width="112.6" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="353.7" cy="286.5" r="8" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="353.7" y="290.5" text-anchor="middle" class="t t-b" style="font-size:11px">3</text>
+<text x="409.0" y="290.5" text-anchor="middle" class="t" style="font-size:11px">Y: autenticada</text>
+<path d="M250.0 334 L350.0 334" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp01-2-tra)"/>
+<rect x="243.7" y="315" width="112.6" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="253.7" cy="322.5" r="8" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="253.7" y="326.5" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<text x="309.0" y="326.5" text-anchor="middle" class="t" style="font-size:11px">autoriza 42,00</text>
+<path d="M350.0 370 L450.0 370" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp01-2-tra)"/>
+<rect x="373.2" y="351" width="53.6" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="383.2" cy="358.5" r="8" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="383.2" y="362.5" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<text x="409.0" y="362.5" text-anchor="middle" class="t" style="font-size:11px">0100</text>
+<path d="M450.0 406 L550.0 406" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp01-2-red)"/>
+<rect x="473.2" y="387" width="53.6" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="483.2" cy="394.5" r="8" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="483.2" y="398.5" text-anchor="middle" class="t t-b" style="font-size:11px">4</text>
+<text x="509.0" y="398.5" text-anchor="middle" class="t" style="font-size:11px">0100</text>
+<path d="M550.0 442 L450.0 442" style="fill:none;stroke:var(--c-apl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp01-2-apl)"/>
+<rect x="461.4" y="423" width="77.2" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="471.4" cy="430.5" r="8" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.4"/>
+<text x="471.4" y="434.5" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+<text x="509.0" y="434.5" text-anchor="middle" class="t" style="font-size:11px">0110: 00</text>
+<path d="M450.0 478 L350.0 478" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp01-2-red)"/>
+<rect x="352.6" y="459" width="94.9" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="362.6" cy="466.5" r="8" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.4"/>
+<text x="362.6" y="470.5" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+<text x="409.0" y="470.5" text-anchor="middle" class="t" style="font-size:11px">aut. 615093</text>
+<path d="M350.0 514 L250.0 514" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp01-2-tra)"/>
+<rect x="261.4" y="495" width="77.2" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="271.4" cy="502.5" r="8" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="271.4" y="506.5" text-anchor="middle" class="t t-b" style="font-size:11px">5</text>
+<text x="309.0" y="506.5" text-anchor="middle" class="t" style="font-size:11px">aprobada</text>
+<path d="M250.0 550 L150.0 550" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp01-2-tra)"/>
+<rect x="140.8" y="531" width="118.5" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="150.8" cy="538.5" r="8" style="fill:var(--card);stroke:var(--c-tra);stroke-width:1.4"/>
+<text x="150.8" y="542.5" text-anchor="middle" class="t t-b" style="font-size:11px">6</text>
+<text x="209.0" y="542.5" text-anchor="middle" class="t" style="font-size:11px">aviso (webhook)</text>
+<path d="M150.0 586 L50.0 586" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#pp01-2-g)"/>
+<rect x="40.8" y="567" width="118.5" height="15" rx="3" style="fill:var(--card)"/>
+<circle cx="50.8" cy="574.5" r="8" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="50.8" y="578.5" text-anchor="middle" class="t t-b" style="font-size:11px">6</text>
+<text x="109.0" y="578.5" text-anchor="middle" class="t" style="font-size:11px">«Pago aprobado»</text>
+</svg></div><figcaption><b>La primera venta, salto a salto.</b> Las columnas son los participantes y el tiempo baja. Las flechas continuas son preguntas y las punteadas, respuestas. Los números 1 a 6 son los pasos de la lista de arriba; un paso puede tener varias flechas. Todo ocurre en pocos segundos.</figcaption></figure><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sigue la compra</h3></div><p class="hint">La tienda vende un collar. Avanza salto por salto desde el botón «Pagar» hasta el emisor y de vuelta, mira qué datos conoce cada uno y qué muestra el panel de Jacinta en cada momento. Antes de la respuesta del banco, prueba a cambiarla por un rechazo.</p><style>
+[id="01-lab-1"] .pp01a-act{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr));gap:6px}
+[id="01-lab-1"] .pp01a-act div{border:1.5px solid var(--line);border-radius:8px;padding:8px 4px;text-align:center;font:600 .78rem var(--f-display);color:var(--muted)}
+[id="01-lab-1"] .pp01a-act div.pp01a-on{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+[id="01-lab-1"] .pp01a-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+[id="01-lab-1"] .pp01a-panel{border:2px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;align-content:start;font:500 .86rem var(--f-display)}
+[id="01-lab-1"] .pp01a-estado{font:700 1.1rem var(--f-mono);color:var(--accent)}
+[id="01-lab-1"] h4{margin:0 0 4px;font:600 .76rem var(--f-display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+[id="01-lab-1"] .pp01a-si{color:var(--warm);font-weight:700}
+[id="01-lab-1"] .pp01a-no{color:var(--good);font-weight:700}
+[id="01-lab-1"] table{font-size:.85rem}
+</style>
+<div class="opciones"><label>Respuesta del banco de Patricia
+<select id="pp01a-rc"><option value="00">Aprueba (00)</option><option value="51">Rechaza por fondos insuficientes (51)</option></select></label></div>
+<div class="pp01a-act" id="pp01a-act" aria-label="Actores de la compra"></div>
+<div class="readout texto" id="pp01a-paso" aria-live="polite"></div>
+<div class="btns"><button type="button" class="primary" id="pp01a-sig">Pagar 42,00</button><button type="button" id="pp01a-ant">Atrás</button><button type="button" id="pp01a-ini">Volver al inicio</button></div>
+<div class="pp01a-g">
+<div class="pp01a-panel"><h4>Panel de Jacinta</h4><div>Pedido <b>BT-1001</b> · collar 38,00 + envío 4,00</div><div class="pp01a-estado" id="pp01a-est" aria-live="polite"></div><div id="pp01a-det"></div></div>
+<div><h4>¿Quién ha visto el número completo de la tarjeta?</h4><div class="tbl"><table><tbody id="pp01a-ven"></tbody></table></div></div>
+</div></div></section>
+<section><h2>Tarjeta no presente: por qué es más riesgosa y quién paga el fraude</h2><div class="prose"><p>En una compra con <b>tarjeta presente</b> (<b>CP</b>, <i>card present</i>), el <b>chip</b> genera un código único para esa compra (un <b>criptograma</b>, <i>cryptogram</i>) y el PIN o la huella demuestran que la persona tiene algo más que el plástico. En una compra con <b>tarjeta no presente</b> (CNP) solo viajan datos que se pueden leer y copiar:</p><ul><li>el <b>PAN</b> (<i>Primary Account Number</i>, número principal de la cuenta, los 16 dígitos);</li><li>la fecha de vencimiento;</li><li>el nombre del titular;</li><li>el <b>código de seguridad</b> del reverso (<b>CVV2</b> o <b>CVC2</b>, <i>Card Verification Value</i>, valor de verificación), que la norma de seguridad de las tarjetas prohíbe guardar después de autorizar.</li></ul><p>Si alguien roba esos datos, puede usarlos sin tener la tarjeta. Por eso el fraude se concentra en las compras remotas: se hace a distancia, de forma masiva y sin mostrar la cara.</p></div><figure class="fig fig-comparacion" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 500 320" role="img" aria-label="Comparación entre comprar en el mostrador y en línea. En el mostrador hay chip que firma la compra, PIN o huella, y el vendedor ve a la persona. En línea solo viajan número, vencimiento, nombre y código de seguridad, que se pueden copiar; faltan la tarjeta y la persona, y se reemplazan con tokens y autenticación.">
+<defs><marker id="pp01-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp01-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp01-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp01-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp01-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp01-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp01-3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp01-3-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="10" y="8" width="232" height="36" rx="8" class="c-enl"/>
+<text x="126.0" y="30.7" text-anchor="middle" class="t t-b" style="font-size:13px">Tarjeta presente</text>
+<rect x="258" y="8" width="232" height="36" rx="8" class="c-red"/>
+<text x="374.0" y="30.7" text-anchor="middle" class="t t-b" style="font-size:13px">Tarjeta no presente</text>
+<rect x="10" y="56" width="232" height="36" rx="8" class="caja"/>
+<text x="28" y="79" text-anchor="middle" class="t t-b" style="font-size:16px;fill:var(--good)">✓</text>
+<text x="46" y="79" text-anchor="start" class="t" style="font-size:11.5px">El chip firma la compra</text>
+<rect x="258" y="56" width="232" height="36" rx="8" class="caja"/>
+<text x="276" y="79" text-anchor="middle" class="t t-b" style="font-size:16px;fill:var(--warm)">✗</text>
+<text x="294" y="79" text-anchor="start" class="t" style="font-size:11.5px">Viajan número y vencimiento</text>
+<rect x="10" y="100" width="232" height="36" rx="8" class="caja"/>
+<text x="28" y="123" text-anchor="middle" class="t t-b" style="font-size:16px;fill:var(--good)">✓</text>
+<text x="46" y="123" text-anchor="start" class="t" style="font-size:11.5px">PIN o huella del dueño</text>
+<rect x="258" y="100" width="232" height="36" rx="8" class="caja"/>
+<text x="276" y="123" text-anchor="middle" class="t t-b" style="font-size:16px;fill:var(--warm)">✗</text>
+<text x="294" y="123" text-anchor="start" class="t" style="font-size:11.5px">Se pueden copiar</text>
+<rect x="10" y="144" width="232" height="36" rx="8" class="caja"/>
+<text x="28" y="167" text-anchor="middle" class="t t-b" style="font-size:16px;fill:var(--good)">✓</text>
+<text x="46" y="167" text-anchor="start" class="t" style="font-size:11.5px">El vendedor ve a la persona</text>
+<rect x="258" y="144" width="232" height="36" rx="8" class="caja"/>
+<text x="276" y="167" text-anchor="middle" class="t t-b" style="font-size:16px;fill:var(--warm)">✗</text>
+<text x="294" y="167" text-anchor="start" class="t" style="font-size:11.5px">Nadie ve a nadie</text>
+<rect x="10" y="188" width="232" height="36" rx="8" class="caja"/>
+<text x="28" y="211" text-anchor="middle" class="t t-b" style="font-size:16px;fill:var(--good)">✓</text>
+<text x="46" y="211" text-anchor="start" class="t" style="font-size:11.5px">El terminal está blindado</text>
+<rect x="258" y="188" width="232" height="36" rx="8" class="caja"/>
+<text x="276" y="211" text-anchor="middle" class="t t-b" style="font-size:16px;fill:var(--warm)">✗</text>
+<text x="294" y="211" text-anchor="start" class="t" style="font-size:11.5px">La página la escribe cualquiera</text>
+<text x="126" y="252" text-anchor="middle" class="t" style="font-size:11.5px">La prueba viene con el aparato</text>
+<text x="374" y="252" text-anchor="middle" class="t t-b" style="font-size:11.5px">Hay que reponer la prueba:</text>
+<text x="374" y="270" text-anchor="middle" class="t" style="font-size:11.5px">tokens y 3-D Secure</text>
+<path d="M130 296 L370 296" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#pp01-3-w)"/>
+<text x="250" y="314" text-anchor="middle" class="t" style="font-size:11.5px">más riesgo, y alguien tiene que pagarlo</text>
+</svg></div><figcaption><b>Lo que prueba cada compra.</b> A la izquierda, la compra en el mostrador; a la derecha, en línea. Las casillas verdes son pruebas que existen; las rojas, pruebas que faltan y que la pasarela y el emisor tienen que reemplazar de otra forma.</figcaption></figure><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mostrador o internet</h3></div><p class="hint">Elige cómo se hizo la compra y mira qué datos viajan y qué pruebas faltan. Antes de leer la regla, apuesta quién paga si la compra era fraude.</p><style>
+[id="01-lab-2"] .pp01b-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+[id="01-lab-2"] h4{margin:0 0 6px;font:600 .76rem var(--f-display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+[id="01-lab-2"] ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;font:500 .87rem var(--f-display)}
+[id="01-lab-2"] li{border:1px solid var(--line);border-radius:7px;padding:5px 9px}
+[id="01-lab-2"] li.pp01b-si{border-color:var(--good)}
+[id="01-lab-2"] li.pp01b-no{border-color:var(--warm);color:var(--muted)}
+[id="01-lab-2"] .pp01b-ap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+</style>
+<div class="opciones">
+<label>Cómo se hizo la compra de 42,00
+<select id="pp01b-c"><option value="chip">En el mostrador: chip con PIN</option><option value="solo">En línea, sin autenticar al cliente</option><option value="3ds">En línea, con 3-D Secure</option><option value="tel">Por teléfono (MOTO)</option></select></label>
+<label>Qué reclama el cliente
+<select id="pp01b-m"><option value="fraude">«Yo no hice esa compra»</option><option value="nollego">«Nunca me llegó»</option></select></label>
+</div>
+<div class="pp01b-g">
+<div><h4>Datos que viajan</h4><ul id="pp01b-d"></ul></div>
+<div><h4>Pruebas de que es el dueño</h4><ul id="pp01b-p"></ul></div>
+</div>
+<div class="pp01b-ap" role="group" aria-label="Tu apuesta">
+<span><b>¿Quién suele pagar?</b></span>
+<button type="button" data-q="Emisor" aria-pressed="false">El emisor</button>
+<button type="button" data-q="Comercio" aria-pressed="false">El comercio</button>
+<button type="button" class="primary" id="pp01b-ver">Comprobar</button>
+</div>
+<div class="readout texto" id="pp01b-r" aria-live="polite"></div></div><div class="prose"><p>¿Y quién pierde el dinero? Si Patricia encuentra en su estado de cuenta una compra que no hizo, la reclama a su banco y empieza un <b>contracargo</b> (<i>chargeback</i>): el emisor le devuelve el dinero y lo pide de vuelta al lado del comercio. Las reglas de las redes deciden quién lo asume. En términos generales:</p><div class="tbl"><table><thead><tr><th>Situación</th><th>¿Quién suele pagar el fraude?</th></tr></thead><tbody><tr><td>Compra con chip y PIN en el comercio</td><td>el emisor</td></tr><tr><td>Compra en línea sin autenticar al cliente</td><td>el comercio, a través de su adquirente</td></tr><tr><td>Compra en línea autenticada con 3-D Secure</td><td>el emisor</td></tr></tbody></table></div><p>La tabla es una simplificación: las reglas cambian según la red, el país y el tipo de tarjeta, y un reclamo por mercadería que no llegó no depende de la autenticación. El proceso de la disputa está en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/12-contracargos.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 12</a>. La idea que queda: <b>quien no autentica, suele quedarse con la pérdida</b>. A una tienda pequeña eso le importa mucho: perdería el collar y el dinero.</p><p>La venta de Patricia se autenticó: el ACS respondió <code>Y</code> (autenticada) sin preguntarle nada, porque Patricia ya era clienta conocida de su banco y el monto es bajo. A eso se le llama flujo <b>sin fricción</b> (<i>frictionless</i>). Si mañana alguien desconocido usara su tarjeta, el emisor podría pedirle una prueba, el <b>desafío</b> (<i>challenge</i>).</p></div></section>
+<section><h2>Autorizar, capturar y liquidar: los tres momentos que el comercio ve</h2><div class="prose"><p>Cuando Jacinta mira su panel, hay tres momentos distintos que un comercio aprende a no confundir:</p><ol class="steps"><li><span><b>Autorización</b> (<i>authorization</i>): el emisor confirma que la tarjeta sirve y <b>reserva</b> los 42,00 del límite de Patricia. No se mueve dinero todavía.</span></li><li><span><b>Captura</b> (<i>capture</i>): el comercio confirma que cobra. Barro y Telar autoriza al pagar y <b>captura al despachar</b>, que suele ser el día hábil siguiente.</span></li><li><span><b>Liquidación</b> (<i>settlement</i>) y <b>abono</b>: el dinero llega a la cuenta del comercio, ya descontada la comisión.</span></li></ol></div><div class="analogia"><b>Imagínalo así</b><p>Es como reservar una mesa con tarjeta. La autorización aparta el dinero («esto es tuyo, no lo gastes en otra cosa»); la captura es el momento de pasar la cuenta; la liquidación es cuando la plata entra en la caja del restaurante.</p></div><figure class="fig fig-flujo" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 500 280" role="img" aria-label="Línea de tiempo de la primera venta: viernes 1 de octubre a las 21:40 el cobro queda autorizado y se reservan 42,00; lunes 4 a las 10:05 se captura al despachar; miércoles 6 a las 11:00 se abonan 40,27 a la cuenta de la tienda.">
+<defs><marker id="pp01-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp01-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp01-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp01-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp01-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp01-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp01-4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp01-4-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<path d="M30 120 L478 120" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp01-4-g)"/>
+<circle cx="85" cy="120" r="10" style="fill:var(--card);stroke:var(--c-tra);stroke-width:2.4"/>
+<rect x="13" y="20" width="144" height="54" rx="8" class="c-tra"/>
+<text x="85.0" y="43.4" text-anchor="middle" class="t t-b" style="font-size:12.5px">viernes 1-10</text>
+<text x="85.0" y="59.6" text-anchor="middle" class="t" style="font-size:12.5px">21:40</text>
+<path d="M85 76 L85 108" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4"/>
+<rect x="13" y="140" width="144" height="34" rx="8" class="caja"/>
+<text x="85.0" y="161.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">autorizado</text>
+<text x="85" y="196" text-anchor="middle" class="t" style="font-size:11.5px">se reservan</text>
+<text x="85" y="212" text-anchor="middle" class="t t-b" style="font-size:11.5px">42,00</text>
+<circle cx="250" cy="120" r="10" style="fill:var(--card);stroke:var(--c-apl);stroke-width:2.4"/>
+<rect x="178" y="20" width="144" height="54" rx="8" class="c-apl"/>
+<text x="250.0" y="43.4" text-anchor="middle" class="t t-b" style="font-size:12.5px">lunes 4-10</text>
+<text x="250.0" y="59.6" text-anchor="middle" class="t" style="font-size:12.5px">10:05</text>
+<path d="M250 76 L250 108" style="fill:none;stroke:var(--c-apl);stroke-width:1.8;stroke-dasharray:5 4"/>
+<rect x="178" y="140" width="144" height="34" rx="8" class="caja"/>
+<text x="250.0" y="161.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">capturado</text>
+<text x="250" y="196" text-anchor="middle" class="t" style="font-size:11.5px">se despacha el</text>
+<text x="250" y="212" text-anchor="middle" class="t t-b" style="font-size:11.5px">collar</text>
+<circle cx="415" cy="120" r="10" style="fill:var(--card);stroke:var(--c-enl);stroke-width:2.4"/>
+<rect x="343" y="20" width="144" height="54" rx="8" class="c-enl"/>
+<text x="415.0" y="43.4" text-anchor="middle" class="t t-b" style="font-size:12.5px">miércoles 6-10</text>
+<text x="415.0" y="59.6" text-anchor="middle" class="t" style="font-size:12.5px">11:00</text>
+<path d="M415 76 L415 108" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:5 4"/>
+<rect x="343" y="140" width="144" height="34" rx="8" class="caja"/>
+<text x="415.0" y="161.5" text-anchor="middle" class="t t-b" style="font-size:12.5px">abonado</text>
+<text x="415" y="196" text-anchor="middle" class="t" style="font-size:11.5px">llegan 40,27</text>
+<text x="415" y="212" text-anchor="middle" class="t t-b" style="font-size:11.5px">a la cuenta</text>
+<text x="168" y="238" text-anchor="middle" class="t t-m" style="font-size:11px">3 días</text>
+<text x="332" y="238" text-anchor="middle" class="t t-m" style="font-size:11px">2 días hábiles</text>
+<text x="250" y="266" text-anchor="middle" class="t" style="font-size:11.5px">Si no se captura en 7 días, la reserva caduca y se libera.</text>
+</svg></div><figcaption><b>Tres momentos en tres días distintos.</b> El tiempo avanza de izquierda a derecha. La autorización ocurre el viernes por la noche, la captura el lunes al despachar y el abono el miércoles. Debajo de cada punto, el estado que ve Jacinta y el dinero que se movió.</figcaption></figure><div class="prose"><p>En la primera venta, los números fueron:</p><div class="tbl"><table><thead><tr><th>Momento</th><th>Fecha y hora</th><th>Estado del cobro</th><th>Dinero</th></tr></thead><tbody><tr><td>Autorización</td><td>viernes 1-10, 21:40</td><td><code>autorizado</code></td><td>ninguno se mueve: hay 42,00 reservados</td></tr><tr><td>Captura</td><td>lunes 4-10, 10:05</td><td><code>capturado</code></td><td>el cobro entra en el circuito de liquidación</td></tr><tr><td>Abono</td><td>miércoles 6-10, 11:00</td><td>(el cobro sigue <code>capturado</code>)</td><td><b>40,27</b> en la cuenta de la tienda</td></tr></tbody></table></div><p>La tarifa de Pasarela Ejemplo para una tarjeta nacional es <b>3,40 % más 0,30</b> por venta. Sobre 42,00, el 3,40 % es 1,428, que se redondea a 1,43; con los 0,30 fijos, la <b>comisión es 1,73</b> y el neto, <b>40,27</b>. El abono llega <b>D+2 hábil</b>: dos días hábiles después de la captura.</p><p>Si la tienda nunca capturara, la autorización <b>caducaría a los 7 días</b> y el banco liberaría el dinero. Ese plazo depende de la red y del tipo de pago; en las pasarelas del mercado suele ir de unos pocos días a una semana. Un comercio que despacha a las tres semanas necesita otra estrategia. La compensación y la liquidación entre bancos se explican en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/10-compensacion.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 10</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>¿Cuánto dura una autorización en el mundo real?</h3></div><p>Abre la documentación pública de Stripe sobre <a href="https://docs.stripe.com/payments/place-a-hold-on-a-payment-method" target="_blank" rel="noopener">retener un pago para capturarlo después</a> (Stripe es un ejemplo del mercado; no necesitas cuenta).</p><ol class="steps"><li><span>Busca la tabla de compras sin tarjeta presente (<i>card-not-present</i>).</span></li><li><span>Anota el plazo que dan para Visa y para Mastercard, tanto si inicia el cliente como si inicia el comercio.</span></li><li><span>Busca qué pasa con el cobro si vence el plazo sin capturar.</span></li></ol><p><b>Qué observar:</b> los plazos cambian según la red y según quién inició el pago; la página, a diciembre de 2026, mostraba entre 5 y 7 días para la mayoría de las tarjetas en línea. Si el plazo vence sin captura, el cobro queda cancelado y los fondos se liberan. El curso usa <b>7 días</b> como regla de Pasarela Ejemplo.</p></div><div class="ml"><b>En la práctica</b><p>Cuando un comercio dice «me aprobaron la venta y no me pagan», pregunta en cuál de los tres momentos está. ¿El cobro está solo <code>autorizado</code> (falta capturar)? ¿Está <code>capturado</code> (falta que pase el plazo de abono)? ¿O ya se abonó y el comercio busca el monto bruto en vez del neto? Con el identificador del cobro y la fecha se responde en un minuto.</p></div></section>
+<section><h2>La tienda del curso y su primera venta</h2><div class="prose"><p>Barro y Telar es una tienda en línea de cerámica del taller de Jacinta y de tejidos de tejedoras de Valle Hondo, en <code>barroytelar.example</code>. El pedido promedio es de 45,00 y el envío nacional cuesta 4,00. La integra <b>Leandro Ugueto</b>, un desarrollador independiente. Jacinta hace las preguntas de negocio: cada capítulo del curso responde una.</p></div><figure class="fig fig-flujo" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 500 366" role="img" aria-label="Recorrido del curso: once preguntas de Jacinta, una por capítulo, desde cómo se cobra la primera venta hasta por qué se rechazan las ventas del exterior.">
+<defs><marker id="pp01-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp01-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp01-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp01-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp01-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp01-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp01-5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="pp01-5-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="12" y="8" width="40" height="26" rx="6" class="c-apl"/>
+<text x="32" y="26" text-anchor="middle" class="t t-b" style="font-size:12px">1</text>
+<rect x="58" y="8" width="430" height="26" rx="6" class="caja"/>
+<text x="72" y="26" text-anchor="start" class="t" style="font-size:12px">¿Quién participa en mi primera venta?</text>
+<rect x="12" y="40" width="40" height="26" rx="6" class="c-apl"/>
+<text x="32" y="58" text-anchor="middle" class="t t-b" style="font-size:12px">2</text>
+<rect x="58" y="40" width="430" height="26" rx="6" class="caja"/>
+<text x="72" y="58" text-anchor="start" class="t" style="font-size:12px">¿Qué modelo de pasarela me conviene?</text>
+<rect x="12" y="72" width="40" height="26" rx="6" class="c-tra"/>
+<text x="32" y="90" text-anchor="middle" class="t t-b" style="font-size:12px">3</text>
+<rect x="58" y="72" width="430" height="26" rx="6" class="caja"/>
+<text x="72" y="90" text-anchor="start" class="t" style="font-size:12px">¿Cómo pido la tarjeta?</text>
+<rect x="12" y="104" width="40" height="26" rx="6" class="c-tra"/>
+<text x="32" y="122" text-anchor="middle" class="t t-b" style="font-size:12px">4</text>
+<rect x="58" y="104" width="430" height="26" rx="6" class="caja"/>
+<text x="72" y="122" text-anchor="start" class="t" style="font-size:12px">¿Cómo habla mi tienda con la pasarela?</text>
+<rect x="12" y="136" width="40" height="26" rx="6" class="c-tra"/>
+<text x="32" y="154" text-anchor="middle" class="t t-b" style="font-size:12px">5</text>
+<rect x="58" y="136" width="430" height="26" rx="6" class="caja"/>
+<text x="72" y="154" text-anchor="start" class="t" style="font-size:12px">¿Cómo cobro todos los meses?</text>
+<rect x="12" y="168" width="40" height="26" rx="6" class="c-tra"/>
+<text x="32" y="186" text-anchor="middle" class="t t-b" style="font-size:12px">6</text>
+<rect x="58" y="168" width="430" height="26" rx="6" class="caja"/>
+<text x="72" y="186" text-anchor="start" class="t" style="font-size:12px">¿Qué otros medios acepto?</text>
+<rect x="12" y="200" width="40" height="26" rx="6" class="c-red"/>
+<text x="32" y="218" text-anchor="middle" class="t t-b" style="font-size:12px">7</text>
+<rect x="58" y="200" width="430" height="26" rx="6" class="caja"/>
+<text x="72" y="218" text-anchor="start" class="t" style="font-size:12px">¿Qué guarda mi tienda de la tarjeta?</text>
+<rect x="12" y="232" width="40" height="26" rx="6" class="c-red"/>
+<text x="32" y="250" text-anchor="middle" class="t t-b" style="font-size:12px">8</text>
+<rect x="58" y="232" width="430" height="26" rx="6" class="caja"/>
+<text x="72" y="250" text-anchor="start" class="t" style="font-size:12px">¿Quién paga si es fraude?</text>
+<rect x="12" y="264" width="40" height="26" rx="6" class="c-enl"/>
+<text x="32" y="282" text-anchor="middle" class="t t-b" style="font-size:12px">9</text>
+<rect x="58" y="264" width="430" height="26" rx="6" class="caja"/>
+<text x="72" y="282" text-anchor="start" class="t" style="font-size:12px">¿Me llegó lo que vendí?</text>
+<rect x="12" y="296" width="40" height="26" rx="6" class="c-enl"/>
+<text x="32" y="314" text-anchor="middle" class="t t-b" style="font-size:12px">10</text>
+<rect x="58" y="296" width="430" height="26" rx="6" class="caja"/>
+<text x="72" y="314" text-anchor="start" class="t" style="font-size:12px">¿Cómo cobro por otros artesanos?</text>
+<rect x="12" y="328" width="40" height="26" rx="6" class="c-enl"/>
+<text x="32" y="346" text-anchor="middle" class="t t-b" style="font-size:12px">11</text>
+<rect x="58" y="328" width="430" height="26" rx="6" class="caja"/>
+<text x="72" y="346" text-anchor="start" class="t" style="font-size:12px">¿Por qué me rechazan ventas buenas?</text>
+</svg></div><figcaption><b>El recorrido del curso.</b> Cada fila es un capítulo y la pregunta que se hace Jacinta. Los capítulos 2 a 4 cuentan los preparativos de esta primera venta; del 5 en adelante la tienda ya vende.</figcaption></figure><div class="prose"><p>Lo que Jacinta necesita saber hoy es corto: el pedido está autorizado, hay que despachar el lunes y el dinero neto, 40,27, llegará el miércoles. Lo que todavía no sabe es qué pasa si Patricia reclama, qué hace si la pasarela cae o cómo cuadrar cien pedidos. Para eso está el resto del curso.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Prepara tu carpeta y sigue una compra por dentro</h3></div><p>Vas a crear la carpeta <code>pasarelas-de-pago</code> con un entorno virtual (<i>virtual environment</i>, una instalación de Python aislada para este proyecto), que usan las prácticas de todo el curso, y un programa que recorre los saltos de la primera venta y calcula lo que llega a la cuenta. Necesitas <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python 3</a>; el programa usa solo la biblioteca estándar y no envía nada por la red.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>mkdir $HOME\pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Si PowerShell no deja activar el entorno, ejecuta <code>Set-ExecutionPolicy -Scope Process RemoteSigned</code> (vale solo para esa ventana) y repite la activación.</p><p>Guarda en la carpeta este programa como <code>cap01_recorrido.py</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Sigue una compra en línea salto a salto. Todo es simulado.</span>
+<span class="ln">import sys</span>
+<span class="ln">from datetime import date, timedelta</span>
+<span class="ln">from decimal import Decimal, ROUND_HALF_UP</span>
+<span class="ln"></span>
+<span class="ln">SALTOS = ["navegador", "servidor_3ds", "directorio", "acs", "adquirente",</span>
+<span class="ln">          "red", "emisor", "aviso_a_la_tienda"]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def comision(monto):</span>
+<span class="ln">    """Tarifa de Pasarela Ejemplo, tarjeta nacional: 3,40 % + 0,30."""</span>
+<span class="ln">    pct = (monto * Decimal("0.034")).quantize(Decimal("0.01"), ROUND_HALF_UP)</span>
+<span class="ln">    return pct + Decimal("0.30")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def dos_dias_habiles(desde):</span>
+<span class="ln">    dia, faltan = desde, 2</span>
+<span class="ln">    while faltan:</span>
+<span class="ln">        dia += timedelta(days=1)</span>
+<span class="ln">        if dia.weekday() &lt; 5:          # lunes a viernes (sin feriados)</span>
+<span class="ln">            faltan -= 1</span>
+<span class="ln">    return dia</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">monto = Decimal(sys.argv[1]) if len(sys.argv) &gt; 1 else Decimal("42.00")</span>
+<span class="ln">cae = sys.argv[2] if len(sys.argv) &gt; 2 else ""</span>
+<span class="ln">if cae and cae not in SALTOS:</span>
+<span class="ln">    sys.exit(f"No conozco '{cae}'. Saltos: {', '.join(SALTOS)}")</span>
+<span class="ln"></span>
+<span class="ln">print(f"Cobro de {monto} (pedido BT-1001)")</span>
+<span class="ln">for numero, salto in enumerate(SALTOS, 1):</span>
+<span class="ln">    if salto == cae:</span>
+<span class="ln">        print(f"  {numero}. {salto}: NO RESPONDE")</span>
+<span class="ln">        if salto in ("servidor_3ds", "directorio", "acs"):</span>
+<span class="ln">            print("     sin autenticación (estado U): se puede autorizar igual, "</span>
+<span class="ln">                  "pero el fraude quedaría en el comercio")</span>
+<span class="ln">            continue</span>
+<span class="ln">        if salto == "aviso_a_la_tienda":</span>
+<span class="ln">            print("     el banco ya aprobó, pero la tienda no se entera: "</span>
+<span class="ln">                  "hay que consultar el estado")</span>
+<span class="ln">        else:</span>
+<span class="ln">            print("     la venta no se completa")</span>
+<span class="ln">        break</span>
+<span class="ln">    print(f"  {numero}. {salto}: ok")</span>
+<span class="ln">else:</span>
+<span class="ln">    c = comision(monto)</span>
+<span class="ln">    capturado = date(2027, 10, 4)      # lunes: se despacha y se captura</span>
+<span class="ln">    print(f"Comisión {c} · neto {monto - c}")</span>
+<span class="ln">    print(f"Capturado el {capturado} · abono el {dos_dias_habiles(capturado)}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 49 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Con el entorno activado, ejecútalo así:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python cap01_recorrido.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python cap01_recorrido.py 96.00</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python cap01_recorrido.py 42.00 acs</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python cap01_recorrido.py 42.00 aviso_a_la_tienda</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Comprueba que con 42,00 salen los números de la tabla de arriba.</span></li><li><span>Calcula a mano la comisión de 96,00 antes de ejecutar la segunda línea.</span></li></ol><p><b>Qué observar:</b> con 42,00 el neto es 40,27 y el abono cae el 6 de octubre. Con 96,00 la comisión es 3,56 (3,26 + 0,30) y el neto 92,44. Si no responde el ACS, la venta puede seguir sin autenticar (el capítulo <a href="08-3-d-secure.html">8</a> lo explica), con el riesgo del lado de la tienda. La última línea muestra el caso incómodo: el banco aprobó, pero la tienda no se enteró; por eso existen los avisos repetidos y la consulta de estado (capítulo <a href="04-la-api-de-pagos.html">4</a>). El programa es una simplificación: no hay mensajes reales ni reintentos.</p></div><div class="caso"><b>Un caso real</b><p>Una tienda en línea de la región despachaba apenas veía «pago aprobado» en la pantalla del cliente, sin mirar el panel de su pasarela. Un comprador envió una captura de pantalla editada de esa pantalla para pedir que le mandaran el producto. Desde entonces, la tienda marca un pedido como pagado solo cuando la pasarela lo confirma a su servidor, y nunca por lo que muestra el navegador del cliente.</p></div><div class="prose"><p><b>Lo que te llevas:</b> En línea falta la tarjeta y falta el cliente: todo lo que hace una pasarela es reponer esas dos pruebas sin espantar la venta.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué actor decide si la compra se aprueba?</summary><p>El emisor de la tarjeta (aquí Banco Ejemplo, con Procesadora Ejemplo). Los demás llevan la pregunta y la respuesta.</p></details><details><summary>¿Qué significa que una compra sea CNP?</summary><p>Tarjeta no presente: internet, teléfono o correo, donde no hay chip que firme y solo viajan datos que se pueden copiar.</p></details><details><summary>Entre autorizado y capturado, ¿cuándo se mueve dinero?</summary><p>En ninguno de los dos se abona al comercio: la autorización reserva el monto y la captura confirma el cobro; el dinero llega con la liquidación y el abono.</p></details><details><summary>En la venta de 42,00, ¿cuánto recibe Jacinta y cuándo?</summary><p>40,27 (42,00 menos 1,73 de comisión), el miércoles 6 de octubre a las 11:00.</p></details><details><summary>¿Quién suele pagar el fraude de una compra en línea sin autenticar?</summary><p>El comercio, a través de su adquirente.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se calcula el dígito de Luhn que tienen todos los números de tarjeta y qué errores de tecleo no detecta?<small>Pista: busca «algoritmo de Luhn limitaciones».</small></li><li>¿Qué distingue al número de una tarjeta de débito del de una de crédito para que una tienda lo sepa sin preguntar?<small>Pista: busca «BIN» o «IIN» de tarjetas.</small></li><li>¿Qué es un código de respuesta <code>05</code> y por qué se considera poco informativo?<small>Pista: busca «do not honor» en tarjetas.</small></li><li>¿Cuánto tiempo tiene un titular para reclamar un cargo y quién fija ese plazo?<small>Pista: mira las reglas de reclamos que publica tu banco o una red de tarjetas.</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/banca/16-pasarelas-de-pago.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 16: pasarelas de pago y comercio electrónico <small>el panorama</small></a><a class="vid" href="https://aaramirez.github.io/banca/12-tarjetas-y-redes.html" target="_blank" rel="noopener">Cómo funciona un banco, cap. 12: tarjetas y redes <small>el modelo de cuatro partes</small></a><a class="vid" href="https://aaramirez.github.io/procesadores-de-tarjetas/07-la-autorizacion-paso-a-paso.html" target="_blank" rel="noopener">Procesadores de tarjetas, cap. 7: la autorización paso a paso <small>qué decide el emisor</small></a><a class="vid" href="https://www.emvco.com/emv-technologies/3-d-secure/" target="_blank" rel="noopener">EMVCo: 3-D Secure (inglés) <small>norma</small></a><a class="vid" href="https://docs.stripe.com/payments/place-a-hold-on-a-payment-method" target="_blank" rel="noopener">Stripe: retener un pago y capturarlo después (inglés) <small>documentación de ejemplo</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const AC=['Navegador','Tienda','Pasarela','Adquirente','Red','Emisor'];
+  const P=['Pasarela Ejemplo','Adquirencia Ejemplo','red internacional','Banco Ejemplo (Procesadora Ejemplo)'];
+  let n=0;
+  function pasos(){
+    const ok=$('#pp01a-rc').value==='00';
+    const a=[
+      {on:[0],t:'Patricia está en la página de pago. Todavía no ha pasado nada.',e:'sin pedido',d:'La tienda aún no sabe de esta compra.'},
+      {on:[0,2],t:'Patricia toca «Pagar». El número viaja del navegador directo a la pasarela, sin pasar por el servidor de la tienda, y vuelve un token.',e:'sin pedido',d:'La tienda todavía no sabe de esta compra.',v:[0,2]},
+      {on:[0,1,2],t:'El navegador le entrega el token a la tienda, que crea el pedido por 42,00 y pide el cobro a la pasarela.',e:'creado',d:'Cobro PE-9C2D10 creado.'},
+      {on:[2,4,5],t:'3-D Secure: el servidor 3DS pregunta al directorio de la red, que consulta al ACS de Banco Ejemplo (operado por Procesadora Ejemplo).',e:'requiere_autenticacion',d:'La pasarela espera al banco.',v:[0,2,4,5]},
+      {on:[2,5],t:'El ACS reconoce a Patricia y responde Y: autenticada, sin preguntarle nada (flujo sin fricción).',e:'requiere_autenticacion',d:'No hubo desafío para Patricia.'},
+      {on:[2,3],t:'La pasarela pide la autorización a Adquirencia Ejemplo, con la prueba de la autenticación.',e:'requiere_autenticacion',d:'Autorizando…',v:[0,2,3,4,5]},
+      {on:[3,4,5],t:'Adquirencia Ejemplo envía el mensaje 0100 por la red hasta el emisor.',e:'requiere_autenticacion',d:'Autorizando…'},
+      ok?{on:[5],t:'El emisor revisa tarjeta, límite y riesgo, reserva 42,00 y responde 00 con la autorización 615093 (mensaje 0110).',e:'requiere_autenticacion',d:'El banco ya dijo que sí; Jacinta todavía no lo ve.'}
+        :{on:[5],t:'El emisor revisa el saldo disponible y responde 51, fondos insuficientes (mensaje 0110).',e:'requiere_autenticacion',d:'El banco dijo que no.'},
+      ok?{on:[4,3,2],t:'La respuesta baja por la red y el adquirente hasta la pasarela.',e:'autorizado',d:'Autorización 615093. Aún no hay dinero en la cuenta.'}
+        :{on:[4,3,2],t:'La respuesta baja hasta la pasarela, que marca el cobro como fallido.',e:'fallido',d:'Motivo: 51, fondos insuficientes.'},
+      ok?{on:[2,1,0],t:'La pasarela envía el aviso (webhook) a la tienda y el navegador muestra «Pago aprobado».',e:'autorizado',d:'21:40 del viernes: pedido confirmado. Hay que despachar.'}
+        :{on:[2,1,0],t:'El aviso llega a la tienda y el navegador ofrece probar con otra tarjeta.',e:'fallido',d:'No se despacha nada. La tienda no muestra detalles de la cuenta del cliente.'}
+    ];
+    if(ok)a.push({on:[1,2,3],t:'Lunes 4-10, 10:05: Jacinta despacha y la tienda pide capturar los 42,00.',e:'capturado',d:'El cobro entra en el circuito de liquidación.'},
+      {on:[2,3,1],t:'Miércoles 6-10, 11:00: llega el abono de 40,27 a la cuenta de la tienda (42,00 menos 1,73 de comisión).',e:'capturado',d:'Abonado 40,27 en la cuenta 11-0061229-7.'});
+    return a;
+  }
+  function draw(){
+    const a=pasos();if(n>a.length-1)n=a.length-1;const p=a[n];
+    $('#pp01a-act').innerHTML=AC.map((x,i)=>'<div class="'+(p.on.includes(i)?'pp01a-on':'')+'">'+x+(i>1?'<br><small>'+P[i-2]+'</small>':i===1?'<br><small>Barro y Telar</small>':'')+'</div>').join('');
+    $('#pp01a-paso').innerHTML='<span><b>Paso '+(n+1)+' de '+a.length+'.</b> '+p.t+'</span>';
+    $('#pp01a-est').textContent=p.e;$('#pp01a-det').textContent=p.d;
+    const vistos=new Set();a.slice(0,n+1).forEach(q=>(q.v||[]).forEach(i=>vistos.add(i)));
+    $('#pp01a-ven').innerHTML=AC.map((x,i)=>'<tr><td>'+x+'</td><td class="'+(vistos.has(i)?'pp01a-si':'pp01a-no')+'">'+(vistos.has(i)?'sí':'no')+'</td></tr>').join('');
+    $('#pp01a-sig').textContent=n===0?'Pagar 42,00':n===a.length-1?'Fin del recorrido':'Siguiente salto';
+    $('#pp01a-sig').disabled=n===a.length-1;$('#pp01a-ant').disabled=n===0;
+  }
+  $('#pp01a-sig').addEventListener('click',()=>{n++;draw();});
+  $('#pp01a-ant').addEventListener('click',()=>{n=Math.max(0,n-1);draw();});
+  $('#pp01a-ini').addEventListener('click',()=>{n=0;draw();});
+  $('#pp01a-rc').addEventListener('change',draw);
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const raiz=document.querySelector('[id="01-lab-2"]');
+  const E={
+    chip:{d:['Número de la tarjeta (dentro del chip)','Vencimiento','Criptograma único para esta compra','PIN cifrado'],p:[[1,'Chip auténtico: firma la compra'],[1,'PIN que solo conoce el dueño'],[1,'La tarjeta está en la mano']],quien:'Emisor',por:'Con chip y PIN el emisor suele asumir el fraude: el comercio hizo la comprobación fuerte.'},
+    solo:{d:['Número de la tarjeta','Vencimiento','Código de seguridad del reverso','Nombre del titular'],p:[[0,'No hay chip'],[0,'Nadie comprobó que el titular es quien escribe'],[0,'La tarjeta no está en la mano']],quien:'Comercio',por:'Sin autenticar, el emisor reclama el dinero al comercio, a través de su adquirente.'},
+    '3ds':{d:['Número, vencimiento y código de seguridad','Datos del navegador y del dispositivo','Valor de autenticación de esta compra'],p:[[0,'No hay chip'],[1,'El banco del titular confirmó que es él'],[0,'La tarjeta no está en la mano']],quien:'Emisor',por:'La autenticación con 3-D Secure suele trasladar el fraude al emisor (cambio de responsabilidad). Hay excepciones, por ejemplo con ciertas exenciones.'},
+    tel:{d:['Número de la tarjeta, dictado','Vencimiento','Código de seguridad (quien lo escucha lo puede anotar)'],p:[[0,'No hay chip'],[0,'Nadie comprobó quién llama'],[0,'La tarjeta no está en la mano']],quien:'Comercio',por:'Las ventas por teléfono no llevan autenticación del titular: el fraude suele quedar en el comercio.'}
+  };
+  let apuesta=null,visto=false;
+  const botones=[...raiz.querySelectorAll('[data-q]')];
+  function draw(){
+    const c=$('#pp01b-c').value,m=$('#pp01b-m').value,e=E[c];
+    $('#pp01b-d').innerHTML=e.d.map(x=>'<li>'+x+'</li>').join('');
+    $('#pp01b-p').innerHTML=e.p.map(x=>'<li class="'+(x[0]?'pp01b-si':'pp01b-no')+'">'+(x[0]?'✓ ':'✗ ')+x[1]+'</li>').join('');
+    botones.forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===apuesta?'true':'false'));
+    const r=$('#pp01b-r');
+    if(!visto){r.innerHTML='<span>Elige una apuesta y pulsa «Comprobar».</span>';return;}
+    const quien=m==='nollego'?'Comercio':e.quien;
+    const por=m==='nollego'?'«No me llegó» no es un reclamo de identidad: la autenticación no lo cubre. El comercio tiene que probar la entrega.':e.por;
+    r.innerHTML='<span class="'+(apuesta===quien?'ok':'warn')+'">'+(apuesta===null?'Sin apuesta. ':apuesta===quien?'Acertaste. ':'No. ')+'Suele pagar el '+quien.toLowerCase()+'.</span><span>'+por+'</span>';
+  }
+  botones.forEach(b=>b.addEventListener('click',()=>{apuesta=b.dataset.q;visto=false;draw();}));
+  $('#pp01b-ver').addEventListener('click',()=>{visto=true;draw();});
+  ['#pp01b-c','#pp01b-m'].forEach(s=>$(s).addEventListener('change',()=>{visto=false;apuesta=null;draw();}));
+  draw();
+})();
+</script>
+</body>
+</html>

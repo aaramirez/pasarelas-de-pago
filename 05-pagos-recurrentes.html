@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pagos recurrentes · Pasarelas de pago · Pasarelas de pago</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El pago en línea de punta a punta, contado para cualquier área: pasarelas, PSP y agregadores, el *checkout* y la API de pagos, los pagos recurrentes, los otros medios de pago, la tokenización, 3-D Secure, la conciliación del comercio, los *marketplaces* y la orquestación entre varios adquirentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="pagos-recurrentes">
+<header class="topbar"><a class="brand" href="index.html">Pasarelas de <b>pago</b></a><span class="eyebrow">Curso visual e interactivo · Banca y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 11</span><h1>Pagos recurrentes y tarjeta guardada</h1><p class="lede">Viernes 15 de octubre de 2027. Patricia se suscribe a la «Caja del mes» de Barro y Telar: 24,00 dólares cada día 15, sin volver a escribir su tarjeta. Tres meses después su tarjeta ya no existe y el cobro de enero pasa igual. Este capítulo explica por qué.</p><p class="descargas"><a href="05-pagos-recurrentes.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Viernes 15 de octubre de 2027. Jacinta lanza la <b>«Caja del mes»</b>: cada día 15, una pieza de cerámica y un tejido de Valle Hondo por <b>24,00</b>. Patricia Rojas, su primera clienta, marca la casilla «Guardar mi tarjeta y cobrarme cada mes» y paga con su crédito terminada en <b>4417</b>.</p><p>A Jacinta le preocupa otra cosa: «¿Cada mes le voy a pedir la tarjeta? ¿Y si cambia de tarjeta? ¿Y si se quiere ir?». Son las tres preguntas de cualquier suscripción. La respuesta corta: el permiso se da una vez, el número no lo guarda la tienda y la puerta de salida tiene que estar a la vista.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como dejar la llave de tu casa a quien riega las plantas. La das una vez, con instrucciones claras («los lunes, solo el patio»), puedes pedirla de vuelta cuando quieras y, si cambias la cerradura, alguien tiene que entregarle la llave nueva, o el riego se interrumpe.</p></div></section>
+<section><h2>Tarjeta guardada (<i>card on file</i>): el permiso del cliente y lo que se guarda</h2><div class="prose"><p><b>Tarjeta guardada</b> (<i>card on file</i> o <i>credential on file</i>, credencial archivada) significa que el comercio o su pasarela recuerda con qué cobrar para no pedirlo otra vez. Guardar el número completo sería guardar el botín, así que se guarda un sustituto.</p><p>El permiso se llama <b>consentimiento</b> y conviene que sea explícito. Junto a la casilla de Patricia se lee: cuánto (24,00), cada cuánto (el día 15), desde cuándo y cómo se cancela. La tienda conserva esa constancia con fecha y hora: es lo que mostrará si un día alguien pregunta «¿yo autoricé esto?».</p><div class="tbl"><table><thead><tr><th>Dónde queda</th><th>Qué es</th><th>Quién puede leer el número real</th></tr></thead><tbody><tr><td>Barro y Telar</td><td>un identificador de cliente y la constancia del permiso</td><td>nadie: la tienda no tiene el número</td></tr><tr><td><b>Bóveda</b> (<i>token vault</i>) de Pasarela Ejemplo</td><td>el almacén protegido que guarda la tarjeta y sus controles, y entrega una referencia</td><td>la pasarela</td></tr><tr><td>Red de tarjetas</td><td>un <b>token de red</b> (<i>network token</i>) para ese comercio</td><td>la red y el emisor</td></tr></tbody></table></div><p>El detalle de las tres clases de token está en el <a href="07-tokenizacion.html">cap. 7</a>. Aquí basta saber que, además de la bóveda, Pasarela Ejemplo pide a la red un token de red para la tarjeta de Patricia: <b><code>4555 0198 2264 3715</code></b> (el rango <code>45550198</code> es el de tokens de comercio electrónico de Banco Ejemplo). Se parece a un número de tarjeta, pero solo sirve para este comercio. Cada cobro lleva, además del token, el dato de seguridad que corresponde a quién lo inicia: si paga la clienta, un criptograma nuevo de un solo uso; si cobra la tienda sola (un <b>MIT</b>, <i>Merchant-Initiated Transaction</i>, operación iniciada por el comercio, que se explica abajo), lo que fije cada red, junto con la referencia al primer cobro.</p><p>Lo que <b>nunca</b> se guarda, ni cifrado, es el código de seguridad de tres dígitos (<b>CVV2</b>, <i>Card Verification Value 2</i>): la norma de la industria lo prohíbe después de autorizar. Por eso un cobro mensual no lo pide.</p></div></section>
+<section><h2>Pagos iniciados por el cliente y por el comercio: por qué la red quiere saber la diferencia</h2><div class="prose"><p>No es lo mismo que la clienta toque «Pagar» a que la tienda cobre sola a las seis de la mañana. Las redes lo distinguen:</p><ul><li><b>CIT</b> (<i>Cardholder-Initiated Transaction</i>, operación iniciada por el titular): la clienta está presente. Puede autenticarse con <b>3-D Secure</b> (el protocolo con el que el banco de la tarjeta comprueba que quien paga es el titular, <a href="08-3-d-secure.html">cap. 8</a>).</li><li><b>MIT</b> (la operación iniciada por el comercio): la tienda cobra según lo acordado, sin la clienta. No hay a quién preguntarle, así que el mensaje debe decir de dónde viene el permiso.</li></ul></div><figure class="fig fig-flujo" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 700 486" role="img" aria-label="Secuencia de una suscripción: el primer cobro lo inicia Patricia y se autentica; los siguientes los inicia la tienda, citan la referencia del primero y no piden 3-D Secure.">
+<defs><marker id="pp05-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp05-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp05-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp05-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp05-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp05-1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp05-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="4" y="6" width="167" height="46" rx="8" class="c-apl"/>
+<text x="87.5" y="33.32" text-anchor="middle" class="t t-b " style="font-size:12px">Patricia</text>
+<line x1="87.5" y1="52" x2="87.5" y2="482" class="vida"/>
+<rect x="179" y="6" width="167" height="46" rx="8" class="c-fis"/>
+<text x="262.5" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Tienda</text>
+<text x="262.5" y="41.32" text-anchor="middle" class="t " style="font-size:12px">Barro y Telar</text>
+<line x1="262.5" y1="52" x2="262.5" y2="482" class="vida"/>
+<rect x="354" y="6" width="167" height="46" rx="8" class="c-tra"/>
+<text x="437.5" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Pasarela</text>
+<text x="437.5" y="41.32" text-anchor="middle" class="t " style="font-size:12px">Ejemplo</text>
+<line x1="437.5" y1="52" x2="437.5" y2="482" class="vida"/>
+<rect x="529" y="6" width="167" height="46" rx="8" class="c-enl"/>
+<text x="612.5" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Banco</text>
+<text x="612.5" y="41.32" text-anchor="middle" class="t " style="font-size:12px">Ejemplo</text>
+<line x1="612.5" y1="52" x2="612.5" y2="482" class="vida"/>
+<path d="M91.5 80 L258.5 80" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp05-1-apl)"/>
+<text x="175" y="72" text-anchor="middle" class="t " style="font-size:11.5px">① se suscribe y acepta guardar</text>
+<path d="M266.5 124 L433.5 124" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp05-1-fis)"/>
+<text x="350" y="116" text-anchor="middle" class="t " style="font-size:11.5px">② cobro CIT de 24,00</text>
+<path d="M441.5 168 L608.5 168" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp05-1-tra)"/>
+<text x="525" y="160" text-anchor="middle" class="t " style="font-size:11.5px">③ 3-D Secure y autorización</text>
+<path d="M608.5 212 L91.5 212" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp05-1-enl)"/>
+<text x="350" y="204" text-anchor="middle" class="t " style="font-size:11.5px">④ pide aprobar; ella usa la huella</text>
+<path d="M608.5 256 L441.5 256" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp05-1-g)"/>
+<text x="525" y="248" text-anchor="middle" class="t " style="font-size:11.5px">⑤ aprobada + referencia de red</text>
+<rect x="14" y="283" width="672" height="28" rx="8" class="d-casa"/>
+<text x="350" y="301.14" text-anchor="middle" class="t " style="font-size:11.5px">Cada día 15 siguiente: nadie toca el teléfono</text>
+<path d="M266.5 344 L433.5 344" style="fill:none;stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#pp05-1-fis)"/>
+<text x="350" y="336" text-anchor="middle" class="t " style="font-size:11.5px">⑥ cobro MIT, cita la referencia</text>
+<path d="M441.5 388 L608.5 388" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp05-1-tra)"/>
+<text x="525" y="380" text-anchor="middle" class="t " style="font-size:11.5px">⑦ autorización sin 3DS</text>
+<path d="M608.5 432 L441.5 432" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp05-1-g)"/>
+<text x="525" y="424" text-anchor="middle" class="t " style="font-size:11.5px">⑧ aprobada</text>
+</svg></div><figcaption><b>El primer cobro y los que siguen.</b> Arriba, el CIT: Patricia está presente, aprueba con su huella y la red entrega una <b>referencia</b> de esa operación. Abajo, el MIT del mes siguiente: lo lanza la tienda, lleva esa referencia y no pide desafío.</figcaption></figure><div class="prose"><p>El vínculo es la <b>referencia a la operación original</b> (<i>original transaction reference</i>, a veces llamada identificador de transacción de la red): el primer cobro autorizado deja un identificador que los siguientes repiten. Al emisor le dice: «esto no es una compra sorpresa; la clienta la pidió y aquí está la primera». Sin esa marca, un cargo que aparece de madrugada sin CVV2 se parece mucho a un fraude, y los bancos lo rechazan más.</p><p>En el primer cobro del 15-10 (<code>PE-A51C10</code>, autorización <code>481205</code>), el banco de Patricia pide un desafío y ella lo aprueba con la huella. Sus datos clave quedan así:</p><div class="tbl"><table><thead><tr><th>Campo</th><th>15-10 (CIT)</th><th>15-11 (MIT)</th></tr></thead><tbody><tr><td>Quién lo inicia</td><td>la clienta</td><td>la tienda</td></tr><tr><td>Autenticación</td><td>3-D Secure con desafío</td><td>ninguna: MIT</td></tr><tr><td>Motivo declarado</td><td>primer cobro de una suscripción</td><td>cobro recurrente</td></tr><tr><td>Referencia al primero</td><td>(la genera)</td><td>la del 15-10</td></tr><tr><td>Monto</td><td>24,00</td><td>24,00</td></tr></tbody></table></div><p>En Europa, con la autenticación reforzada de la <b>PSD2</b> (<i>Second Payment Services Directive</i>, segunda directiva de servicios de pago) como referencia pública, la primera operación de una serie normalmente se autentica y las siguientes de igual monto pueden quedar fuera. Las reglas cambian según la región y la red: conviene preguntar al adquirente qué marcas exige.</p></div></section>
+<section><h2>Suscripciones: período de prueba, prorrateo, cambio de plan y cancelación</h2><div class="prose"><p>Una suscripción es un programa con calendario: plan, cliente, próximo cobro y estado. Pasarela Ejemplo lo trae hecho (Patricia tiene la suscripción <code>PE-SUS-31A8</code>), y muchas pasarelas también; si no, lo escribe la tienda.</p></div><figure class="fig fig-flujo" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 700 330" role="img" aria-label="Estados de una suscripción: en prueba, activa, pago pendiente, pausada y cancelada, con los eventos que llevan de uno a otro.">
+<defs><marker id="pp05-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp05-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp05-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp05-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp05-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp05-2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp05-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="20" y="40" width="150" height="44" rx="8" class="c-fis"/>
+<text x="95" y="66.32" text-anchor="middle" class="t t-b " style="font-size:12px">en prueba</text>
+<rect x="275" y="40" width="150" height="44" rx="8" class="c-enl"/>
+<text x="350" y="66.32" text-anchor="middle" class="t t-b " style="font-size:12px">activa</text>
+<rect x="530" y="40" width="150" height="44" rx="8" class="c-apl"/>
+<text x="605" y="66.32" text-anchor="middle" class="t t-b " style="font-size:12px">pago pendiente</text>
+<rect x="530" y="220" width="150" height="44" rx="8" class="caja"/>
+<text x="605" y="246.32" text-anchor="middle" class="t t-b " style="font-size:12px">pausada</text>
+<rect x="275" y="220" width="150" height="44" rx="8" class="c-tra"/>
+<text x="350" y="246.32" text-anchor="middle" class="t t-b " style="font-size:12px">cancelada</text>
+<path d="M170 62 L271 62" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp05-2-enl)"/>
+<text x="222" y="54" text-anchor="middle" class="t " style="font-size:11px">1.er cobro</text>
+<path d="M425 50 L526 50" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp05-2-apl)"/>
+<text x="478" y="42" text-anchor="middle" class="t " style="font-size:11px">rechazo</text>
+<path d="M526 74 L429 74" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp05-2-enl)"/>
+<text x="478" y="90" text-anchor="middle" class="t " style="font-size:11px">reintento ok</text>
+<path d="M605 84 L605 216" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp05-2-apl)"/>
+<text x="597" y="150" text-anchor="end" class="t " style="font-size:11px">se agotan</text>
+<text x="597" y="165" text-anchor="end" class="t " style="font-size:11px">los 4 intentos</text>
+<path d="M526 242 Q440 180 380 90" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp05-2-enl)"/>
+<text x="440" y="196" text-anchor="end" class="t " style="font-size:11px">tarjeta nueva</text>
+<path d="M350 84 L350 216" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp05-2-tra)"/>
+<text x="342" y="150" text-anchor="end" class="t " style="font-size:11px">el cliente</text>
+<text x="342" y="165" text-anchor="end" class="t " style="font-size:11px">cancela</text>
+<path d="M530 250 L429 250" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp05-2-tra)"/>
+<text x="478" y="268" text-anchor="middle" class="t " style="font-size:11px">sin respuesta</text>
+<path d="M95 84 Q95 235 271 242" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp05-2-tra)"/>
+<text x="124" y="135" text-anchor="start" class="t " style="font-size:11px">cancela en</text>
+<text x="124" y="150" text-anchor="start" class="t " style="font-size:11px">la prueba</text>
+<text x="350" y="310" text-anchor="middle" class="t " style="font-size:11.5px">Barro y Telar no ofrece período de prueba; el estado existe en la plataforma.</text>
+</svg></div><figcaption><b>Estados de una suscripción.</b> El camino sano se queda en <code>activa</code>. Un cobro rechazado la lleva a <code>pago pendiente</code>, donde los reintentos o una tarjeta nueva la devuelven; si se agotan, queda <code>pausada</code>.</figcaption></figure><div class="prose"><p><b>Período de prueba</b> (<i>trial</i>): los primeros días no se cobra. La tienda guarda la tarjeta y cobra al terminar. Conviene avisar antes del primer cargo. Barro y Telar no ofrece prueba: la caja se envía y se cobra.</p><p><b>Prorrateo</b> (<i>proration</i>): ajuste del precio cuando algo cambia a mitad de un período. Supón que Patricia quisiera pasar de la caja de 24,00 a la «Caja grande» de 36,00 el 30 de octubre, cuando del período del 15-10 al 14-11 (31 días) quedan 16. La diferencia es de 12,00 al mes y le corresponde</p><div class="math-display">12{,}00 \times \frac{16}{31} = 6{,}19</div><p>(12,00 es la diferencia de precio; 16, los días que faltan; 31, los del período). Se cobra 6,19 y desde el 15-11 paga 36,00. Otras tiendas no prorratean y aplican el cambio desde el próximo período: lo importante es que la regla esté escrita.</p><p><b>Cambio de plan:</b> si el nuevo monto es distinto, el MIT sigue citando la referencia original, pero conviene avisar y registrar la aceptación de la clienta.</p><p><b>Cancelación:</b> se cierra al final del período ya pagado. Barro y Telar pone un botón «Cancelar» en «Mi suscripción» y un enlace en cada recibo.</p><p>Cada cobro emite su aviso (<code>cobro.capturado</code> o <code>cobro.fallido</code>, <a href="04-la-api-de-pagos.html">cap. 4</a>) y lleva su clave de <b>idempotencia</b> (<i>idempotency</i>, que repetir la misma petición no la ejecute dos veces): una sola por suscripción y por mes, para que un programador que corre dos veces no cobre dos veces. De los 24,00 la pasarela descuenta 3,40 % más 0,30, es decir 1,12, y abona 22,88.</p><p>Ahora juega doce meses.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La suscripción mensual</h3></div><p class="hint">Crea el plan, elige cómo guarda la tarjeta la tienda y si el plan cambia a mitad. En el mes ocho la tarjeta de la clienta deja de servir. Antes de correr los doce cobros, apuesta cuántos pasarán.</p><style>
+[id="05-lab-1"] .pp05a-t{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,92px),1fr));gap:6px}
+[id="05-lab-1"] .pp05a-m{border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;font:500 .74rem var(--f-mono);display:grid;gap:2px;background:var(--paper)}
+[id="05-lab-1"] .pp05a-m b{font:700 .8rem var(--f-display)}
+[id="05-lab-1"] .ok{border-color:var(--good)}
+[id="05-lab-1"] .mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="05-lab-1"] .pp05a-p{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font:600 .86rem var(--f-display)}
+</style>
+<div class="opciones">
+<label>Cómo cobra la tienda<select id="pp05a-g"><option value="num">tarjeta en la bóveda, sin actualizar</option><option value="act">bóveda con actualizador de tarjetas</option><option value="tok">token de red</option></select></label>
+<label>En el mes 8 la tarjeta…<select id="pp05a-q"><option value="vence">vence y el banco envía otra fecha</option><option value="robo">se reemplaza por otro número</option><option value="cierra">queda cerrada, sin reemplazo</option></select></label>
+<label>Cambio a la Caja grande (36,00)<select id="pp05a-c"><option value="0">no cambia</option><option value="3">antes del cobro 3</option><option value="6">antes del cobro 6</option><option value="10">antes del cobro 10</option></select></label>
+<label>El cambio se cobra<select id="pp05a-r"><option value="si">con prorrateo (15 de 30 días)</option><option value="no">desde el próximo período</option></select></label>
+</div>
+<div class="pp05a-p"><label>Apuesta: ¿cuántos de los 12 cobros pasan?<select id="pp05a-a"></select></label><div class="btns"><button type="button" id="pp05a-go">Cobrar doce meses</button></div></div>
+<div class="pp05a-t" id="pp05a-t" aria-live="polite"></div>
+<div class="readout texto" id="pp05a-out" aria-live="polite"></div></div></section>
+<section><h2>La tarjeta que vence o se reemplaza: los servicios de actualización de tarjetas</h2><div class="prose"><p>Las tarjetas vencen, se pierden y se reemplazan. Si la tienda guardó el número o el vencimiento, el cobro siguiente rebota. Hay dos soluciones que actúan en lugares distintos:</p><ul><li><b>Actualizador de tarjetas</b> (<i>account updater</i>): Visa Account Updater y Mastercard Automatic Billing Updater son ejemplos públicos. El emisor informa a la red el número o el vencimiento nuevo (o que la cuenta se cerró) y los comercios o pasarelas inscritos los reciben, normalmente al consultar antes de cobrar.</li><li><b>Token de red:</b> el token no cambia. La red actualiza a qué tarjeta real apunta.</li></ul></div><figure class="fig fig-flujo" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 700 468" role="img" aria-label="Con token de red: cuando Banco Ejemplo reemplaza la tarjeta, la red reapunta el mismo token a la tarjeta nueva y el cobro mensual sigue aprobándose sin que la tienda cambie nada.">
+<defs><marker id="pp05-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp05-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp05-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp05-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp05-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp05-3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp05-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="4" y="6" width="167" height="46" rx="8" class="c-enl"/>
+<text x="87.5" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Banco Ejemplo</text>
+<text x="87.5" y="41.32" text-anchor="middle" class="t " style="font-size:12px">(emisor)</text>
+<line x1="87.5" y1="52" x2="87.5" y2="464" class="vida"/>
+<rect x="179" y="6" width="167" height="46" rx="8" class="c-red"/>
+<text x="262.5" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Red de</text>
+<text x="262.5" y="41.32" text-anchor="middle" class="t " style="font-size:12px">tarjetas</text>
+<line x1="262.5" y1="52" x2="262.5" y2="464" class="vida"/>
+<rect x="354" y="6" width="167" height="46" rx="8" class="c-tra"/>
+<text x="437.5" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Pasarela</text>
+<text x="437.5" y="41.32" text-anchor="middle" class="t " style="font-size:12px">Ejemplo</text>
+<line x1="437.5" y1="52" x2="437.5" y2="464" class="vida"/>
+<rect x="529" y="6" width="167" height="46" rx="8" class="c-apl"/>
+<text x="612.5" y="25.32" text-anchor="middle" class="t t-b " style="font-size:12px">Barro</text>
+<text x="612.5" y="41.32" text-anchor="middle" class="t " style="font-size:12px">y Telar</text>
+<line x1="612.5" y1="52" x2="612.5" y2="464" class="vida"/>
+<rect x="14" y="63" width="672" height="28" rx="8" class="c-fis"/>
+<text x="350" y="81.14" text-anchor="middle" class="t " style="font-size:11.5px">11-1-2028: se bloquea la 4417; el 12-1 nace la 0181</text>
+<path d="M91.5 122 L258.5 122" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp05-3-enl)"/>
+<text x="175" y="114" text-anchor="middle" class="t " style="font-size:11.5px">① avisa el reemplazo</text>
+<text x="272.5" y="158" text-anchor="start" class="t " style="font-size:11.5px">② reapunta el token</text>
+<path d="M262.5 162 h30 v14 h-26" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp05-3-red)"/>
+<rect x="14" y="189" width="672" height="28" rx="8" class="d-casa"/>
+<text x="350" y="207.14" text-anchor="middle" class="t " style="font-size:11.5px">15-1-2028: cobro MIT de 24,00</text>
+<path d="M608.5 248 L441.5 248" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#pp05-3-apl)"/>
+<text x="525" y="240" text-anchor="middle" class="t " style="font-size:11.5px">③ cobra con la suscripción</text>
+<path d="M433.5 290 L266.5 290" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp05-3-tra)"/>
+<text x="350" y="282" text-anchor="middle" class="t " style="font-size:11.5px">④ token + referencia</text>
+<path d="M258.5 332 L91.5 332" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#pp05-3-red)"/>
+<text x="175" y="324" text-anchor="middle" class="t " style="font-size:11.5px">⑤ PAN nuevo (0181)</text>
+<path d="M91.5 374 L433.5 374" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp05-3-g)"/>
+<text x="262.5" y="366" text-anchor="middle" class="t " style="font-size:11.5px">⑥ 00 aprobada</text>
+<path d="M441.5 416 L608.5 416" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp05-3-g)"/>
+<text x="525" y="408" text-anchor="middle" class="t " style="font-size:11.5px">⑦ capturado</text>
+</svg></div><figcaption><b>El cobro que sobrevive a la tarjeta.</b> El 11-1-2028 Banco Ejemplo bloquea la 4417 y el 12-1 emite la 0181. El 15-1-2028 la tienda cobra como si nada: el token es el mismo y la red lo lleva a la tarjeta nueva.</figcaption></figure><div class="prose"><p>Eso es lo que le pasa a Patricia. El lunes 10 de enero de 2028 aparece un cargo de 89,00 que no reconoce; el martes 11 lo reclama y su banco bloquea la 4417; el miércoles 12 emite la tarjeta terminada en <b>0181</b>. El sábado 15 de enero el MIT de 24,00 sale con el mismo token y queda aprobado (<code>PE-D90A17</code>, autorización <code>719354</code>). Ella no hizo nada.</p><p>Los cobros de Patricia:</p><div class="tbl"><table><thead><tr><th>Fecha</th><th>Cobro</th><th>Tipo</th><th>Autorización</th><th>Tarjeta detrás del token</th></tr></thead><tbody><tr><td>15-10-2027</td><td><code>PE-A51C10</code></td><td>CIT</td><td><code>481205</code></td><td>4417</td></tr><tr><td>15-11-2027</td><td><code>PE-B27E44</code></td><td>MIT</td><td><code>530962</code></td><td>4417</td></tr><tr><td>15-12-2027</td><td><code>PE-C38F02</code></td><td>MIT</td><td><code>668410</code></td><td>4417</td></tr><tr><td>15-1-2028</td><td><code>PE-D90A17</code></td><td>MIT</td><td><code>719354</code></td><td>0181</td></tr></tbody></table></div><p>No todas las suscriptoras tienen token de red. A otra clienta, de un banco que todavía no lo ofrece, Pasarela Ejemplo le guarda la tarjeta (terminada en <b>7390</b>, vence 11/27) en su bóveda. El 15-12-2027 el cobro vuelve con <code>54</code>, tarjeta vencida. La pasarela consulta el actualizador, al día siguiente recibe el vencimiento nuevo y el reintento del 18-12 se aprueba. La clienta tampoco hizo nada, pero perdió tres días.</p></div><figure class="fig fig-flujo" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 700 440" role="img" aria-label="Secuencia del actualizador de tarjetas: el banco informa el vencimiento nuevo a la red; el 15-12 el cobro vuelve con 54, el 16-12 la pasarela consulta y recibe el dato nuevo y el 18-12 el reintento se aprueba.">
+<defs><marker id="pp05-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp05-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp05-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp05-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp05-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp05-5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="6" width="180" height="46" rx="8" class="c-enl"/>
+<text x="100" y="25.3" text-anchor="middle" class="t t-b" style="font-size:12px">Banco de la clienta</text>
+<text x="100" y="41.3" text-anchor="middle" class="t" style="font-size:12px">(emisor)</text>
+<line x1="100" y1="52" x2="100" y2="436" class="vida"/>
+<rect x="260" y="6" width="180" height="46" rx="8" class="c-red"/>
+<text x="350" y="25.3" text-anchor="middle" class="t t-b" style="font-size:12px">Red de tarjetas</text>
+<text x="350" y="41.3" text-anchor="middle" class="t" style="font-size:12px">(actualizador)</text>
+<line x1="350" y1="52" x2="350" y2="436" class="vida"/>
+<rect x="510" y="6" width="180" height="46" rx="8" class="c-tra"/>
+<text x="600" y="25.3" text-anchor="middle" class="t t-b" style="font-size:12px">Pasarela</text>
+<text x="600" y="41.3" text-anchor="middle" class="t" style="font-size:12px">Ejemplo</text>
+<line x1="600" y1="52" x2="600" y2="436" class="vida"/>
+<path d="M104 82 L346 82" style="fill:none;stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#pp05-5-enl)"/>
+<text x="225" y="74" text-anchor="middle" class="t" style="font-size:11.5px">① informa el vencimiento nuevo</text>
+<rect x="14" y="98" width="672" height="28" rx="8" class="d-casa"/>
+<text x="350" y="116.1" text-anchor="middle" class="t" style="font-size:11.5px">15-12-2027</text>
+<path d="M596 160 L104 160" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp05-5-tra)"/>
+<text x="475" y="152" text-anchor="middle" class="t" style="font-size:11.5px">② cobra 24,00 (··7390, vence 11/27)</text>
+<path d="M104 200 L596 200" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp05-5-g)"/>
+<text x="225" y="192" text-anchor="middle" class="t" style="font-size:11.5px">③ 54, tarjeta vencida</text>
+<rect x="14" y="216" width="672" height="28" rx="8" class="d-casa"/>
+<text x="350" y="234.1" text-anchor="middle" class="t" style="font-size:11.5px">16-12-2027</text>
+<path d="M596 278 L354 278" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp05-5-tra)"/>
+<text x="475" y="270" text-anchor="middle" class="t" style="font-size:11.5px">④ consulta el actualizador</text>
+<path d="M354 318 L596 318" style="fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp05-5-red)"/>
+<text x="475" y="310" text-anchor="middle" class="t" style="font-size:11.5px">⑤ vencimiento nuevo</text>
+<rect x="14" y="334" width="672" height="28" rx="8" class="d-casa"/>
+<text x="350" y="352.1" text-anchor="middle" class="t" style="font-size:11.5px">18-12-2027</text>
+<path d="M596 392 L104 392" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#pp05-5-tra)"/>
+<text x="475" y="384" text-anchor="middle" class="t" style="font-size:11.5px">⑥ reintenta con el dato nuevo</text>
+<path d="M104 428 L596 428" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5" marker-end="url(#pp05-5-g)"/>
+<text x="225" y="420" text-anchor="middle" class="t" style="font-size:11.5px">⑦ 00, aprobada</text>
+</svg></div><figcaption><b>El actualizador de tarjetas en acción.</b> ① El banco de la clienta informa a la red el vencimiento nuevo. ② y ③ El 15-12 el cobro vuelve con <code>54</code>. ④ y ⑤ El 16-12 la pasarela consulta y recibe el dato. ⑥ y ⑦ El 18-12 el reintento se aprueba.</figcaption></figure><div class="prose"><p>El actualizador no es magia: solo cubre emisores y comercios inscritos, no llega a todos los países y puede informar que la cuenta se cerró, caso en el que no hay número nuevo. Entonces queda pedirle la tarjeta a la clienta.</p></div></section>
+<section><h2>Reintentos inteligentes: cuándo volver a intentar un cobro rechazado y cuándo no</h2><div class="prose"><p>Cuando un MIT falla, la tienda no tiene a la clienta delante. El código de rechazo dice qué hacer:</p><div class="tbl"><table><thead><tr><th>Código</th><th>Qué dijo el emisor</th><th>Qué hace la tienda</th></tr></thead><tbody><tr><td><code>14</code>, <code>41</code>, <code>43</code>, <code>46</code>, <code>57</code></td><td>tarjeta inexistente, perdida, robada, cuenta cerrada o transacción no permitida al titular</td><td><b>no reintentar</b>: pedir otra</td></tr><tr><td><code>54</code></td><td>vencida</td><td>actualizador; si no, pedir datos</td></tr><tr><td><code>51</code>, <code>61</code>, <code>65</code></td><td>sin fondos o límite</td><td>reintentar otro día (el sueldo llega)</td></tr><tr><td><code>05</code></td><td>rechazo genérico</td><td>reintentar pocas veces y espaciado</td></tr><tr><td><code>91</code>, <code>96</code></td><td>banco o sistema caído</td><td>reintentar en unas horas</td></tr></tbody></table></div></div><figure class="fig fig-flujo" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 700 400" role="img" aria-label="Árbol de decisión de los reintentos: según el código de rechazo, no reintentar, pedir la actualización de la tarjeta, reintentar en horas o reintentar otro día.">
+<defs><marker id="pp05-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="pp05-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="pp05-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="pp05-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="pp05-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="pp05-4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="pp05-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="250" y="10" width="200" height="44" rx="8" class="c-apl"/>
+<text x="350" y="28.32" text-anchor="middle" class="t t-b " style="font-size:12px">Cobro rechazado</text>
+<text x="350" y="44.32" text-anchor="middle" class="t " style="font-size:12px">¿con qué código?</text>
+<path d="M350 54 C350 84 88 66 88 100" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp05-4-g)"/>
+<rect x="10" y="104" width="156" height="74" rx="8" class="c-apl"/>
+<text x="88" y="129.32" text-anchor="middle" class="t t-b " style="font-size:12px">14, 41, 43, 46, 57</text>
+<text x="88" y="145.32" text-anchor="middle" class="t " style="font-size:12px">inexistente, perdida,</text>
+<text x="88" y="161.32" text-anchor="middle" class="t " style="font-size:12px">cerrada o no permitida</text>
+<path d="M88 178 v36" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp05-4-g)"/>
+<rect x="10" y="218" width="156" height="52" rx="8" class="caja"/>
+<text x="88" y="240.32" text-anchor="middle" class="t t-b " style="font-size:12px">No reintentar</text>
+<text x="88" y="256.32" text-anchor="middle" class="t " style="font-size:12px">pedir otra tarjeta</text>
+<path d="M350 54 C350 84 263 66 263 100" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp05-4-g)"/>
+<rect x="185" y="104" width="156" height="74" rx="8" class="c-tra"/>
+<text x="263" y="137.32" text-anchor="middle" class="t t-b " style="font-size:12px">54</text>
+<text x="263" y="153.32" text-anchor="middle" class="t " style="font-size:12px">tarjeta vencida</text>
+<path d="M263 178 v36" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp05-4-g)"/>
+<rect x="185" y="218" width="156" height="52" rx="8" class="caja"/>
+<text x="263" y="240.32" text-anchor="middle" class="t t-b " style="font-size:12px">Actualizador</text>
+<text x="263" y="256.32" text-anchor="middle" class="t " style="font-size:12px">o pedir datos</text>
+<path d="M350 54 C350 84 438 66 438 100" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp05-4-g)"/>
+<rect x="360" y="104" width="156" height="74" rx="8" class="c-fis"/>
+<text x="438" y="129.32" text-anchor="middle" class="t t-b " style="font-size:12px">91, 96</text>
+<text x="438" y="145.32" text-anchor="middle" class="t " style="font-size:12px">banco o sistema</text>
+<text x="438" y="161.32" text-anchor="middle" class="t " style="font-size:12px">no disponible</text>
+<path d="M438 178 v36" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp05-4-g)"/>
+<rect x="360" y="218" width="156" height="52" rx="8" class="caja"/>
+<text x="438" y="240.32" text-anchor="middle" class="t t-b " style="font-size:12px">Reintentar en</text>
+<text x="438" y="256.32" text-anchor="middle" class="t " style="font-size:12px">unas horas</text>
+<path d="M350 54 C350 84 613 66 613 100" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp05-4-g)"/>
+<rect x="535" y="104" width="156" height="74" rx="8" class="c-enl"/>
+<text x="613" y="129.32" text-anchor="middle" class="t t-b " style="font-size:12px">51, 05, 61, 65</text>
+<text x="613" y="145.32" text-anchor="middle" class="t " style="font-size:12px">sin fondos, límite</text>
+<text x="613" y="161.32" text-anchor="middle" class="t " style="font-size:12px">o rechazo genérico</text>
+<path d="M613 178 v36" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp05-4-g)"/>
+<rect x="535" y="218" width="156" height="52" rx="8" class="caja"/>
+<text x="613" y="240.32" text-anchor="middle" class="t t-b " style="font-size:12px">Reintentar otro día</text>
+<text x="613" y="256.32" text-anchor="middle" class="t " style="font-size:12px">+3, +7, +14</text>
+<rect x="120" y="320" width="460" height="56" rx="8" class="d-casa"/>
+<text x="350" y="344.32" text-anchor="middle" class="t t-b " style="font-size:12px">Tope propio de Barro y Telar: 4 intentos en 14 días</text>
+<text x="350" y="360.32" text-anchor="middle" class="t " style="font-size:12px">y luego suscripción pausada y aviso a la clienta</text>
+<path d="M613 270 C613 310 600 345 584 345" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#pp05-4-g)"/>
+</svg></div><figcaption><b>Qué hacer según el código.</b> Cada rama termina en una acción. Abajo, el tope de Barro y Telar: aunque un código permita reintentar, no se insiste sin fin.</figcaption></figure><div class="prose"><p>Insistir tiene costo. Las redes de tarjetas limitan cuántas veces se puede reintentar un mismo cobro en un período de 30 días, multan a quien se pasa y prohíben reintentar ciertos rechazos. Las cifras han cambiado en los últimos años, así que hay que preguntarlas al adquirente. Además cada reintento le deja un rastro a la clienta. Barro y Telar fija una regla simple: <b>hasta 4 intentos en 14 días</b> (el día 15, +3, +7 y +14) y, si ninguno pasa, pausa la suscripción y le escribe.</p><p>Las pasarelas venden <b>reintentos inteligentes</b> (<i>smart retries</i>): un modelo elige el momento con más probabilidad de éxito según el historial. Stripe, como ejemplo del mercado, lo documenta así. Sirve, pero la regla de no reintentar un <code>43</code> no la decide ningún modelo.</p><p>Un aviso amable ayuda tanto como el reintento: «no pudimos cobrar tu caja; actualiza tu tarjeta aquí», con un enlace a la página de la pasarela, no con un formulario por correo.</p></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Reintentos</h3></div><p class="hint">Elige cuándo y cuántas veces se reintenta según el código de rechazo, apuesta cuántos clientes se recuperan y corre mil cobros fallidos simulados. Busca la política que recupera más sin pasarse.</p><style>
+[id="05-lab-2"] .pp05b-p{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font:600 .86rem var(--f-display)}
+[id="05-lab-2"] input[type=number]{width:7em;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);margin-left:6px}
+[id="05-lab-2"] .pp05b-b{display:grid;grid-template-columns:minmax(90px,max-content) 1fr auto;gap:4px 10px;align-items:center;font:500 .8rem var(--f-mono)}
+[id="05-lab-2"] .pp05b-b i{display:block;height:12px;border-radius:6px;background:var(--accent)}
+</style>
+<div class="ctls">
+<label class="ctl">Reintentos por cobro fallido<output id="pp05b-n-o"></output><input type="range" id="pp05b-n" min="0" max="10" value="1"></label>
+<label class="ctl">Días entre reintentos<output id="pp05b-d-o"></output><input type="range" id="pp05b-d" min="1" max="10" value="1"></label>
+</div>
+<div class="pp05b-p">
+<label><input type="checkbox" id="pp05b-r"> Respetar el código (no insistir en 14, 41, 43, 46, 57; actualizar la 54)</label>
+<label>Apuesta: clientes recuperados de 1 000<input type="number" id="pp05b-a" min="0" max="1000"></label>
+<div class="btns"><button type="button" id="pp05b-go">Correr 1 000 cobros fallidos</button></div>
+</div>
+<div class="readout texto" id="pp05b-out" aria-live="polite"><span>Mil cobros fallidos: fija la política, apuesta y corre.</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El cobrador de suscripciones</h3></div><p>Un programa de tres meses con tres clientas inventadas: una con tarjeta que vence, otra con saldo justo y otra con tarjeta robada. En la carpeta <code>pasarelas-de-pago</code> del <a href="01-el-mapa-del-pago-en-linea.html">cap. 1</a>, activa el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/pasarelas-de-pago</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda esto como <code>pp05_cobrador.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Cobrador de suscripciones con reintentos (fechas simuladas, sin dinero real).</span>
+<span class="ln">from datetime import date, timedelta</span>
+<span class="ln"></span>
+<span class="ln">CUOTA = 2400                                        # 24,00 en centavos</span>
+<span class="ln">NUNCA = {"14", "41", "43", "46", "57"}</span>
+<span class="ln">POLITICA = [0, 3, 7, 14]                            # días después del día de cobro</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def banco(tarjeta, dia):</span>
+<span class="ln">    """El banco simulado: devuelve '00' o un código de rechazo."""</span>
+<span class="ln">    if tarjeta["estado"] == "robada":</span>
+<span class="ln">        return "43"</span>
+<span class="ln">    if dia &gt;= tarjeta["vence"]:</span>
+<span class="ln">        return "54"</span>
+<span class="ln">    if dia in tarjeta.get("sin_saldo", []):</span>
+<span class="ln">        return "51"</span>
+<span class="ln">    return "00"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def actualizador(tarjeta, dia):</span>
+<span class="ln">    """Servicio de actualización: el emisor informa el vencimiento nuevo."""</span>
+<span class="ln">    if tarjeta["estado"] == "ok" and tarjeta["vence"] &lt;= dia:</span>
+<span class="ln">        tarjeta["vence"] = date(2030, 11, 30)</span>
+<span class="ln">        return True</span>
+<span class="ln">    return False</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def cobrar_mes(nombre, tarjeta, dia, con_actualizador):</span>
+<span class="ln">    for d in POLITICA:</span>
+<span class="ln">        fecha = dia + timedelta(days=d)</span>
+<span class="ln">        codigo = banco(tarjeta, fecha)</span>
+<span class="ln">        print(f"  {fecha:%d-%m-%Y} {nombre}: {codigo}")</span>
+<span class="ln">        if codigo == "00":</span>
+<span class="ln">            return True</span>
+<span class="ln">        if codigo in NUNCA:</span>
+<span class="ln">            break</span>
+<span class="ln">        if codigo == "54" and con_actualizador and actualizador(tarjeta, fecha):</span>
+<span class="ln">            print("      actualizador: vencimiento nuevo recibido")</span>
+<span class="ln">    print(f"      {nombre}: suscripción pausada")</span>
+<span class="ln">    return False</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for con in (False, True):</span>
+<span class="ln">    print("\nCon actualizador de tarjetas" if con else "\nSin actualizador")</span>
+<span class="ln">    clientas = {</span>
+<span class="ln">        "vence en noviembre": {"estado": "ok", "vence": date(2027, 12, 1)},</span>
+<span class="ln">        "saldo justo": {"estado": "ok", "vence": date(2029, 1, 1), "sin_saldo": [date(2027, 12, d) for d in range(15, 20)]},</span>
+<span class="ln">        "tarjeta robada": {"estado": "robada", "vence": date(2029, 1, 1)},</span>
+<span class="ln">    }</span>
+<span class="ln">    cobrado = 0</span>
+<span class="ln">    for mes in (date(2027, 11, 15), date(2027, 12, 15), date(2028, 1, 15)):</span>
+<span class="ln">        for nombre, t in list(clientas.items()):</span>
+<span class="ln">            if cobrar_mes(nombre, t, mes, con):</span>
+<span class="ln">                cobrado += CUOTA</span>
+<span class="ln">            else:</span>
+<span class="ln">                del clientas[nombre]</span>
+<span class="ln">    print(f"Cobrado: {cobrado / 100:.2f}".replace(".", ","))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 57 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Antes de correrlo, calcula cuánto se cobra en total con y sin actualizador. Luego ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python pp05_cobrador.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Compara tu cuenta con los dos totales.</span></li><li><span>Cambia <code>POLITICA</code> a <code>[0, 1, 2, 3]</code> y mira qué pasa con la clienta del saldo justo.</span></li></ol><p><b>Qué observar:</b> la tarjeta robada se intenta una sola vez; sin actualizador, la tarjeta vencida agota sus cuatro intentos y la suscripción se pausa; con actualizador, el total pasa de 96,00 a 144,00. Con los reintentos pegados (días 0 a 3), la clienta del saldo justo, que vuelve a tener dinero el 20-12, se queda sin suscripción: el calendario importa tanto como la cantidad.</p></div></section>
+<section><h2>La baja fácil: reglas de protección al consumidor sobre suscripciones</h2><div class="prose"><p>Una suscripción que cuesta más cancelar que contratar genera reclamos, contracargos y mala fama. Las leyes de consumo van en esa dirección, aunque cambian por país:</p><ul><li>En <b>Estados Unidos</b>, la FTC (<i>Federal Trade Commission</i>, Comisión Federal de Comercio) aprobó en 2024 la regla llamada «Click-to-Cancel», que exigía que cancelar fuera tan fácil como contratar. Un tribunal federal de apelaciones la <b>anuló en julio de 2025</b>, por un defecto de procedimiento, antes de que se aplicara del todo. La FTC conserva otras herramientas y algunos estados tienen sus propias leyes.</li><li>En la <b>Unión Europea</b>, la directiva de derechos de los consumidores (2011/83/UE) da, en las ventas a distancia, un plazo general de 14 días para desistir, con excepciones.</li></ul><p>Más allá de la ley, las prácticas que evitan problemas son estas: decir el precio y la frecuencia antes de pagar, mandar recibo de cada cargo, avisar antes de subir el precio o de terminar una prueba, dejar cancelar desde la misma cuenta y sin llamadas, y confirmar la baja por escrito.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Lee cómo marca el mercado un cobro guardado</h3></div><p>Sin registro y solo lectura. Abre la documentación pública de Stripe, como ejemplo, sobre <a href="https://docs.stripe.com/payments/cits-and-mits" target="_blank" rel="noopener">operaciones iniciadas por el cliente y por el comercio</a> y sobre <a href="https://docs.stripe.com/payments/save-during-payment" target="_blank" rel="noopener">guardar la tarjeta durante el pago</a>.</p><ol class="steps"><li><span>Busca qué parámetro indica que el cobro será «sin el cliente presente».</span></li><li><span>Anota qué texto o casilla pide mostrar al cliente para guardar la tarjeta.</span></li><li><span>Compara con <a href="https://developer.visa.com/capabilities/vau" target="_blank" rel="noopener">Visa Account Updater</a>: ¿quiénes participan?</span></li></ol><p><b>Qué observar:</b> el permiso se pide al guardar, no al cobrar; la marca de «sin cliente» cambia cómo trata el emisor la operación; y la actualización de tarjetas involucra a emisores, adquirentes y comercios, no solo a la pasarela.</p></div><div class="caso"><b>Un caso real</b><p>En julio de 2025 un tribunal federal de apelaciones de Estados Unidos anuló la regla «Click-to-Cancel» de la FTC pocos días antes de su entrada en vigor. La lección para un comercio no es que ya pueda complicar la baja: es que las reglas cambian y conviene diseñar la cancelación fácil por decisión propia.</p></div><div class="ml"><b>En la práctica</b><p>Ante un cliente que dice «me siguen cobrando», busca la constancia del consentimiento, la fecha de la baja pedida y el identificador de la suscripción. Si atiendes reclamos en un banco, fíjate en la marca MIT: ayuda a saber si fue un cobro pactado. Si eres comercio, revisa cada mes cuántas suscripciones se perdieron por tarjeta vencida.</p></div><div class="prose"><p><b>Lo que te llevas:</b> Cobrar todos los meses depende de dos cosas: marcar bien quién inició el pago y mantener viva la tarjeta guardada.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia un CIT de un MIT?</summary><p>En el CIT la clienta está y puede autenticarse; en el MIT la tienda cobra según lo acordado y cita la operación original.</p></details><details><summary>¿Por qué el cobro de Patricia del 15-1-2028 pasó con la 4417 cancelada?</summary><p>Porque la tienda usa un token de red y la red lo apunta a la tarjeta nueva.</p></details><details><summary>¿Qué se reintenta y qué no: <code>43</code> o <code>51</code>?</summary><p>No se reintenta <code>43</code> (robada); <code>51</code> (sin fondos) puede reintentarse otro día, con tope.</p></details><details><summary>¿Qué se guarda junto con el permiso?</summary><p>Qué se cobra, cuánto, cada cuánto, cómo cancelar, y la fecha y hora en que la clienta aceptó.</p></details><details><summary>¿Cuánto es el prorrateo de pasar de 24,00 a 36,00 con 16 días de 31 restantes?</summary><p>6,19.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una <b>verificación de cuenta</b> de monto 0,00 y para qué la usan las tiendas?<small>Pista: busca «zero amount authorization account verification».</small></li><li>¿Qué son los códigos de consejo al comercio (<i>merchant advice codes</i>) que envía una red junto con un rechazo?<small>Pista: busca «Mastercard merchant advice code».</small></li><li>¿Qué hace un <b>planificador de tareas</b> (<i>cron</i>) y por qué un cobrador mensual depende de él?<small>Pista: busca «cron job».</small></li><li>¿Cómo tratan las reglas de tu país los cobros automáticos que el cliente no reconoce?<small>Pista: busca en la autoridad de consumo de tu país «cargos recurrentes».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.stripe.com/payments/cits-and-mits" target="_blank" rel="noopener">Stripe: operaciones iniciadas por el cliente y el comercio (en inglés) <small>referencia</small></a><a class="vid" href="https://developer.visa.com/capabilities/vau" target="_blank" rel="noopener">Visa Account Updater (en inglés) <small>producto</small></a><a class="vid" href="https://developer.mastercard.com/product/automatic-billing-updater-abu" target="_blank" rel="noopener">Mastercard Automatic Billing Updater (en inglés) <small>producto</small></a><a class="vid" href="https://docs.stripe.com/billing/revenue-recovery/smart-retries" target="_blank" rel="noopener">Stripe: reintentos inteligentes (en inglés) <small>referencia</small></a><a class="vid" href="https://docs.stripe.com/billing/subscriptions/prorations" target="_blank" rel="noopener">Stripe: prorrateos (en inglés) <small>referencia</small></a><a class="vid" href="https://eur-lex.europa.eu/eli/dir/2011/83/oj" target="_blank" rel="noopener">Directiva 2011/83/UE de derechos de los consumidores <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  $('#pp05a-a').innerHTML='<option value="">—</option>'+Array.from({length:13},(_,i)=>'<option>'+i+'</option>').join('');
+  const MES=['oct 27','nov 27','dic 27','ene 28','feb 28','mar 28','abr 28','may 28','jun 28','jul 28','ago 28','sep 28'];
+  const f=v=>(v/100).toFixed(2).replace('.',',');
+  const fee=v=>Math.round(v*0.034)+30;
+  function run(){
+    const g=$('#pp05a-g').value,q=$('#pp05a-q').value,cm=+$('#pp05a-c').value,pr=$('#pp05a-r').value==='si';
+    let activo=true,ok=0,bruto=0,com=0,recup=false,nota=[],html='';
+    MES.forEach((m,i)=>{
+      const n=i+1;let precio=cm&&n>=cm?3600:2400,extra=cm===n&&pr?600:0;
+      if(!activo){html+='<div class="pp05a-m mal"><b>'+n+' · '+m+'</b><span>pausada</span></div>';return;}
+      let detalle='00';
+      if(n===8&&!recup){
+        const cod=q==='vence'?'54':'46';
+        if(q==='cierra'){detalle='46';activo=false;}
+        else if(g==='tok'){detalle='00 token';recup=true;}
+        else if(g==='act'){detalle=cod+' → 00';recup=true;}
+        else{detalle=q==='vence'?'54 ×4':'46';activo=false;}
+      }
+      if(activo){ok++;const tot=precio+extra;bruto+=tot;com+=fee(tot);
+        html+='<div class="pp05a-m ok"><b>'+n+' · '+m+'</b><span>'+detalle+'</span><span>'+f(tot)+'</span></div>';}
+      else html+='<div class="pp05a-m mal"><b>'+n+' · '+m+'</b><span>'+detalle+'</span><span>pausada</span></div>';
+    });
+    $('#pp05a-t').innerHTML=html;
+    const a=$('#pp05a-a').value;
+    let why=q==='cierra'?'El cobro se rechazó con 46 (cuenta cerrada), que no se reintenta. No hay número nuevo: ni el actualizador ni el token pueden rescatarla; hay que pedir otra tarjeta a la clienta.':
+      g==='tok'?'La red apunta el mismo token a la tarjeta nueva: no hubo ningún rechazo.':g==='act'?'El primer intento volvió con '+(q==='vence'?'54':'46')+', el actualizador trajo el dato nuevo y el reintento pasó.':q==='vence'?'La tarjeta guardada quedó vieja: el cobro se rechazó con 54 en los cuatro intentos y la suscripción se pausó.':'El número viejo está cancelado: el cobro se rechazó con 46, que no se reintenta, y la suscripción se pausó.';
+    $('#pp05a-out').innerHTML='<span class="big">'+ok+' de 12 cobros</span><span>Cobrado '+f(bruto)+' · comisión '+f(com)+' · neto '+f(bruto-com)+'</span>'+(a!==''?'<span class="'+(+a===ok?'ok':'warn')+'">'+(+a===ok?'Acertaste.':'Apostaste '+a+'.')+'</span>':'')+'<span>'+why+'</span>';
+  }
+  $('#pp05a-go').addEventListener('click',run);
+  const limpiar=()=>{$('#pp05a-t').innerHTML='';$('#pp05a-out').innerHTML='<span>Apuesta y cobra los doce meses.</span>';$('#pp05a-a').value='';};
+  ['#pp05a-g','#pp05a-q','#pp05a-c','#pp05a-r'].forEach(s=>$(s).addEventListener('change',limpiar));
+  limpiar();
+})();
+</script>
+<script>
+(function(){
+  const {$,bindOut}=window.Lab;
+  bindOut('#pp05b-n');bindOut('#pp05b-d');
+  // Mezcla simulada de 1 000 cobros fallidos por código
+  const G=[['51',450],['05',200],['54',150],['91',100],['43 y otros',100]];
+  function grupo(cod,n,gap,resp){
+    let vivos=1,int=0;
+    if(resp&&cod==='43 y otros')return {rec:0,int:0,prohib:0};
+    if(resp&&cod==='54')return {rec:n?0.6:0,int:n?1:0,prohib:0};
+    for(let k=1;k<=n;k++){
+      int+=vivos;
+      let p=0;
+      if(cod==='51'){const t=d=>0.7*(1-Math.exp(-d/9));const prev=t((k-1)*gap),now=t(k*gap);p=Math.min(1,(now-prev*0.85)/(1-prev*0.85))*0.85;}
+      else if(cod==='05')p=k<=3?0.07:0.01;
+      else if(cod==='91')p=0.75;
+      vivos*=(1-Math.max(0,p));
+    }
+    return {rec:1-vivos,int,prohib:(cod==='43 y otros')?int:0};
+  }
+  $('#pp05b-go').addEventListener('click',()=>{
+    const n=+$('#pp05b-n').value,gap=+$('#pp05b-d').value,resp=$('#pp05b-r').checked;
+    let rec=0,int=0,pro=0,bars='';
+    G.forEach(([c,q])=>{const r=grupo(c,n,gap,resp);const ri=Math.round(q*r.rec);rec+=ri;int+=Math.round(q*r.int);pro+=Math.round(q*r.prohib);
+      bars+='<span>'+c+' ('+q+')</span><span><i style="width:'+(ri/q*100)+'%"></i></span><span>'+ri+'</span>';});
+    const extra=int-rec>0?int-rec:0,a=parseFloat($('#pp05b-a').value),dias=n*gap;
+    let w='';
+    if(n+1>4)w+='<span class="warn">Supera el tope de Barro y Telar (4 intentos).</span>';
+    if(dias>14)w+='<span class="warn">El último intento llega '+dias+' días después: fuera de la ventana de 14 días.</span>';
+    if(pro)w+='<span class="warn">'+pro+' intentos sobre tarjetas que no se deben reintentar.</span>';
+    $('#pp05b-out').innerHTML='<span class="big">'+rec+' clientes recuperados</span><span>'+int+' reintentos enviados · '+extra+' rechazos nuevos · '+String(rec*24).replace(/\B(?=(\d{3})+$)/g,' ')+',00 recuperados en el mes</span><div class="pp05b-b">'+bars+'</div>'+
+      (Number.isFinite(a)?'<span class="'+(Math.abs(a-rec)<=50?'ok':'warn')+'">Apostaste '+a+': '+(Math.abs(a-rec)<=50?'muy cerca.':'la diferencia es de '+Math.abs(a-rec)+'.')+'</span>':'')+w;
+  });
+  ['#pp05b-n','#pp05b-d','#pp05b-r'].forEach(s=>$(s).addEventListener('input',()=>{$('#pp05b-out').innerHTML='<span>Cambiaste la política: corre otra vez.</span>';}));
+})();
+</script>
+</body>
+</html>
